@@ -1,0 +1,17 @@
+.SliderRoot {
+  --track: #d3d3d3; --active: #202020; --handle: #fff;
+  position: relative; display: flex; align-items: center;
+  width: clamp(128px, 55vw, 320px); height: 44px; user-select: none; touch-action: none;
+}
+html[data-appearance=dark] .SliderRoot {--track:#4b4b4b; --active:#eee; --handle:#222}
+.SliderTrack {position:relative;flex:1;height:4px;border-radius:3px;background:var(--track)}
+.SliderRange {position:absolute;height:100%;border-radius:inherit;background:var(--active)}
+.SliderThumb {position:relative;display:block;width:19px;height:19px;border:2px solid var(--active);border-radius:50%;background:var(--handle);cursor:grab;box-sizing:border-box}
+.SliderThumb:active {cursor:grabbing}
+.SliderThumb:focus-visible {outline:2px solid var(--active);outline-offset:4px}
+.SliderThumb::before {content:attr(aria-valuenow);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);font:500 12px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--active)}
+.SliderRoot[data-orientation=vertical] {height:140px;width:44px;flex-direction:column}
+.SliderTrack[data-orientation=vertical] {width:4px;height:100%}
+.SliderRange[data-orientation=vertical] {width:100%;height:auto}
+.SliderRoot[data-orientation=vertical] .SliderThumb::before {left:calc(100% + 10px);bottom:50%;transform:translateY(50%)}
+

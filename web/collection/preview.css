@@ -1,0 +1,24 @@
+@import url("astryx-fonts.css");
+html,body {margin:0;min-height:100%;font:14px/1.5 system-ui,sans-serif}
+body {box-sizing:border-box}
+#demo {box-sizing:border-box; min-height:100vh; display:grid; align-content:safe center; justify-items:center; padding:28px 18px; isolation:isolate}
+#demo:has(>[data-slot=sidebar-wrapper]),#demo:has(>main){display:block}
+#demo > div {max-width:100%}
+.compact #demo {padding:12px;pointer-events:none;}
+.dark {color-scheme:dark}
+[data-preview-error] {padding:16px;color:#9a3130;font:14px/1.45 system-ui}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+
+[data-paused] *,[data-paused] *::before,[data-paused] *::after{animation-play-state:paused!important}
+
+body.compact{height:100vh;overflow:hidden}body.compact #demo{position:absolute;top:50%;left:50%;height:max-content;min-height:0;max-width:none;padding:8px;transform:translate(-50%,-50%) scale(var(--thumb-scale,1));transform-origin:center;align-content:center;visibility:visible}
+
+/* Unthemed upstream assets keep their authored light canvas. */
+html:not([data-appearance]) {color-scheme:light;background:#fff;color:#171717}
+html[data-appearance=dark]{color-scheme:dark;background:#181818;color:#f4f4f4}
+html[data-appearance=light]{color-scheme:light;background:#fafafa;color:#171717}
+
+/* These percentage-sized Radix samples need a containing block in the centered preview. */
+#demo > .radix-themes {min-height:0}
+#demo > .radix-themes:has(.rt-SliderRoot,.rt-ProgressRoot,[data-radix-aspect-ratio-wrapper]) {width:min(100%,360px)}
+html[data-canvas=contrast] {background:#383838;color:#fff}
