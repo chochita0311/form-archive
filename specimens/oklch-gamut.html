@@ -1,0 +1,85 @@
+<style>
+  :root {--paper:#f7f7f7;--ink:#202020}
+  .gamut {width:min(100%,550px);display:grid;grid-template-columns:minmax(90px,1.4fr) minmax(108px,1fr);gap:12px 18px;align-items:center}
+  .plane {width:100%;height:clamp(92px,35vh,174px);padding:0;border:1px solid #aaa;border-radius:3px;touch-action:none;cursor:crosshair;display:block;background:#ddd}
+  .axes {display:grid;gap:4px;min-width:0}.axes label {display:grid;grid-template-columns:15px 1fr;align-items:center;font:12px system-ui}.axes input {width:100%;min-width:0}
+  .sample {width:20px;height:20px;border-radius:4px;box-shadow:inset 0 0 0 1px #0003}.readings {grid-column:1/-1;display:grid;gap:5px;justify-items:start;min-width:0}
+  .readings output {white-space:pre-line;text-align:left}.copy-colors{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .copy-colors button{font:11px ui-monospace,monospace;padding:3px 6px}
+  .legend{font-size:11px;line-height:1.4;color:#555}.legend i,.legend b{display:inline-block;width:12px;vertical-align:middle;border-top:2px solid #222}.legend b{border-top-style:dashed}
+  @media (max-height:240px){.gamut{gap:4px 8px}.plane{height:70px}.readings{gap:3px}.readings output{font-size:11px}.legend{font-size:10px}.axes{gap:0}}
+</style>
+<div class="gamut">
+  <canvas class="plane" width="260" height="150" tabindex="0" role="button" data-part="plane" aria-label="Gamut plane. Up and down change lightness. Left and right change chroma. Press Enter or Space to select at this hue."></canvas>
+  <div class="axes" data-part="axes">
+    <label>L <input aria-label="Lightness L" type="range" min="0" max="100" step="0.1" value="65"></label>
+    <label>C <input aria-label="Chroma C" type="range" min="0" max="0.4" step="0.001" value="0.15"></label>
+    <label>H <input aria-label="Plane hue H" type="range" min="0" max="360" step="1" value="250"></label>
+    <span class="legend"><i></i> sRGB　<b></b> Display P3</span>
+  </div>
+  <div class="readings">
+    <output data-part="readout"></output>
+    <div class="copy-colors"><span class="sample" data-part="sample"></span><button data-copy-color="hex" aria-label="Copy HEX"></button><button data-copy-color="css">Copy OKLCH</button><span role="status"></span></div>
+  </div>
+  <pre data-export hidden></pre>
+</div>
+<script>
+  const canvas=document.querySelector(".plane"),ctx=canvas.getContext("2d");
+  const [light,chroma,hue]=document.querySelectorAll(".axes input");
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const inside=rgb=>rgb.every(v=>v>=-1e-6 && v<=1+1e-6);
+  function linear(L,C,H) {
+    const angle=H*Math.PI/180, a=C*Math.cos(angle), b=C*Math.sin(angle);
+    const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+    return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+  }
+  function p3([r,g,b]){return [.82246197*r+.17753803*g,.03319420*r+.96680580*g,.01708263*r+.07239744*g+.91051993*b];}
+  function channel(linear){const v=clamp(linear,0,1);return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));}
+  function maxChroma(L,H,wide){let lo=0,hi=.4;for(let i=0;i<14;i++){const c=(lo+hi)/2,rgb=linear(L,c,H);if(inside(wide?p3(rgb):rgb))lo=c;else hi=c;}return lo;}
+  let selection={L:.65,C:.15,H:250},sliceImage,sliceHue,hex,css,feedback;
+  const swatch=document.querySelector(".sample"),message=document.querySelector(".copy-colors [role=status]");
+  function draw() {
+    const H=Number(hue.value),w=canvas.width,h=canvas.height;
+    if(H!==sliceHue){
+      const data=ctx.createImageData(w,h),curves=[[],[]];
+      for(let y=0;y<h;y++){
+        const L=1-y/(h-1),srgb=maxChroma(L,H,false),wide=maxChroma(L,H,true);
+        curves[0].push(srgb/.4*(w-1));curves[1].push(wide/.4*(w-1));
+        for(let x=0;x<w;x++){
+          const C=.4*x/(w-1),i=(y*w+x)*4;
+          const rgb=C<=wide?linear(L,C,H).map(channel):Array(3).fill((x+y)%12<6?224:232);
+          data.data.set([...rgb,255],i);
+        }
+      }
+      ctx.putImageData(data,0,0);
+      curves.forEach((points,i)=>{ctx.beginPath();ctx.setLineDash(i?[4,3]:[]);ctx.strokeStyle=i?"#fff":"#202020";ctx.lineWidth=1.6;points.forEach((x,y)=>{if(y)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();});ctx.setLineDash([]);
+      sliceImage=ctx.getImageData(0,0,w,h);sliceHue=H;
+    } else ctx.putImageData(sliceImage,0,0);
+    if(selection.H===H%360){const x=selection.C/.4*(w-1),y=(1-selection.L)*(h-1);ctx.beginPath();ctx.arc(x,y,4.6,0,2*Math.PI);ctx.strokeStyle="#171717";ctx.lineWidth=3.5;ctx.stroke();ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();}
+  }
+  function select(L,C,H,constrain=false){
+    L=clamp(L,0,1);H=(H+360)%360;C=clamp(C,0,.4);
+    if(constrain&&!inside(p3(linear(L,C,H))))C=maxChroma(L,H,true);
+    selection={L,C,H};light.value=String(L*100);chroma.value=String(C);
+    const rgb=linear(L,C,H),percent=Number((L*100).toFixed(2));
+    css="oklch("+percent+"% "+Number(C.toFixed(4))+" "+H+")";hex="#"+rgb.map(v=>channel(v).toString(16).padStart(2,"0")).join("");
+    swatch.style.background=css;
+    document.querySelector("output").textContent=css+"\nsRGB "+(inside(rgb)?"in gamut":"out of gamut")+"  ·  Display P3 "+(inside(p3(rgb))?"in gamut":"out of gamut");
+    const hexButton=document.querySelector("[data-copy-color=hex]");hexButton.textContent=hex;hexButton.title=inside(rgb)?"Copy sRGB HEX":"Copy HEX clipped to sRGB";document.querySelector("[data-export]").textContent="--sample: "+css+";";
+    draw();
+  }
+  const setAxes=()=>select(Number(light.value)/100,Number(chroma.value),Number(hue.value));
+  light.oninput=chroma.oninput=setAxes;hue.oninput=draw;
+  function pointer(event){const r=canvas.getBoundingClientRect();select(1-(event.clientY-r.top)/r.height,.4*(event.clientX-r.left)/r.width,Number(hue.value),true);}
+  canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);pointer(e);};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pointer(e);};
+  canvas.onkeydown=e=>{if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Enter"," "].includes(e.key))return;e.preventDefault();
+    select(selection.L+(e.key==="ArrowUp"?.01:e.key==="ArrowDown"?-.01:0),selection.C+(e.key==="ArrowRight"?.004:e.key==="ArrowLeft"?-.004:0),Number(hue.value),true);};
+  document.querySelectorAll("[data-copy-color]").forEach(button=>button.onclick=async()=>{
+    const value=button.dataset.copyColor==="hex"?hex:css;
+    try {await navigator.clipboard.writeText(value);message.textContent="Copied";}
+    catch {const field=document.createElement("textarea");field.value=value;field.style.cssText="position:fixed;left:-300vw";document.body.append(field);field.select();message.textContent=document.execCommand("copy")?"Copied":value;field.remove();button.focus();}
+    clearTimeout(feedback);feedback=setTimeout(()=>{message.textContent="";},1800);
+  });
+  setAxes();
+</script>

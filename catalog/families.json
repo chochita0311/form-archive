@@ -1,0 +1,26 @@
+[
+  {
+    "id": "components",
+    "name": "컴포넌트"
+  },
+  {
+    "id": "motion",
+    "name": "모션"
+  },
+  {
+    "id": "color",
+    "name": "색·표면"
+  },
+  {
+    "id": "type",
+    "name": "타이포그래피"
+  },
+  {
+    "id": "layout",
+    "name": "레이아웃"
+  },
+  {
+    "id": "patterns",
+    "name": "상태 패턴"
+  }
+]

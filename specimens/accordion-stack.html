@@ -1,0 +1,14 @@
+<style>
+  :root {--paper:#f2f3f2;--ink:#272a29}
+  .sections {width:min(100%,272px);border:1px solid #d1d5d3;border-radius:7px;background:white;overflow:hidden;box-shadow:0 2px 3px #20202008}
+  details+details {border-top:1px solid #e1e4e2}
+  summary {cursor:pointer;font-size:13px;font-weight:650;list-style:none;padding:10px 14px}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:"+";float:right;color:#626a66}
+  details[open] summary::after {content:"−"}
+  details p {margin:0;padding:0 14px 10px;font-size:12px;color:#555d59}
+</style>
+<div class="sections" data-part="group">
+  <details name="print" open><summary data-part="trigger">Print specifications</summary><p data-part="answer">Two-sided, two-color printing · matte finish</p></details>
+  <details name="print"><summary data-part="trigger">Shipping</summary><p data-part="answer">Ships from the day after publication</p></details>
+</div>

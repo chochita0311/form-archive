@@ -1,0 +1,33 @@
+<style>
+  :root { --paper: #dfebdf; --ink: #1e382d; }
+  .proof { padding: 12px 30px; border-radius: 8px; min-width: 160px; text-align: center; }
+  .proof b { font: 50px/1 Georgia, serif; }
+  input[type=color] { width: 35px; height: 27px; border: 0; padding: 0; background: transparent; }
+  .study { gap: 9px; }
+</style>
+<div class="study">
+  <div class="proof" data-part="proof"><b>Aa</b></div>
+  <div class="controls"><label>Text <input type="color" value="#264738"></label><label>Background <input type="color" value="#d9e8b1"></label></div>
+  <output data-part="ratio"></output><pre data-export hidden></pre>
+</div>
+<script>
+  function luminance(hex) {
+    const [r, g, b] = hex.slice(1).match(/../g).map(pair => {
+      const value = parseInt(pair, 16) / 255;
+      return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+    });
+    return .2126 * r + .7152 * g + .0722 * b;
+  }
+  function render() {
+    const [fg, bg] = [...document.querySelectorAll("input")].map(input => input.value);
+    const a = luminance(fg), b = luminance(bg);
+    const ratio = (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+    const proof = document.querySelector(".proof");
+    proof.style.color = fg;
+    proof.style.backgroundColor = bg;
+    document.querySelector("output").textContent = ratio.toFixed(2) + ":1 · Normal text " + (ratio >= 4.5 ? "pass" : "fail") + "  · Large text " + (ratio >= 3 ? "pass" : "fail");
+    document.querySelector("[data-export]").textContent = "color: " + fg + ";\nbackground-color: " + bg + ";";
+  }
+  document.addEventListener("input", render);
+  render();
+</script>

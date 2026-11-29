@@ -1,0 +1,243 @@
+{
+  "title": "Mobbin",
+  "source": "https://mobbin.com/",
+  "url": "https://mobbin.com/",
+  "license": null,
+  "version": "2026-11-29",
+  "coverage": {
+    "scope": "공개 탐색 분류와 확인한 개별 예시",
+    "access": "개별 화면·판매 자산은 원본에서 열립니다."
+  },
+  "records": [
+    {
+      "id": "mobbin-explore-web",
+      "title": "Explore web app designs",
+      "kind": "reference",
+      "group": "탐색",
+      "url": "https://mobbin.com/explore/web",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-explore-mobile",
+      "title": "Explore mobile app designs",
+      "kind": "reference",
+      "group": "탐색",
+      "url": "https://mobbin.com/explore/mobile",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-screens",
+      "title": "Explore Screens",
+      "kind": "reference",
+      "group": "탐색",
+      "url": "https://mobbin.com/explore/web/screens",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-ui-elements",
+      "title": "Explore UI Elements",
+      "kind": "reference",
+      "group": "탐색",
+      "url": "https://mobbin.com/explore/web/ui-elements",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-flows",
+      "title": "Explore web flows",
+      "kind": "reference",
+      "group": "탐색",
+      "url": "https://mobbin.com/explore/web/flows",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-mobile-flows",
+      "title": "Explore mobile flows",
+      "kind": "reference",
+      "group": "탐색",
+      "url": "https://mobbin.com/explore/mobile/flows",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-accordion",
+      "title": "Accordion",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/accordion",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-accordion-table",
+      "title": "Accordion Table",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/accordion-table",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-breadcrumbs",
+      "title": "Breadcrumbs",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/breadcrumbs",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-avatar",
+      "title": "Avatar",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/avatar",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-icon",
+      "title": "Icon",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/icon",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-illustration",
+      "title": "Illustration",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/illustration",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-coach-marks",
+      "title": "Coach Marks",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/coach-marks",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-context-menu",
+      "title": "Context Menu",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/context-menu",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-dialog",
+      "title": "Dialog",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/dialog",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-calendar-saas",
+      "title": "Calendar SaaS",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/calendar-saas",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-checkout-card",
+      "title": "Checkout Card",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/checkout-card",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-components-examples",
+      "title": "Components Examples",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/components-examples",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-admin-badge",
+      "title": "Admin Badge",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/admin-badge",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-badge",
+      "title": "Badge",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/badge",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-web-banner",
+      "title": "Banner",
+      "kind": "reference",
+      "group": "웹 UI 요소 분류",
+      "url": "https://mobbin.com/explore/web/ui-elements/banner",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "e2f807a4-acd9-4ca5-9a23-b692ad2770eb",
+      "title": "Mobbin Web UI Element Discover",
+      "kind": "reference",
+      "group": "화면",
+      "url": "https://mobbin.com/explore/screens/e2f807a4-acd9-4ca5-9a23-b692ad2770eb",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "mobbin-mobile-deleting-deactivating-account",
+      "title": "Deleting & Deactivating Account",
+      "kind": "reference",
+      "group": "모바일 플로우 분류",
+      "url": "https://mobbin.com/explore/mobile/flows/deleting-deactivating-account",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    }
+  ]
+}

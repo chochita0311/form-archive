@@ -1,0 +1,31 @@
+<style>
+  :root { --paper: #242726; --ink: #f1f0df; }
+  .loader { position: relative; width: 83px; height: 83px; }
+  .loader i { --a: calc(var(--n) * 30deg); position: absolute; width: 9px; height: 17px; border-radius: 50%; left: calc(50% - 4.5px); top: calc(50% - 8.5px); background: #f3c48b; transform: rotate(var(--a)) translateY(-33px); animation: fade 1.2s linear infinite; animation-delay: calc(var(--n) * -.1s); }
+  @keyframes fade { 0%, 100% { opacity: .15; } 55% { opacity: 1; } }
+  .loader[data-mode=wave] { width: 110px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .loader[data-mode=wave] i { position: static; width: 5px; height: 42px; border-radius: 8px; animation-name: wave; }
+  @keyframes wave { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+  .loader[data-paused=true] i { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .loader i { animation: none !important; opacity: calc(.25 + var(--n) / 16); } .loader[data-mode=wave] i { transform: none; } }
+</style>
+<div class="study">
+  <div class="loader" data-part="indicator" role="img" aria-label="Loading indicator"></div>
+  <div class="controls" data-part="controls"><select aria-label="Loader style"><option value="orbit">Orbit</option><option value="wave">Wave</option></select><button aria-pressed="false">Pause</button></div>
+</div>
+<script>
+  const loader = document.querySelector(".loader");
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement("i");
+    dot.style.setProperty("--n", i);
+    loader.append(dot);
+  }
+  document.querySelector("select").onchange = event => { loader.dataset.mode = event.target.value; };
+  const pause = document.querySelector("button");
+  pause.onclick = () => {
+    const paused = loader.dataset.paused !== "true";
+    loader.dataset.paused = paused;
+    pause.setAttribute("aria-pressed", paused);
+    pause.textContent = paused ? "Play" : "Pause";
+  };
+</script>

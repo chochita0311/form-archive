@@ -1,0 +1,90 @@
+[
+  {
+    "id": "type-scale",
+    "name": "Type scale",
+    "ko": "모듈러 타입 스케일",
+    "intent": "기준 크기와 배율이 네 단계의 글자 위계를 만드는 과정을 본다.",
+    "parts": [
+      [
+        "scale",
+        "네 단계 활자",
+        "각 단계에 기준 × 배율ⁿ을 적용한다."
+      ],
+      [
+        "ratio",
+        "배율",
+        "같은 기준에서 단계 간 크기 차이를 키운다."
+      ]
+    ],
+    "states": [
+      "1.200 → 1.333 → 1.500",
+      "단계별 rem 값 → CSS 변수"
+    ],
+    "check": "브라우저의 기본 글자 크기를 존중하도록 rem을 사용한다. 선택한 결과를 실제 한글 제목 길이로도 검토한다.",
+    "use": "1.25rem 기준의 네 단계 CSS 값을 가져가서 본문·소제목·제목의 의미 역할에 배정한다.",
+    "tags": [
+      "type",
+      "scale",
+      "typography",
+      "font",
+      "모듈러",
+      "글꼴",
+      "활자",
+      "타이포그래피",
+      "글자",
+      "크기"
+    ],
+    "sources": [
+      "tokens",
+      "design-md"
+    ],
+    "related": [
+      "spacing-rhythm",
+      "kinetic-type"
+    ]
+  },
+  {
+    "id": "kinetic-type",
+    "name": "Kinetic type",
+    "ko": "글자 등장 효과",
+    "intent": "한 문장을 쓰기·문자 치환·순차 등장으로 비교한다.",
+    "parts": [
+      [
+        "word",
+        "문구",
+        "읽을 텍스트와 시각 연출용 자소 묶음을 분리한다."
+      ],
+      [
+        "modes",
+        "효과 선택",
+        "같은 문장에 적용할 방법을 고른다."
+      ]
+    ],
+    "states": [
+      "Typewriter → 순서대로 입력",
+      "Text Scramble → 기호가 글자로 정착",
+      "Split Text → 글자별 상승·등장"
+    ],
+    "check": "Intl.Segmenter의 grapheme 단위로 한글을 나눈다. 보조기기에는 완성 문장 하나를 제공한다. 모션 감소 시 최종 문장을 표시한다.",
+    "use": "word의 aria-label과 초기 표시 문구를 함께 바꾼다. 중요한 본문은 연출이 끝나기 전에 읽을 수 있게 둔다.",
+    "tags": [
+      "typewriter",
+      "scramble",
+      "split",
+      "text",
+      "타이핑",
+      "타자",
+      "한글",
+      "텍스트",
+      "모션"
+    ],
+    "sources": [
+      "video-motion",
+      "impeccable"
+    ],
+    "related": [
+      "stagger-reveal",
+      "type-scale"
+    ]
+  }
+]

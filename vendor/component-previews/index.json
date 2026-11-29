@@ -1,0 +1,3360 @@
+{
+  "astryx/alert-dialog": {
+    "signature": "2e3fb4d7148805b8",
+    "images": {
+      "light": "astryx--alert-dialog-2e3fb4d7148805b8-light.jpg",
+      "dark": "astryx--alert-dialog-2e3fb4d7148805b8-dark.jpg"
+    }
+  },
+  "astryx/app-shell": {
+    "signature": "3f924b966f8023ab",
+    "images": {
+      "light": "astryx--app-shell-3f924b966f8023ab-light.jpg",
+      "dark": "astryx--app-shell-3f924b966f8023ab-dark.jpg"
+    }
+  },
+  "astryx/aspect-ratio": {
+    "signature": "7f0f0752afa7529a",
+    "images": {
+      "light": "astryx--aspect-ratio-7f0f0752afa7529a-light.jpg",
+      "dark": "astryx--aspect-ratio-7f0f0752afa7529a-dark.jpg"
+    }
+  },
+  "astryx/avatar": {
+    "signature": "90d44d45153d8a1f",
+    "images": {
+      "light": "astryx--avatar-90d44d45153d8a1f-light.jpg",
+      "dark": "astryx--avatar-90d44d45153d8a1f-dark.jpg"
+    }
+  },
+  "astryx/avatar-group": {
+    "signature": "b65cefe9d3546f1a",
+    "images": {
+      "light": "astryx--avatar-group-b65cefe9d3546f1a-light.jpg",
+      "dark": "astryx--avatar-group-b65cefe9d3546f1a-dark.jpg"
+    }
+  },
+  "astryx/avatar-group-overflow": {
+    "signature": "6452ea852937fecf",
+    "images": {
+      "light": "astryx--avatar-group-overflow-6452ea852937fecf-light.jpg",
+      "dark": "astryx--avatar-group-overflow-6452ea852937fecf-dark.jpg"
+    }
+  },
+  "astryx/avatar-status-dot": {
+    "signature": "1bf227cefd649b7f",
+    "images": {
+      "light": "astryx--avatar-status-dot-1bf227cefd649b7f-light.jpg",
+      "dark": "astryx--avatar-status-dot-1bf227cefd649b7f-dark.jpg"
+    }
+  },
+  "astryx/badge": {
+    "signature": "2f0d6fce1ceeabc6",
+    "images": {
+      "light": "astryx--badge-2f0d6fce1ceeabc6-light.jpg",
+      "dark": "astryx--badge-2f0d6fce1ceeabc6-dark.jpg"
+    }
+  },
+  "astryx/banner": {
+    "signature": "b94127fcbb23bca1",
+    "images": {
+      "light": "astryx--banner-b94127fcbb23bca1-light.jpg",
+      "dark": "astryx--banner-b94127fcbb23bca1-dark.jpg"
+    }
+  },
+  "astryx/base-typeahead": {
+    "signature": "00ef935db469ac83",
+    "images": {
+      "light": "astryx--base-typeahead-00ef935db469ac83-light.jpg",
+      "dark": "astryx--base-typeahead-00ef935db469ac83-dark.jpg"
+    }
+  },
+  "astryx/blockquote": {
+    "signature": "b41ee1c5762a03ec",
+    "images": {
+      "light": "astryx--blockquote-b41ee1c5762a03ec-light.jpg",
+      "dark": "astryx--blockquote-b41ee1c5762a03ec-dark.jpg"
+    }
+  },
+  "astryx/bottom-sheet": {
+    "signature": "a17124d0d3bb4521",
+    "images": {
+      "light": "astryx--bottom-sheet-a17124d0d3bb4521-light.jpg",
+      "dark": "astryx--bottom-sheet-a17124d0d3bb4521-dark.jpg"
+    }
+  },
+  "astryx/bottom-sheet-switcher": {
+    "signature": "771c3ee0054342cf",
+    "images": {
+      "light": "astryx--bottom-sheet-switcher-771c3ee0054342cf-light.jpg",
+      "dark": "astryx--bottom-sheet-switcher-771c3ee0054342cf-dark.jpg"
+    }
+  },
+  "astryx/breadcrumb-item": {
+    "signature": "2d69e0cbe97bf406",
+    "images": {
+      "light": "astryx--breadcrumb-item-2d69e0cbe97bf406-light.jpg",
+      "dark": "astryx--breadcrumb-item-2d69e0cbe97bf406-dark.jpg"
+    }
+  },
+  "astryx/breadcrumbs": {
+    "signature": "f642650c75ccf075",
+    "images": {
+      "light": "astryx--breadcrumbs-f642650c75ccf075-light.jpg",
+      "dark": "astryx--breadcrumbs-f642650c75ccf075-dark.jpg"
+    }
+  },
+  "astryx/button": {
+    "signature": "f6e306d442231e29",
+    "images": {
+      "light": "astryx--button-f6e306d442231e29-light.jpg",
+      "lightActive": "astryx--button-f6e306d442231e29-light-active.jpg",
+      "dark": "astryx--button-f6e306d442231e29-dark.jpg",
+      "darkActive": "astryx--button-f6e306d442231e29-dark-active.jpg"
+    }
+  },
+  "astryx/button-group": {
+    "signature": "254ba8e034f5f994",
+    "images": {
+      "light": "astryx--button-group-254ba8e034f5f994-light.jpg",
+      "dark": "astryx--button-group-254ba8e034f5f994-dark.jpg"
+    }
+  },
+  "astryx/calendar": {
+    "signature": "2130973f4c38ecbc",
+    "images": {
+      "light": "astryx--calendar-2130973f4c38ecbc-light.jpg",
+      "dark": "astryx--calendar-2130973f4c38ecbc-dark.jpg"
+    }
+  },
+  "astryx/card": {
+    "signature": "3138cc5ac9c2da99",
+    "images": {
+      "light": "astryx--card-3138cc5ac9c2da99-light.jpg",
+      "dark": "astryx--card-3138cc5ac9c2da99-dark.jpg"
+    }
+  },
+  "astryx/carousel": {
+    "signature": "6fc831d0413f8dc4",
+    "images": {
+      "light": "astryx--carousel-6fc831d0413f8dc4-light.jpg",
+      "dark": "astryx--carousel-6fc831d0413f8dc4-dark.jpg"
+    }
+  },
+  "astryx/center": {
+    "signature": "8e27ac56203a1810",
+    "images": {
+      "light": "astryx--center-8e27ac56203a1810-light.jpg",
+      "dark": "astryx--center-8e27ac56203a1810-dark.jpg"
+    }
+  },
+  "astryx/chat-composer": {
+    "signature": "bd762e27d25340c6",
+    "images": {
+      "light": "astryx--chat-composer-bd762e27d25340c6-light.jpg",
+      "dark": "astryx--chat-composer-bd762e27d25340c6-dark.jpg"
+    }
+  },
+  "astryx/chat-composer-drawer": {
+    "signature": "c2383669d3e4f278",
+    "images": {
+      "light": "astryx--chat-composer-drawer-c2383669d3e4f278-light.jpg",
+      "dark": "astryx--chat-composer-drawer-c2383669d3e4f278-dark.jpg"
+    }
+  },
+  "astryx/chat-composer-input": {
+    "signature": "7da80aafbbb75955",
+    "images": {
+      "light": "astryx--chat-composer-input-7da80aafbbb75955-light.jpg",
+      "dark": "astryx--chat-composer-input-7da80aafbbb75955-dark.jpg"
+    }
+  },
+  "astryx/chat-dictation-button": {
+    "signature": "c7fdc38d7b39d5eb",
+    "images": {
+      "light": "astryx--chat-dictation-button-c7fdc38d7b39d5eb-light.jpg",
+      "dark": "astryx--chat-dictation-button-c7fdc38d7b39d5eb-dark.jpg"
+    }
+  },
+  "astryx/chat-layout": {
+    "signature": "32f5e4d10c51ff2d",
+    "images": {
+      "light": "astryx--chat-layout-32f5e4d10c51ff2d-light.jpg",
+      "dark": "astryx--chat-layout-32f5e4d10c51ff2d-dark.jpg"
+    }
+  },
+  "astryx/chat-layout-scroll-button": {
+    "signature": "99bc2e17630f4111",
+    "images": {
+      "light": "astryx--chat-layout-scroll-button-99bc2e17630f4111-light.jpg",
+      "dark": "astryx--chat-layout-scroll-button-99bc2e17630f4111-dark.jpg"
+    }
+  },
+  "astryx/chat-message": {
+    "signature": "bf4683b016b424c4",
+    "images": {
+      "light": "astryx--chat-message-bf4683b016b424c4-light.jpg",
+      "dark": "astryx--chat-message-bf4683b016b424c4-dark.jpg"
+    }
+  },
+  "astryx/chat-message-bubble": {
+    "signature": "a05c7df3648c7e84",
+    "images": {
+      "light": "astryx--chat-message-bubble-a05c7df3648c7e84-light.jpg",
+      "dark": "astryx--chat-message-bubble-a05c7df3648c7e84-dark.jpg"
+    }
+  },
+  "astryx/chat-message-list": {
+    "signature": "51cd011f0125c27a",
+    "images": {
+      "light": "astryx--chat-message-list-51cd011f0125c27a-light.jpg",
+      "dark": "astryx--chat-message-list-51cd011f0125c27a-dark.jpg"
+    }
+  },
+  "astryx/chat-message-metadata": {
+    "signature": "766c2bf2f6d01cca",
+    "images": {
+      "light": "astryx--chat-message-metadata-766c2bf2f6d01cca-light.jpg",
+      "dark": "astryx--chat-message-metadata-766c2bf2f6d01cca-dark.jpg"
+    }
+  },
+  "astryx/chat-send-button": {
+    "signature": "11809eda9255f45b",
+    "images": {
+      "light": "astryx--chat-send-button-11809eda9255f45b-light.jpg",
+      "dark": "astryx--chat-send-button-11809eda9255f45b-dark.jpg"
+    }
+  },
+  "astryx/chat-system-message": {
+    "signature": "57d67ff9ceaafa49",
+    "images": {
+      "light": "astryx--chat-system-message-57d67ff9ceaafa49-light.jpg",
+      "dark": "astryx--chat-system-message-57d67ff9ceaafa49-dark.jpg"
+    }
+  },
+  "astryx/chat-tokenized-text": {
+    "signature": "ab3360f1eedf1e01",
+    "images": {
+      "light": "astryx--chat-tokenized-text-ab3360f1eedf1e01-light.jpg",
+      "dark": "astryx--chat-tokenized-text-ab3360f1eedf1e01-dark.jpg"
+    }
+  },
+  "astryx/chat-tool-calls": {
+    "signature": "82a00d3adc2d65eb",
+    "images": {
+      "light": "astryx--chat-tool-calls-82a00d3adc2d65eb-light.jpg",
+      "dark": "astryx--chat-tool-calls-82a00d3adc2d65eb-dark.jpg"
+    }
+  },
+  "astryx/checkbox-input": {
+    "signature": "50f671597cb426fb",
+    "images": {
+      "light": "astryx--checkbox-input-50f671597cb426fb-light.jpg",
+      "dark": "astryx--checkbox-input-50f671597cb426fb-dark.jpg"
+    }
+  },
+  "astryx/checkbox-list": {
+    "signature": "8b920417ff66f41b",
+    "images": {
+      "light": "astryx--checkbox-list-8b920417ff66f41b-light.jpg",
+      "dark": "astryx--checkbox-list-8b920417ff66f41b-dark.jpg"
+    }
+  },
+  "astryx/checkbox-list-item": {
+    "signature": "d33c2e4ee6233a58",
+    "images": {
+      "light": "astryx--checkbox-list-item-d33c2e4ee6233a58-light.jpg",
+      "dark": "astryx--checkbox-list-item-d33c2e4ee6233a58-dark.jpg"
+    }
+  },
+  "astryx/citation": {
+    "signature": "23d63044dfcc3b21",
+    "images": {
+      "light": "astryx--citation-23d63044dfcc3b21-light.jpg",
+      "dark": "astryx--citation-23d63044dfcc3b21-dark.jpg"
+    }
+  },
+  "astryx/clickable-card": {
+    "signature": "ef4e26fe03feb8b8",
+    "images": {
+      "light": "astryx--clickable-card-ef4e26fe03feb8b8-light.jpg",
+      "dark": "astryx--clickable-card-ef4e26fe03feb8b8-dark.jpg"
+    }
+  },
+  "astryx/code": {
+    "signature": "a602ce3e9faabb5c",
+    "images": {
+      "light": "astryx--code-a602ce3e9faabb5c-light.jpg",
+      "dark": "astryx--code-a602ce3e9faabb5c-dark.jpg"
+    }
+  },
+  "astryx/code-block": {
+    "signature": "1f6551438af8a79a",
+    "images": {
+      "light": "astryx--code-block-1f6551438af8a79a-light.jpg",
+      "dark": "astryx--code-block-1f6551438af8a79a-dark.jpg"
+    }
+  },
+  "astryx/collapsible": {
+    "signature": "533363fe0fdad183",
+    "images": {
+      "light": "astryx--collapsible-533363fe0fdad183-light.jpg",
+      "lightActive": "astryx--collapsible-533363fe0fdad183-light-active.jpg",
+      "dark": "astryx--collapsible-533363fe0fdad183-dark.jpg",
+      "darkActive": "astryx--collapsible-533363fe0fdad183-dark-active.jpg"
+    }
+  },
+  "astryx/collapsible-group": {
+    "signature": "622b978edc6c6186",
+    "images": {
+      "light": "astryx--collapsible-group-622b978edc6c6186-light.jpg",
+      "dark": "astryx--collapsible-group-622b978edc6c6186-dark.jpg"
+    }
+  },
+  "astryx/command-palette": {
+    "signature": "2054987111aca882",
+    "images": {
+      "light": "astryx--command-palette-2054987111aca882-light.jpg",
+      "dark": "astryx--command-palette-2054987111aca882-dark.jpg"
+    }
+  },
+  "astryx/command-palette-empty": {
+    "signature": "882be0b7b294c337",
+    "images": {
+      "light": "astryx--command-palette-empty-882be0b7b294c337-light.jpg",
+      "dark": "astryx--command-palette-empty-882be0b7b294c337-dark.jpg"
+    }
+  },
+  "astryx/command-palette-footer": {
+    "signature": "76ba27527e5375f8",
+    "images": {
+      "light": "astryx--command-palette-footer-76ba27527e5375f8-light.jpg",
+      "dark": "astryx--command-palette-footer-76ba27527e5375f8-dark.jpg"
+    }
+  },
+  "astryx/command-palette-group": {
+    "signature": "5118dd4ec64a9f6e",
+    "images": {
+      "light": "astryx--command-palette-group-5118dd4ec64a9f6e-light.jpg",
+      "dark": "astryx--command-palette-group-5118dd4ec64a9f6e-dark.jpg"
+    }
+  },
+  "astryx/command-palette-input": {
+    "signature": "f489d883d3046e38",
+    "images": {
+      "light": "astryx--command-palette-input-f489d883d3046e38-light.jpg",
+      "dark": "astryx--command-palette-input-f489d883d3046e38-dark.jpg"
+    }
+  },
+  "astryx/command-palette-item": {
+    "signature": "7de786bee3a83111",
+    "images": {
+      "light": "astryx--command-palette-item-7de786bee3a83111-light.jpg",
+      "dark": "astryx--command-palette-item-7de786bee3a83111-dark.jpg"
+    }
+  },
+  "astryx/command-palette-list": {
+    "signature": "5116500342153703",
+    "images": {
+      "light": "astryx--command-palette-list-5116500342153703-light.jpg",
+      "dark": "astryx--command-palette-list-5116500342153703-dark.jpg"
+    }
+  },
+  "astryx/complex-selector": {
+    "signature": "44fe0df111973917",
+    "images": {
+      "light": "astryx--complex-selector-44fe0df111973917-light.jpg",
+      "dark": "astryx--complex-selector-44fe0df111973917-dark.jpg"
+    }
+  },
+  "astryx/context-menu": {
+    "signature": "a7f7d292239b64ee",
+    "images": {
+      "light": "astryx--context-menu-a7f7d292239b64ee-light.jpg",
+      "dark": "astryx--context-menu-a7f7d292239b64ee-dark.jpg"
+    }
+  },
+  "astryx/context-menu-item": {
+    "signature": "5b633c66261826d0",
+    "images": {
+      "light": "astryx--context-menu-item-5b633c66261826d0-light.jpg",
+      "dark": "astryx--context-menu-item-5b633c66261826d0-dark.jpg"
+    }
+  },
+  "astryx/date-input": {
+    "signature": "ab4a7dc97c873ff2",
+    "images": {
+      "light": "astryx--date-input-ab4a7dc97c873ff2-light.jpg",
+      "dark": "astryx--date-input-ab4a7dc97c873ff2-dark.jpg"
+    }
+  },
+  "astryx/date-range-input": {
+    "signature": "46f82cc6f540d290",
+    "images": {
+      "light": "astryx--date-range-input-46f82cc6f540d290-light.jpg",
+      "dark": "astryx--date-range-input-46f82cc6f540d290-dark.jpg"
+    }
+  },
+  "astryx/date-time-input": {
+    "signature": "549d04ef05383b5c",
+    "images": {
+      "light": "astryx--date-time-input-549d04ef05383b5c-light.jpg",
+      "dark": "astryx--date-time-input-549d04ef05383b5c-dark.jpg"
+    }
+  },
+  "astryx/dialog": {
+    "signature": "cfcc535af76b7046",
+    "images": {
+      "light": "astryx--dialog-cfcc535af76b7046-light.jpg",
+      "dark": "astryx--dialog-cfcc535af76b7046-dark.jpg"
+    }
+  },
+  "astryx/dialog-header": {
+    "signature": "e1ae1497c3104dc4",
+    "images": {
+      "light": "astryx--dialog-header-e1ae1497c3104dc4-light.jpg",
+      "dark": "astryx--dialog-header-e1ae1497c3104dc4-dark.jpg"
+    }
+  },
+  "astryx/divider": {
+    "signature": "d0f87c331d3204f0",
+    "images": {
+      "light": "astryx--divider-d0f87c331d3204f0-light.jpg",
+      "dark": "astryx--divider-d0f87c331d3204f0-dark.jpg"
+    }
+  },
+  "astryx/drawer": {
+    "signature": "16e460fee32febce",
+    "images": {
+      "light": "astryx--drawer-16e460fee32febce-light.jpg",
+      "dark": "astryx--drawer-16e460fee32febce-dark.jpg"
+    }
+  },
+  "astryx/drawer-header": {
+    "signature": "ddc22c9daa65aa71",
+    "images": {
+      "light": "astryx--drawer-header-ddc22c9daa65aa71-light.jpg",
+      "dark": "astryx--drawer-header-ddc22c9daa65aa71-dark.jpg"
+    }
+  },
+  "astryx/dropdown-menu": {
+    "signature": "33614cdadc12c9dc",
+    "images": {
+      "light": "astryx--dropdown-menu-33614cdadc12c9dc-light.jpg",
+      "lightActive": "astryx--dropdown-menu-33614cdadc12c9dc-light-active.jpg",
+      "dark": "astryx--dropdown-menu-33614cdadc12c9dc-dark.jpg",
+      "darkActive": "astryx--dropdown-menu-33614cdadc12c9dc-dark-active.jpg"
+    }
+  },
+  "astryx/dropdown-menu-checkbox-item": {
+    "signature": "e655dc9d06769717",
+    "images": {
+      "light": "astryx--dropdown-menu-checkbox-item-e655dc9d06769717-light.jpg",
+      "dark": "astryx--dropdown-menu-checkbox-item-e655dc9d06769717-dark.jpg"
+    }
+  },
+  "astryx/dropdown-menu-group": {
+    "signature": "6c7fe485539e0124",
+    "images": {
+      "light": "astryx--dropdown-menu-group-6c7fe485539e0124-light.jpg",
+      "dark": "astryx--dropdown-menu-group-6c7fe485539e0124-dark.jpg"
+    }
+  },
+  "astryx/dropdown-menu-item": {
+    "signature": "3ae352cd14dda25e",
+    "images": {
+      "light": "astryx--dropdown-menu-item-3ae352cd14dda25e-light.jpg",
+      "dark": "astryx--dropdown-menu-item-3ae352cd14dda25e-dark.jpg"
+    }
+  },
+  "astryx/empty-state": {
+    "signature": "f0d03ba7146f2433",
+    "images": {
+      "light": "astryx--empty-state-f0d03ba7146f2433-light.jpg",
+      "dark": "astryx--empty-state-f0d03ba7146f2433-dark.jpg"
+    }
+  },
+  "astryx/field": {
+    "signature": "afb9fafdd453b0f0",
+    "images": {
+      "light": "astryx--field-afb9fafdd453b0f0-light.jpg",
+      "dark": "astryx--field-afb9fafdd453b0f0-dark.jpg"
+    }
+  },
+  "astryx/field-label": {
+    "signature": "be53816cf092cf89",
+    "images": {
+      "light": "astryx--field-label-be53816cf092cf89-light.jpg",
+      "dark": "astryx--field-label-be53816cf092cf89-dark.jpg"
+    }
+  },
+  "astryx/field-status": {
+    "signature": "9996032fd49e1b66",
+    "images": {
+      "light": "astryx--field-status-9996032fd49e1b66-light.jpg",
+      "dark": "astryx--field-status-9996032fd49e1b66-dark.jpg"
+    }
+  },
+  "astryx/file-input": {
+    "signature": "bab38f218351c76d",
+    "images": {
+      "light": "astryx--file-input-bab38f218351c76d-light.jpg",
+      "dark": "astryx--file-input-bab38f218351c76d-dark.jpg"
+    }
+  },
+  "astryx/form-layout": {
+    "signature": "1fc378796e3250e7",
+    "images": {
+      "light": "astryx--form-layout-1fc378796e3250e7-light.jpg",
+      "dark": "astryx--form-layout-1fc378796e3250e7-dark.jpg"
+    }
+  },
+  "astryx/grid": {
+    "signature": "c586128b2b06e1d6",
+    "images": {
+      "light": "astryx--grid-c586128b2b06e1d6-light.jpg",
+      "dark": "astryx--grid-c586128b2b06e1d6-dark.jpg"
+    }
+  },
+  "astryx/grid-span": {
+    "signature": "bf6858470bf1fedd",
+    "images": {
+      "light": "astryx--grid-span-bf6858470bf1fedd-light.jpg",
+      "dark": "astryx--grid-span-bf6858470bf1fedd-dark.jpg"
+    }
+  },
+  "astryx/heading": {
+    "signature": "99d85cfa41f0968d",
+    "images": {
+      "light": "astryx--heading-99d85cfa41f0968d-light.jpg",
+      "dark": "astryx--heading-99d85cfa41f0968d-dark.jpg"
+    }
+  },
+  "astryx/hover-card": {
+    "signature": "0722788679a3e648",
+    "images": {
+      "light": "astryx--hover-card-0722788679a3e648-light.jpg",
+      "dark": "astryx--hover-card-0722788679a3e648-dark.jpg"
+    }
+  },
+  "astryx/hstack": {
+    "signature": "cea701d09e44adf2",
+    "images": {
+      "light": "astryx--hstack-cea701d09e44adf2-light.jpg",
+      "dark": "astryx--hstack-cea701d09e44adf2-dark.jpg"
+    }
+  },
+  "astryx/icon": {
+    "signature": "6d2bddedb52b486a",
+    "images": {
+      "light": "astryx--icon-6d2bddedb52b486a-light.jpg",
+      "dark": "astryx--icon-6d2bddedb52b486a-dark.jpg"
+    }
+  },
+  "astryx/icon-button": {
+    "signature": "5ab0d1d2a6ca4618",
+    "images": {
+      "light": "astryx--icon-button-5ab0d1d2a6ca4618-light.jpg",
+      "dark": "astryx--icon-button-5ab0d1d2a6ca4618-dark.jpg"
+    }
+  },
+  "astryx/info-tip": {
+    "signature": "430a459217918c15",
+    "images": {
+      "light": "astryx--info-tip-430a459217918c15-light.jpg",
+      "dark": "astryx--info-tip-430a459217918c15-dark.jpg"
+    }
+  },
+  "astryx/input-group": {
+    "signature": "00f29269c1219066",
+    "images": {
+      "light": "astryx--input-group-00f29269c1219066-light.jpg",
+      "dark": "astryx--input-group-00f29269c1219066-dark.jpg"
+    }
+  },
+  "astryx/input-group-text": {
+    "signature": "e73582c24c15917e",
+    "images": {
+      "light": "astryx--input-group-text-e73582c24c15917e-light.jpg",
+      "dark": "astryx--input-group-text-e73582c24c15917e-dark.jpg"
+    }
+  },
+  "astryx/internationalization-provider": {
+    "signature": "58324c3b3f195c27",
+    "images": {
+      "light": "astryx--internationalization-provider-58324c3b3f195c27-light.jpg",
+      "dark": "astryx--internationalization-provider-58324c3b3f195c27-dark.jpg"
+    }
+  },
+  "astryx/item": {
+    "signature": "881743e65586b765",
+    "images": {
+      "light": "astryx--item-881743e65586b765-light.jpg",
+      "dark": "astryx--item-881743e65586b765-dark.jpg"
+    }
+  },
+  "astryx/kbd": {
+    "signature": "2c463a08d20619c9",
+    "images": {
+      "light": "astryx--kbd-2c463a08d20619c9-light.jpg",
+      "dark": "astryx--kbd-2c463a08d20619c9-dark.jpg"
+    }
+  },
+  "astryx/layout": {
+    "signature": "16c1319167469fbb",
+    "images": {
+      "light": "astryx--layout-16c1319167469fbb-light.jpg",
+      "dark": "astryx--layout-16c1319167469fbb-dark.jpg"
+    }
+  },
+  "astryx/layout-content": {
+    "signature": "2895cc5e8a93c076",
+    "images": {
+      "light": "astryx--layout-content-2895cc5e8a93c076-light.jpg",
+      "dark": "astryx--layout-content-2895cc5e8a93c076-dark.jpg"
+    }
+  },
+  "astryx/layout-footer": {
+    "signature": "2adb060500cc69e6",
+    "images": {
+      "light": "astryx--layout-footer-2adb060500cc69e6-light.jpg",
+      "dark": "astryx--layout-footer-2adb060500cc69e6-dark.jpg"
+    }
+  },
+  "astryx/layout-header": {
+    "signature": "adbca27a99275f81",
+    "images": {
+      "light": "astryx--layout-header-adbca27a99275f81-light.jpg",
+      "dark": "astryx--layout-header-adbca27a99275f81-dark.jpg"
+    }
+  },
+  "astryx/layout-panel": {
+    "signature": "99face4895fde378",
+    "images": {
+      "light": "astryx--layout-panel-99face4895fde378-light.jpg",
+      "dark": "astryx--layout-panel-99face4895fde378-dark.jpg"
+    }
+  },
+  "astryx/lightbox": {
+    "signature": "d677c626971576f2",
+    "images": {
+      "light": "astryx--lightbox-d677c626971576f2-light.jpg",
+      "dark": "astryx--lightbox-d677c626971576f2-dark.jpg"
+    }
+  },
+  "astryx/link": {
+    "signature": "6ee38a6dabc2aa09",
+    "images": {
+      "light": "astryx--link-6ee38a6dabc2aa09-light.jpg",
+      "dark": "astryx--link-6ee38a6dabc2aa09-dark.jpg"
+    }
+  },
+  "astryx/link-provider": {
+    "signature": "ce5f57592c157278",
+    "images": {
+      "light": "astryx--link-provider-ce5f57592c157278-light.jpg",
+      "dark": "astryx--link-provider-ce5f57592c157278-dark.jpg"
+    }
+  },
+  "astryx/list": {
+    "signature": "23b79facdebbafa0",
+    "images": {
+      "light": "astryx--list-23b79facdebbafa0-light.jpg",
+      "dark": "astryx--list-23b79facdebbafa0-dark.jpg"
+    }
+  },
+  "astryx/list-item": {
+    "signature": "e523983f2da15674",
+    "images": {
+      "light": "astryx--list-item-e523983f2da15674-light.jpg",
+      "dark": "astryx--list-item-e523983f2da15674-dark.jpg"
+    }
+  },
+  "astryx/markdown": {
+    "signature": "0ade4b219b46540f",
+    "images": {
+      "light": "astryx--markdown-0ade4b219b46540f-light.jpg",
+      "dark": "astryx--markdown-0ade4b219b46540f-dark.jpg"
+    }
+  },
+  "astryx/media-theme": {
+    "signature": "10d02c147da570a8",
+    "images": {
+      "light": "astryx--media-theme-10d02c147da570a8-light.jpg",
+      "dark": "astryx--media-theme-10d02c147da570a8-dark.jpg"
+    }
+  },
+  "astryx/metadata-list": {
+    "signature": "61f2c5e8a56c3e5a",
+    "images": {
+      "light": "astryx--metadata-list-61f2c5e8a56c3e5a-light.jpg",
+      "dark": "astryx--metadata-list-61f2c5e8a56c3e5a-dark.jpg"
+    }
+  },
+  "astryx/metadata-list-item": {
+    "signature": "8cca0b26f6b95486",
+    "images": {
+      "light": "astryx--metadata-list-item-8cca0b26f6b95486-light.jpg",
+      "dark": "astryx--metadata-list-item-8cca0b26f6b95486-dark.jpg"
+    }
+  },
+  "astryx/mobile-nav": {
+    "signature": "89aa1525b5f37d3d",
+    "images": {
+      "light": "astryx--mobile-nav-89aa1525b5f37d3d-light.jpg",
+      "dark": "astryx--mobile-nav-89aa1525b5f37d3d-dark.jpg"
+    }
+  },
+  "astryx/mobile-nav-toggle": {
+    "signature": "5f7d5f4b9db1552a",
+    "images": {
+      "light": "astryx--mobile-nav-toggle-5f7d5f4b9db1552a-light.jpg",
+      "dark": "astryx--mobile-nav-toggle-5f7d5f4b9db1552a-dark.jpg"
+    }
+  },
+  "astryx/more-menu": {
+    "signature": "4b53668165c05fbd",
+    "images": {
+      "light": "astryx--more-menu-4b53668165c05fbd-light.jpg",
+      "dark": "astryx--more-menu-4b53668165c05fbd-dark.jpg"
+    }
+  },
+  "astryx/multi-selector": {
+    "signature": "9726d1db550764fc",
+    "images": {
+      "light": "astryx--multi-selector-9726d1db550764fc-light.jpg",
+      "dark": "astryx--multi-selector-9726d1db550764fc-dark.jpg"
+    }
+  },
+  "astryx/nav-heading-menu": {
+    "signature": "877f33237112059e",
+    "images": {
+      "light": "astryx--nav-heading-menu-877f33237112059e-light.jpg",
+      "dark": "astryx--nav-heading-menu-877f33237112059e-dark.jpg"
+    }
+  },
+  "astryx/nav-icon": {
+    "signature": "4df6b935d44aeb8c",
+    "images": {
+      "light": "astryx--nav-icon-4df6b935d44aeb8c-light.jpg",
+      "dark": "astryx--nav-icon-4df6b935d44aeb8c-dark.jpg"
+    }
+  },
+  "astryx/number-input": {
+    "signature": "984230e012076653",
+    "images": {
+      "light": "astryx--number-input-984230e012076653-light.jpg",
+      "dark": "astryx--number-input-984230e012076653-dark.jpg"
+    }
+  },
+  "astryx/outline": {
+    "signature": "417f55cf97928188",
+    "images": {
+      "light": "astryx--outline-417f55cf97928188-light.jpg",
+      "dark": "astryx--outline-417f55cf97928188-dark.jpg"
+    }
+  },
+  "astryx/overflow-list": {
+    "signature": "d09a617cf2bf5286",
+    "images": {
+      "light": "astryx--overflow-list-d09a617cf2bf5286-light.jpg",
+      "dark": "astryx--overflow-list-d09a617cf2bf5286-dark.jpg"
+    }
+  },
+  "astryx/overlay": {
+    "signature": "df0b76284bfc8081",
+    "images": {
+      "light": "astryx--overlay-df0b76284bfc8081-light.jpg",
+      "dark": "astryx--overlay-df0b76284bfc8081-dark.jpg"
+    }
+  },
+  "astryx/pagination": {
+    "signature": "20d7eb8b7b036926",
+    "images": {
+      "light": "astryx--pagination-20d7eb8b7b036926-light.jpg",
+      "dark": "astryx--pagination-20d7eb8b7b036926-dark.jpg"
+    }
+  },
+  "astryx/popover": {
+    "signature": "52b75097dfa2b0a4",
+    "images": {
+      "light": "astryx--popover-52b75097dfa2b0a4-light.jpg",
+      "lightActive": "astryx--popover-52b75097dfa2b0a4-light-active.jpg",
+      "dark": "astryx--popover-52b75097dfa2b0a4-dark.jpg",
+      "darkActive": "astryx--popover-52b75097dfa2b0a4-dark-active.jpg"
+    }
+  },
+  "astryx/power-search": {
+    "signature": "6cb817145dc5d633",
+    "images": {
+      "light": "astryx--power-search-6cb817145dc5d633-light.jpg",
+      "dark": "astryx--power-search-6cb817145dc5d633-dark.jpg"
+    }
+  },
+  "astryx/progress-bar": {
+    "signature": "7aaace5a010d5887",
+    "images": {
+      "light": "astryx--progress-bar-7aaace5a010d5887-light.jpg",
+      "dark": "astryx--progress-bar-7aaace5a010d5887-dark.jpg"
+    }
+  },
+  "astryx/radio-list": {
+    "signature": "ce156bfa913c39c7",
+    "images": {
+      "light": "astryx--radio-list-ce156bfa913c39c7-light.jpg",
+      "dark": "astryx--radio-list-ce156bfa913c39c7-dark.jpg"
+    }
+  },
+  "astryx/radio-list-item": {
+    "signature": "c474fa2b09486d27",
+    "images": {
+      "light": "astryx--radio-list-item-c474fa2b09486d27-light.jpg",
+      "dark": "astryx--radio-list-item-c474fa2b09486d27-dark.jpg"
+    }
+  },
+  "astryx/resize-handle": {
+    "signature": "5e59ea5868ebadf2",
+    "images": {
+      "light": "astryx--resize-handle-5e59ea5868ebadf2-light.jpg",
+      "dark": "astryx--resize-handle-5e59ea5868ebadf2-dark.jpg"
+    }
+  },
+  "astryx/rich-text-editor": {
+    "signature": "4863d33c81281f70",
+    "images": {
+      "light": "astryx--rich-text-editor-4863d33c81281f70-light.jpg",
+      "dark": "astryx--rich-text-editor-4863d33c81281f70-dark.jpg"
+    }
+  },
+  "astryx/rich-text-editor-toolbar": {
+    "signature": "447d7db62122ceb8",
+    "images": {
+      "light": "astryx--rich-text-editor-toolbar-447d7db62122ceb8-light.jpg",
+      "dark": "astryx--rich-text-editor-toolbar-447d7db62122ceb8-dark.jpg"
+    }
+  },
+  "astryx/scrollable-area": {
+    "signature": "5419c92de1dadd0b",
+    "images": {
+      "light": "astryx--scrollable-area-5419c92de1dadd0b-light.jpg",
+      "dark": "astryx--scrollable-area-5419c92de1dadd0b-dark.jpg"
+    }
+  },
+  "astryx/section": {
+    "signature": "0bb34ca299ffa96a",
+    "images": {
+      "light": "astryx--section-0bb34ca299ffa96a-light.jpg",
+      "dark": "astryx--section-0bb34ca299ffa96a-dark.jpg"
+    }
+  },
+  "astryx/segmented-control": {
+    "signature": "bff5fca183f2e540",
+    "images": {
+      "light": "astryx--segmented-control-bff5fca183f2e540-light.jpg",
+      "lightActive": "astryx--segmented-control-bff5fca183f2e540-light-active.jpg",
+      "dark": "astryx--segmented-control-bff5fca183f2e540-dark.jpg",
+      "darkActive": "astryx--segmented-control-bff5fca183f2e540-dark-active.jpg"
+    }
+  },
+  "astryx/segmented-control-item": {
+    "signature": "1807457617689eb5",
+    "images": {
+      "light": "astryx--segmented-control-item-1807457617689eb5-light.jpg",
+      "dark": "astryx--segmented-control-item-1807457617689eb5-dark.jpg"
+    }
+  },
+  "astryx/selectable-card": {
+    "signature": "08b357adcb18f3ac",
+    "images": {
+      "light": "astryx--selectable-card-08b357adcb18f3ac-light.jpg",
+      "dark": "astryx--selectable-card-08b357adcb18f3ac-dark.jpg"
+    }
+  },
+  "astryx/selector": {
+    "signature": "c6e0a0f5d591961f",
+    "images": {
+      "light": "astryx--selector-c6e0a0f5d591961f-light.jpg",
+      "dark": "astryx--selector-c6e0a0f5d591961f-dark.jpg"
+    }
+  },
+  "astryx/selector-option": {
+    "signature": "d6fc91e0dce6ed6a",
+    "images": {
+      "light": "astryx--selector-option-d6fc91e0dce6ed6a-light.jpg",
+      "dark": "astryx--selector-option-d6fc91e0dce6ed6a-dark.jpg"
+    }
+  },
+  "astryx/side-nav": {
+    "signature": "38bb8e93a372113b",
+    "images": {
+      "light": "astryx--side-nav-38bb8e93a372113b-light.jpg",
+      "dark": "astryx--side-nav-38bb8e93a372113b-dark.jpg"
+    }
+  },
+  "astryx/side-nav-collapse-button": {
+    "signature": "a2a1e81aefbfa2b9",
+    "images": {
+      "light": "astryx--side-nav-collapse-button-a2a1e81aefbfa2b9-light.jpg",
+      "dark": "astryx--side-nav-collapse-button-a2a1e81aefbfa2b9-dark.jpg"
+    }
+  },
+  "astryx/side-nav-heading": {
+    "signature": "cfd61f2822d0fbe8",
+    "images": {
+      "light": "astryx--side-nav-heading-cfd61f2822d0fbe8-light.jpg",
+      "dark": "astryx--side-nav-heading-cfd61f2822d0fbe8-dark.jpg"
+    }
+  },
+  "astryx/side-nav-item": {
+    "signature": "25d4c82bec813511",
+    "images": {
+      "light": "astryx--side-nav-item-25d4c82bec813511-light.jpg",
+      "dark": "astryx--side-nav-item-25d4c82bec813511-dark.jpg"
+    }
+  },
+  "astryx/side-nav-section": {
+    "signature": "584d8b566c98da56",
+    "images": {
+      "light": "astryx--side-nav-section-584d8b566c98da56-light.jpg",
+      "dark": "astryx--side-nav-section-584d8b566c98da56-dark.jpg"
+    }
+  },
+  "astryx/skeleton": {
+    "signature": "d41a71c0f78075e7",
+    "images": {
+      "light": "astryx--skeleton-d41a71c0f78075e7-light.jpg",
+      "dark": "astryx--skeleton-d41a71c0f78075e7-dark.jpg"
+    }
+  },
+  "astryx/slider": {
+    "signature": "aa368134fc3c9573",
+    "images": {
+      "light": "astryx--slider-aa368134fc3c9573-light.jpg",
+      "lightActive": "astryx--slider-aa368134fc3c9573-light-active.jpg",
+      "dark": "astryx--slider-aa368134fc3c9573-dark.jpg",
+      "darkActive": "astryx--slider-aa368134fc3c9573-dark-active.jpg"
+    }
+  },
+  "astryx/spinner": {
+    "signature": "d2f81f852a7667df",
+    "images": {
+      "light": "astryx--spinner-d2f81f852a7667df-light.jpg",
+      "dark": "astryx--spinner-d2f81f852a7667df-dark.jpg"
+    }
+  },
+  "astryx/stack": {
+    "signature": "6644fb52c0eef05f",
+    "images": {
+      "light": "astryx--stack-6644fb52c0eef05f-light.jpg",
+      "dark": "astryx--stack-6644fb52c0eef05f-dark.jpg"
+    }
+  },
+  "astryx/stack-item": {
+    "signature": "002426a5c114635a",
+    "images": {
+      "light": "astryx--stack-item-002426a5c114635a-light.jpg",
+      "dark": "astryx--stack-item-002426a5c114635a-dark.jpg"
+    }
+  },
+  "astryx/status-dot": {
+    "signature": "c9d337b48199ddf5",
+    "images": {
+      "light": "astryx--status-dot-c9d337b48199ddf5-light.jpg",
+      "dark": "astryx--status-dot-c9d337b48199ddf5-dark.jpg"
+    }
+  },
+  "astryx/step": {
+    "signature": "00b456f4b8eada08",
+    "images": {
+      "light": "astryx--step-00b456f4b8eada08-light.jpg",
+      "dark": "astryx--step-00b456f4b8eada08-dark.jpg"
+    }
+  },
+  "astryx/stepper": {
+    "signature": "92fcf3108d7a8aa3",
+    "images": {
+      "light": "astryx--stepper-92fcf3108d7a8aa3-light.jpg",
+      "dark": "astryx--stepper-92fcf3108d7a8aa3-dark.jpg"
+    }
+  },
+  "astryx/switch": {
+    "signature": "7146e5a222410b67",
+    "images": {
+      "light": "astryx--switch-7146e5a222410b67-light.jpg",
+      "lightActive": "astryx--switch-7146e5a222410b67-light-active.jpg",
+      "dark": "astryx--switch-7146e5a222410b67-dark.jpg",
+      "darkActive": "astryx--switch-7146e5a222410b67-dark-active.jpg"
+    }
+  },
+  "astryx/syntax-theme": {
+    "signature": "b089867df61e7135",
+    "images": {
+      "light": "astryx--syntax-theme-b089867df61e7135-light.jpg",
+      "dark": "astryx--syntax-theme-b089867df61e7135-dark.jpg"
+    }
+  },
+  "astryx/tab": {
+    "signature": "f3402aae29c2041b",
+    "images": {
+      "light": "astryx--tab-f3402aae29c2041b-light.jpg",
+      "dark": "astryx--tab-f3402aae29c2041b-dark.jpg"
+    }
+  },
+  "astryx/tab-list": {
+    "signature": "e04a0288f56b9a99",
+    "images": {
+      "light": "astryx--tab-list-e04a0288f56b9a99-light.jpg",
+      "dark": "astryx--tab-list-e04a0288f56b9a99-dark.jpg"
+    }
+  },
+  "astryx/tab-menu": {
+    "signature": "6a9bfb92f3bf751f",
+    "images": {
+      "light": "astryx--tab-menu-6a9bfb92f3bf751f-light.jpg",
+      "dark": "astryx--tab-menu-6a9bfb92f3bf751f-dark.jpg"
+    }
+  },
+  "astryx/table": {
+    "signature": "b9af508979383e57",
+    "images": {
+      "light": "astryx--table-b9af508979383e57-light.jpg",
+      "dark": "astryx--table-b9af508979383e57-dark.jpg"
+    }
+  },
+  "astryx/table-body": {
+    "signature": "d954d0b7b13c12d8",
+    "images": {
+      "light": "astryx--table-body-d954d0b7b13c12d8-light.jpg",
+      "dark": "astryx--table-body-d954d0b7b13c12d8-dark.jpg"
+    }
+  },
+  "astryx/table-cell": {
+    "signature": "d954d0b7b13c12d8",
+    "images": {
+      "light": "astryx--table-cell-d954d0b7b13c12d8-light.jpg",
+      "dark": "astryx--table-cell-d954d0b7b13c12d8-dark.jpg"
+    }
+  },
+  "astryx/table-header": {
+    "signature": "d954d0b7b13c12d8",
+    "images": {
+      "light": "astryx--table-header-d954d0b7b13c12d8-light.jpg",
+      "dark": "astryx--table-header-d954d0b7b13c12d8-dark.jpg"
+    }
+  },
+  "astryx/table-header-cell": {
+    "signature": "d954d0b7b13c12d8",
+    "images": {
+      "light": "astryx--table-header-cell-d954d0b7b13c12d8-light.jpg",
+      "dark": "astryx--table-header-cell-d954d0b7b13c12d8-dark.jpg"
+    }
+  },
+  "astryx/table-row": {
+    "signature": "d954d0b7b13c12d8",
+    "images": {
+      "light": "astryx--table-row-d954d0b7b13c12d8-light.jpg",
+      "dark": "astryx--table-row-d954d0b7b13c12d8-dark.jpg"
+    }
+  },
+  "astryx/table-selection-toolbar": {
+    "signature": "b3c5cfce63243b92",
+    "images": {
+      "light": "astryx--table-selection-toolbar-b3c5cfce63243b92-light.jpg",
+      "dark": "astryx--table-selection-toolbar-b3c5cfce63243b92-dark.jpg"
+    }
+  },
+  "astryx/text": {
+    "signature": "dc79a9e4d96ac2b5",
+    "images": {
+      "light": "astryx--text-dc79a9e4d96ac2b5-light.jpg",
+      "dark": "astryx--text-dc79a9e4d96ac2b5-dark.jpg"
+    }
+  },
+  "astryx/text-area": {
+    "signature": "d0aafc32a891321b",
+    "images": {
+      "light": "astryx--text-area-d0aafc32a891321b-light.jpg",
+      "dark": "astryx--text-area-d0aafc32a891321b-dark.jpg"
+    }
+  },
+  "astryx/text-input": {
+    "signature": "4b16f8075865593a",
+    "images": {
+      "light": "astryx--text-input-4b16f8075865593a-light.jpg",
+      "dark": "astryx--text-input-4b16f8075865593a-dark.jpg"
+    }
+  },
+  "astryx/theme": {
+    "signature": "03c340fd058cbea9",
+    "images": {
+      "light": "astryx--theme-03c340fd058cbea9-light.jpg",
+      "dark": "astryx--theme-03c340fd058cbea9-dark.jpg"
+    }
+  },
+  "astryx/thumbnail": {
+    "signature": "c15bace11780bd78",
+    "images": {
+      "light": "astryx--thumbnail-c15bace11780bd78-light.jpg",
+      "dark": "astryx--thumbnail-c15bace11780bd78-dark.jpg"
+    }
+  },
+  "astryx/time-input": {
+    "signature": "710fea346a3cbf1b",
+    "images": {
+      "light": "astryx--time-input-710fea346a3cbf1b-light.jpg",
+      "dark": "astryx--time-input-710fea346a3cbf1b-dark.jpg"
+    }
+  },
+  "astryx/timer": {
+    "signature": "c2b4e93b496e9d4c",
+    "images": {
+      "light": "astryx--timer-c2b4e93b496e9d4c-light.jpg",
+      "dark": "astryx--timer-c2b4e93b496e9d4c-dark.jpg"
+    }
+  },
+  "astryx/timestamp": {
+    "signature": "1a897e2212b9bdea",
+    "images": {
+      "light": "astryx--timestamp-1a897e2212b9bdea-light.jpg",
+      "dark": "astryx--timestamp-1a897e2212b9bdea-dark.jpg"
+    }
+  },
+  "astryx/toast": {
+    "signature": "b16a314c148bc8bb",
+    "images": {
+      "light": "astryx--toast-b16a314c148bc8bb-light.jpg",
+      "dark": "astryx--toast-b16a314c148bc8bb-dark.jpg"
+    }
+  },
+  "astryx/toggle-button": {
+    "signature": "27c3438267373dc0",
+    "images": {
+      "light": "astryx--toggle-button-27c3438267373dc0-light.jpg",
+      "dark": "astryx--toggle-button-27c3438267373dc0-dark.jpg"
+    }
+  },
+  "astryx/toggle-button-group": {
+    "signature": "89e4cbccd6dd7dde",
+    "images": {
+      "light": "astryx--toggle-button-group-89e4cbccd6dd7dde-light.jpg",
+      "dark": "astryx--toggle-button-group-89e4cbccd6dd7dde-dark.jpg"
+    }
+  },
+  "astryx/token": {
+    "signature": "eb7cb3f2581d4b27",
+    "images": {
+      "light": "astryx--token-eb7cb3f2581d4b27-light.jpg",
+      "dark": "astryx--token-eb7cb3f2581d4b27-dark.jpg"
+    }
+  },
+  "astryx/tokenizer": {
+    "signature": "7dd72cb286a781c3",
+    "images": {
+      "light": "astryx--tokenizer-7dd72cb286a781c3-light.jpg",
+      "dark": "astryx--tokenizer-7dd72cb286a781c3-dark.jpg"
+    }
+  },
+  "astryx/toolbar": {
+    "signature": "7b059ca869947bf6",
+    "images": {
+      "light": "astryx--toolbar-7b059ca869947bf6-light.jpg",
+      "dark": "astryx--toolbar-7b059ca869947bf6-dark.jpg"
+    }
+  },
+  "astryx/tooltip": {
+    "signature": "78bd4dc9e4fd8c98",
+    "images": {
+      "light": "astryx--tooltip-78bd4dc9e4fd8c98-light.jpg",
+      "lightActive": "astryx--tooltip-78bd4dc9e4fd8c98-light-active.jpg",
+      "dark": "astryx--tooltip-78bd4dc9e4fd8c98-dark.jpg",
+      "darkActive": "astryx--tooltip-78bd4dc9e4fd8c98-dark-active.jpg"
+    }
+  },
+  "astryx/top-nav": {
+    "signature": "ec8e60e8a4b3b809",
+    "images": {
+      "light": "astryx--top-nav-ec8e60e8a4b3b809-light.jpg",
+      "dark": "astryx--top-nav-ec8e60e8a4b3b809-dark.jpg"
+    }
+  },
+  "astryx/top-nav-heading": {
+    "signature": "71f59d0f353a63e8",
+    "images": {
+      "light": "astryx--top-nav-heading-71f59d0f353a63e8-light.jpg",
+      "dark": "astryx--top-nav-heading-71f59d0f353a63e8-dark.jpg"
+    }
+  },
+  "astryx/top-nav-item": {
+    "signature": "f3cf6ab8230c8698",
+    "images": {
+      "light": "astryx--top-nav-item-f3cf6ab8230c8698-light.jpg",
+      "dark": "astryx--top-nav-item-f3cf6ab8230c8698-dark.jpg"
+    }
+  },
+  "astryx/top-nav-mega-menu": {
+    "signature": "27d56b52274d20d7",
+    "images": {
+      "light": "astryx--top-nav-mega-menu-27d56b52274d20d7-light.jpg",
+      "dark": "astryx--top-nav-mega-menu-27d56b52274d20d7-dark.jpg"
+    }
+  },
+  "astryx/top-nav-mega-menu-featured-card": {
+    "signature": "b4367b72a2fda345",
+    "images": {
+      "light": "astryx--top-nav-mega-menu-featured-card-b4367b72a2fda345-light.jpg",
+      "dark": "astryx--top-nav-mega-menu-featured-card-b4367b72a2fda345-dark.jpg"
+    }
+  },
+  "astryx/top-nav-mega-menu-item": {
+    "signature": "b8ebbad69bbcfa7b",
+    "images": {
+      "light": "astryx--top-nav-mega-menu-item-b8ebbad69bbcfa7b-light.jpg",
+      "dark": "astryx--top-nav-mega-menu-item-b8ebbad69bbcfa7b-dark.jpg"
+    }
+  },
+  "astryx/top-nav-menu": {
+    "signature": "c8772b8338c6e344",
+    "images": {
+      "light": "astryx--top-nav-menu-c8772b8338c6e344-light.jpg",
+      "dark": "astryx--top-nav-menu-c8772b8338c6e344-dark.jpg"
+    }
+  },
+  "astryx/tree-list": {
+    "signature": "0510e432696a891f",
+    "images": {
+      "light": "astryx--tree-list-0510e432696a891f-light.jpg",
+      "dark": "astryx--tree-list-0510e432696a891f-dark.jpg"
+    }
+  },
+  "astryx/typeahead": {
+    "signature": "1ebc1110cccb0940",
+    "images": {
+      "light": "astryx--typeahead-1ebc1110cccb0940-light.jpg",
+      "dark": "astryx--typeahead-1ebc1110cccb0940-dark.jpg"
+    }
+  },
+  "astryx/typeahead-item": {
+    "signature": "24aecb0e10e01762",
+    "images": {
+      "light": "astryx--typeahead-item-24aecb0e10e01762-light.jpg",
+      "dark": "astryx--typeahead-item-24aecb0e10e01762-dark.jpg"
+    }
+  },
+  "astryx/visually-hidden": {
+    "signature": "fd326d176259f7d8",
+    "images": {
+      "light": "astryx--visually-hidden-fd326d176259f7d8-light.jpg",
+      "dark": "astryx--visually-hidden-fd326d176259f7d8-dark.jpg"
+    }
+  },
+  "astryx/vstack": {
+    "signature": "4957b1986bdeaa82",
+    "images": {
+      "light": "astryx--vstack-4957b1986bdeaa82-light.jpg",
+      "dark": "astryx--vstack-4957b1986bdeaa82-dark.jpg"
+    }
+  },
+  "base-ui/accordion": {
+    "signature": "b978e57f30cc0500",
+    "images": {
+      "light": "base-ui--accordion-b978e57f30cc0500-light.jpg",
+      "lightActive": "base-ui--accordion-b978e57f30cc0500-light-active.jpg"
+    }
+  },
+  "base-ui/alert-dialog": {
+    "signature": "2ae20ad794c44cbb",
+    "images": {
+      "light": "base-ui--alert-dialog-2ae20ad794c44cbb-light.jpg",
+      "lightActive": "base-ui--alert-dialog-2ae20ad794c44cbb-light-active.jpg"
+    }
+  },
+  "base-ui/autocomplete": {
+    "signature": "a9eedaa39339e5eb",
+    "images": {
+      "light": "base-ui--autocomplete-a9eedaa39339e5eb-light.jpg"
+    }
+  },
+  "base-ui/avatar": {
+    "signature": "55dda52340a0cde0",
+    "images": {
+      "light": "base-ui--avatar-55dda52340a0cde0-light.jpg"
+    }
+  },
+  "base-ui/button": {
+    "signature": "c1f1ee2874a31946",
+    "images": {
+      "light": "base-ui--button-c1f1ee2874a31946-light.jpg",
+      "lightActive": "base-ui--button-c1f1ee2874a31946-light-active.jpg"
+    }
+  },
+  "base-ui/checkbox": {
+    "signature": "e9fcd0fc2ec106c6",
+    "images": {
+      "light": "base-ui--checkbox-e9fcd0fc2ec106c6-light.jpg",
+      "lightActive": "base-ui--checkbox-e9fcd0fc2ec106c6-light-active.jpg"
+    }
+  },
+  "base-ui/checkbox-group": {
+    "signature": "dd0796ac35c3d9fe",
+    "images": {
+      "light": "base-ui--checkbox-group-dd0796ac35c3d9fe-light.jpg"
+    }
+  },
+  "base-ui/collapsible": {
+    "signature": "97597ec7fa19b8ed",
+    "images": {
+      "light": "base-ui--collapsible-97597ec7fa19b8ed-light.jpg",
+      "lightActive": "base-ui--collapsible-97597ec7fa19b8ed-light-active.jpg"
+    }
+  },
+  "base-ui/combobox": {
+    "signature": "bdc8534230b6c81e",
+    "images": {
+      "light": "base-ui--combobox-bdc8534230b6c81e-light.jpg",
+      "lightActive": "base-ui--combobox-bdc8534230b6c81e-light-active.jpg"
+    }
+  },
+  "base-ui/context-menu": {
+    "signature": "89a50ce5eced593e",
+    "images": {
+      "light": "base-ui--context-menu-89a50ce5eced593e-light.jpg"
+    }
+  },
+  "base-ui/dialog": {
+    "signature": "0294e1b68831a210",
+    "images": {
+      "light": "base-ui--dialog-0294e1b68831a210-light.jpg",
+      "lightActive": "base-ui--dialog-0294e1b68831a210-light-active.jpg"
+    }
+  },
+  "base-ui/drawer": {
+    "signature": "d8e3ff4aa6e518fa",
+    "images": {
+      "light": "base-ui--drawer-d8e3ff4aa6e518fa-light.jpg",
+      "lightActive": "base-ui--drawer-d8e3ff4aa6e518fa-light-active.jpg"
+    }
+  },
+  "base-ui/field": {
+    "signature": "76d40dc5da51a41e",
+    "images": {
+      "light": "base-ui--field-76d40dc5da51a41e-light.jpg"
+    }
+  },
+  "base-ui/fieldset": {
+    "signature": "5a076f174abc7ce4",
+    "images": {
+      "light": "base-ui--fieldset-5a076f174abc7ce4-light.jpg"
+    }
+  },
+  "base-ui/form": {
+    "signature": "5b719254e8d2e246",
+    "images": {
+      "light": "base-ui--form-5b719254e8d2e246-light.jpg"
+    }
+  },
+  "base-ui/input": {
+    "signature": "b9773695678bd8ab",
+    "images": {
+      "light": "base-ui--input-b9773695678bd8ab-light.jpg"
+    }
+  },
+  "base-ui/menu": {
+    "signature": "44781f7c56552454",
+    "images": {
+      "light": "base-ui--menu-44781f7c56552454-light.jpg"
+    }
+  },
+  "base-ui/menubar": {
+    "signature": "f1022c70f826caf3",
+    "images": {
+      "light": "base-ui--menubar-f1022c70f826caf3-light.jpg",
+      "lightActive": "base-ui--menubar-f1022c70f826caf3-light-active.jpg"
+    }
+  },
+  "base-ui/meter": {
+    "signature": "74c672d266f3af5d",
+    "images": {
+      "light": "base-ui--meter-74c672d266f3af5d-light.jpg"
+    }
+  },
+  "base-ui/navigation-menu": {
+    "signature": "3217891b5e3f6d9e",
+    "images": {
+      "light": "base-ui--navigation-menu-3217891b5e3f6d9e-light.jpg",
+      "lightActive": "base-ui--navigation-menu-3217891b5e3f6d9e-light-active.jpg"
+    }
+  },
+  "base-ui/number-field": {
+    "signature": "93dcfc4a00bd7b9f",
+    "images": {
+      "light": "base-ui--number-field-93dcfc4a00bd7b9f-light.jpg"
+    }
+  },
+  "base-ui/otp-field": {
+    "signature": "6334e8e8d50db965",
+    "images": {
+      "light": "base-ui--otp-field-6334e8e8d50db965-light.jpg"
+    }
+  },
+  "base-ui/popover": {
+    "signature": "bfa44fcf0a8fb90b",
+    "images": {
+      "light": "base-ui--popover-bfa44fcf0a8fb90b-light.jpg",
+      "lightActive": "base-ui--popover-bfa44fcf0a8fb90b-light-active.jpg"
+    }
+  },
+  "base-ui/preview-card": {
+    "signature": "efc3f12426a381e0",
+    "images": {
+      "light": "base-ui--preview-card-efc3f12426a381e0-light.jpg"
+    }
+  },
+  "base-ui/progress": {
+    "signature": "4ca2d4337145fbe4",
+    "images": {
+      "light": "base-ui--progress-4ca2d4337145fbe4-light.jpg"
+    }
+  },
+  "base-ui/radio-group": {
+    "signature": "b9aa0e92d4eb3c67",
+    "images": {
+      "light": "base-ui--radio-group-b9aa0e92d4eb3c67-light.jpg",
+      "lightActive": "base-ui--radio-group-b9aa0e92d4eb3c67-light-active.jpg"
+    }
+  },
+  "base-ui/scroll-area": {
+    "signature": "1a08b7ae5aef22c2",
+    "images": {
+      "light": "base-ui--scroll-area-1a08b7ae5aef22c2-light.jpg"
+    }
+  },
+  "base-ui/select": {
+    "signature": "ae65691b6b8919b2",
+    "images": {
+      "light": "base-ui--select-ae65691b6b8919b2-light.jpg",
+      "lightActive": "base-ui--select-ae65691b6b8919b2-light-active.jpg"
+    }
+  },
+  "base-ui/separator": {
+    "signature": "faf96765d207bd97",
+    "images": {
+      "light": "base-ui--separator-faf96765d207bd97-light.jpg"
+    }
+  },
+  "base-ui/slider": {
+    "signature": "9aae738dd326989d",
+    "images": {
+      "light": "base-ui--slider-9aae738dd326989d-light.jpg",
+      "lightActive": "base-ui--slider-9aae738dd326989d-light-active.jpg"
+    }
+  },
+  "base-ui/switch": {
+    "signature": "2817ea3ff2934b65",
+    "images": {
+      "light": "base-ui--switch-2817ea3ff2934b65-light.jpg",
+      "lightActive": "base-ui--switch-2817ea3ff2934b65-light-active.jpg"
+    }
+  },
+  "base-ui/tabs": {
+    "signature": "ae43ee9de1083149",
+    "images": {
+      "light": "base-ui--tabs-ae43ee9de1083149-light.jpg",
+      "lightActive": "base-ui--tabs-ae43ee9de1083149-light-active.jpg"
+    }
+  },
+  "base-ui/toast": {
+    "signature": "c7e7e8897a5a3e6b",
+    "images": {
+      "light": "base-ui--toast-c7e7e8897a5a3e6b-light.jpg"
+    }
+  },
+  "base-ui/toggle": {
+    "signature": "254d2081ffd8f075",
+    "images": {
+      "light": "base-ui--toggle-254d2081ffd8f075-light.jpg",
+      "lightActive": "base-ui--toggle-254d2081ffd8f075-light-active.jpg"
+    }
+  },
+  "base-ui/toggle-group": {
+    "signature": "e5391c7a0dd8fb6e",
+    "images": {
+      "light": "base-ui--toggle-group-e5391c7a0dd8fb6e-light.jpg",
+      "lightActive": "base-ui--toggle-group-e5391c7a0dd8fb6e-light-active.jpg"
+    }
+  },
+  "base-ui/toolbar": {
+    "signature": "5a38cc488b26fdc1",
+    "images": {
+      "light": "base-ui--toolbar-5a38cc488b26fdc1-light.jpg"
+    }
+  },
+  "base-ui/tooltip": {
+    "signature": "5aa8bfcab7fcc348",
+    "images": {
+      "light": "base-ui--tooltip-5aa8bfcab7fcc348-light.jpg"
+    }
+  },
+  "beautifului/approval-card": {
+    "signature": "9703067a4e6fb6ec",
+    "images": {
+      "light": "beautifului--approval-card-9703067a4e6fb6ec-light.jpg"
+    }
+  },
+  "beautifului/chat-composer": {
+    "signature": "90f30b2e7efcbbb5",
+    "images": {
+      "light": "beautifului--chat-composer-90f30b2e7efcbbb5-light.jpg"
+    }
+  },
+  "beautifului/code-block": {
+    "signature": "3b6dc14de2557c6b",
+    "images": {
+      "light": "beautifului--code-block-3b6dc14de2557c6b-light.jpg"
+    }
+  },
+  "beautifului/context-cards": {
+    "signature": "fa52e0ac0c938b26",
+    "images": {
+      "light": "beautifului--context-cards-fa52e0ac0c938b26-light.jpg"
+    }
+  },
+  "beautifului/diff-table": {
+    "signature": "0b79d839b04aaafb",
+    "images": {
+      "light": "beautifului--diff-table-0b79d839b04aaafb-light.jpg"
+    }
+  },
+  "beautifului/filter-table": {
+    "signature": "4c4eb2a5d4028c08",
+    "images": {
+      "light": "beautifului--filter-table-4c4eb2a5d4028c08-light.jpg"
+    }
+  },
+  "beautifului/fine-tune-card": {
+    "signature": "8fdb324c265ba35e",
+    "images": {
+      "light": "beautifului--fine-tune-card-8fdb324c265ba35e-light.jpg"
+    }
+  },
+  "beautifului/flowchart": {
+    "signature": "1b5d4c663e480e84",
+    "images": {
+      "light": "beautifului--flowchart-1b5d4c663e480e84-light.jpg"
+    }
+  },
+  "beautifului/insight-cards": {
+    "signature": "338270d6c80709c5",
+    "images": {
+      "light": "beautifului--insight-cards-338270d6c80709c5-light.jpg"
+    }
+  },
+  "beautifului/loading-state": {
+    "signature": "679d138f01579592",
+    "images": {
+      "light": "beautifului--loading-state-679d138f01579592-light.jpg"
+    }
+  },
+  "beautifului/prompt-bar": {
+    "signature": "ef4864ef7e371b01",
+    "images": {
+      "light": "beautifului--prompt-bar-ef4864ef7e371b01-light.jpg"
+    }
+  },
+  "beautifului/recommendation-card": {
+    "signature": "89ebc70f95191177",
+    "images": {
+      "light": "beautifului--recommendation-card-89ebc70f95191177-light.jpg"
+    }
+  },
+  "beautifului/records-table": {
+    "signature": "b12a522c2a4ac17d",
+    "images": {
+      "light": "beautifului--records-table-b12a522c2a4ac17d-light.jpg"
+    }
+  },
+  "beautifului/search": {
+    "signature": "435e2fff02438612",
+    "images": {
+      "light": "beautifului--search-435e2fff02438612-light.jpg"
+    }
+  },
+  "beautifului/selection-actions": {
+    "signature": "fa747e8fca7f72ba",
+    "images": {
+      "light": "beautifului--selection-actions-fa747e8fca7f72ba-light.jpg"
+    }
+  },
+  "beautifului/streaming-text": {
+    "signature": "93162504f785de43",
+    "images": {
+      "light": "beautifului--streaming-text-93162504f785de43-light.jpg"
+    }
+  },
+  "beautifului/task-rows": {
+    "signature": "22de2fe37e79306a",
+    "images": {
+      "light": "beautifului--task-rows-22de2fe37e79306a-light.jpg"
+    }
+  },
+  "beautifului/thinking-state": {
+    "signature": "98e0a998004c4659",
+    "images": {
+      "light": "beautifului--thinking-state-98e0a998004c4659-light.jpg"
+    }
+  },
+  "beautifului/tool-chips": {
+    "signature": "1dec1656a1b93589",
+    "images": {
+      "light": "beautifului--tool-chips-1dec1656a1b93589-light.jpg"
+    }
+  },
+  "cmdk/command": {
+    "signature": "159b7c4b68e6edeb",
+    "images": {
+      "light": "cmdk--command-159b7c4b68e6edeb-light.jpg"
+    }
+  },
+  "magic-ui/android": {
+    "signature": "e8d2ab6b6cf67c53",
+    "images": {
+      "light": "magic-ui--android-e8d2ab6b6cf67c53-light.jpg"
+    }
+  },
+  "magic-ui/animated-beam": {
+    "signature": "6d0cae6b5635f0e8",
+    "images": {
+      "light": "magic-ui--animated-beam-6d0cae6b5635f0e8-light.jpg"
+    }
+  },
+  "magic-ui/animated-circular-progress-bar": {
+    "signature": "62e92316091ef835",
+    "images": {
+      "light": "magic-ui--animated-circular-progress-bar-62e92316091ef835-light.jpg"
+    }
+  },
+  "magic-ui/animated-gradient-text": {
+    "signature": "c97618edb706603c",
+    "images": {
+      "light": "magic-ui--animated-gradient-text-c97618edb706603c-light.jpg"
+    }
+  },
+  "magic-ui/animated-grid-pattern": {
+    "signature": "fd9bb63e762d90ae",
+    "images": {
+      "light": "magic-ui--animated-grid-pattern-fd9bb63e762d90ae-light.jpg"
+    }
+  },
+  "magic-ui/animated-list": {
+    "signature": "84dbd4d6b8cb97cd",
+    "images": {
+      "light": "magic-ui--animated-list-84dbd4d6b8cb97cd-light.jpg"
+    }
+  },
+  "magic-ui/animated-shiny-text": {
+    "signature": "1d02aeb461e7e7ce",
+    "images": {
+      "light": "magic-ui--animated-shiny-text-1d02aeb461e7e7ce-light.jpg"
+    }
+  },
+  "magic-ui/animated-theme-toggler": {
+    "signature": "740a7d659cfa5300",
+    "images": {
+      "light": "magic-ui--animated-theme-toggler-740a7d659cfa5300-light.jpg"
+    }
+  },
+  "magic-ui/aurora-text": {
+    "signature": "be175eb59157e12f",
+    "images": {
+      "light": "magic-ui--aurora-text-be175eb59157e12f-light.jpg"
+    }
+  },
+  "magic-ui/avatar-circles": {
+    "signature": "963f98ae48c4a9d2",
+    "images": {
+      "light": "magic-ui--avatar-circles-963f98ae48c4a9d2-light.jpg"
+    }
+  },
+  "magic-ui/backlight": {
+    "signature": "94a6f1b0195e3076",
+    "images": {
+      "light": "magic-ui--backlight-94a6f1b0195e3076-light.jpg"
+    }
+  },
+  "magic-ui/bento-grid": {
+    "signature": "c69e55c591721e57",
+    "images": {
+      "light": "magic-ui--bento-grid-c69e55c591721e57-light.jpg"
+    }
+  },
+  "magic-ui/blur-fade": {
+    "signature": "f963dd371dac45ad",
+    "images": {
+      "light": "magic-ui--blur-fade-f963dd371dac45ad-light.jpg"
+    }
+  },
+  "magic-ui/border-beam": {
+    "signature": "b06a0ffc89bc056b",
+    "images": {
+      "light": "magic-ui--border-beam-b06a0ffc89bc056b-light.jpg"
+    }
+  },
+  "magic-ui/code-comparison": {
+    "signature": "a5a4fff64bf83d43",
+    "images": {
+      "light": "magic-ui--code-comparison-a5a4fff64bf83d43-light.jpg"
+    }
+  },
+  "magic-ui/comic-text": {
+    "signature": "635136af3bd66e9a",
+    "images": {
+      "light": "magic-ui--comic-text-635136af3bd66e9a-light.jpg"
+    }
+  },
+  "magic-ui/confetti": {
+    "signature": "4f0542d55c4485b7",
+    "images": {
+      "light": "magic-ui--confetti-4f0542d55c4485b7-light.jpg"
+    }
+  },
+  "magic-ui/cool-mode": {
+    "signature": "4ecd27159de98ca4",
+    "images": {
+      "light": "magic-ui--cool-mode-4ecd27159de98ca4-light.jpg"
+    }
+  },
+  "magic-ui/dia-text-reveal": {
+    "signature": "6352667d68a5f41f",
+    "images": {
+      "light": "magic-ui--dia-text-reveal-6352667d68a5f41f-light.jpg"
+    }
+  },
+  "magic-ui/dither": {
+    "signature": "f2116bfbf434b9c8",
+    "images": {
+      "light": "magic-ui--dither-f2116bfbf434b9c8-light.jpg"
+    }
+  },
+  "magic-ui/dock": {
+    "signature": "bab967f2b1ee9716",
+    "images": {
+      "light": "magic-ui--dock-bab967f2b1ee9716-light.jpg"
+    }
+  },
+  "magic-ui/dot-pattern": {
+    "signature": "5cb8fcc65f8cbc4f",
+    "images": {
+      "light": "magic-ui--dot-pattern-5cb8fcc65f8cbc4f-light.jpg"
+    }
+  },
+  "magic-ui/dotted-map": {
+    "signature": "66a080786669a82a",
+    "images": {
+      "light": "magic-ui--dotted-map-66a080786669a82a-light.jpg"
+    }
+  },
+  "magic-ui/file-tree": {
+    "signature": "be6faae7031343b6",
+    "images": {
+      "light": "magic-ui--file-tree-be6faae7031343b6-light.jpg"
+    }
+  },
+  "magic-ui/flickering-grid": {
+    "signature": "b1eb4ab3ad0835ff",
+    "images": {
+      "light": "magic-ui--flickering-grid-b1eb4ab3ad0835ff-light.jpg"
+    }
+  },
+  "magic-ui/floating-3d-particles": {
+    "signature": "2b4927850db66514",
+    "images": {
+      "light": "magic-ui--floating-3d-particles-2b4927850db66514-light.jpg"
+    }
+  },
+  "magic-ui/glare-hover": {
+    "signature": "cfcfa1457d7aded0",
+    "images": {
+      "light": "magic-ui--glare-hover-cfcfa1457d7aded0-light.jpg",
+      "lightActive": "magic-ui--glare-hover-cfcfa1457d7aded0-light-active.jpg"
+    }
+  },
+  "magic-ui/globe": {
+    "signature": "52a8bd92d4d63c8c",
+    "images": {
+      "light": "magic-ui--globe-52a8bd92d4d63c8c-light.jpg"
+    }
+  },
+  "magic-ui/glyph-matrix": {
+    "signature": "fa7ea48db1f93b19",
+    "images": {
+      "light": "magic-ui--glyph-matrix-fa7ea48db1f93b19-light.jpg"
+    }
+  },
+  "magic-ui/grid-pattern": {
+    "signature": "8a1f54705e00111b",
+    "images": {
+      "light": "magic-ui--grid-pattern-8a1f54705e00111b-light.jpg"
+    }
+  },
+  "magic-ui/hero-video-dialog": {
+    "signature": "925c707a88c4e133",
+    "images": {
+      "light": "magic-ui--hero-video-dialog-925c707a88c4e133-light.jpg"
+    }
+  },
+  "magic-ui/hexagon-pattern": {
+    "signature": "06105a1b528c761b",
+    "images": {
+      "light": "magic-ui--hexagon-pattern-06105a1b528c761b-light.jpg"
+    }
+  },
+  "magic-ui/highlighter": {
+    "signature": "667f7cf95987579e",
+    "images": {
+      "light": "magic-ui--highlighter-667f7cf95987579e-light.jpg"
+    }
+  },
+  "magic-ui/hyper-text": {
+    "signature": "f078093eb0d243e3",
+    "images": {
+      "light": "magic-ui--hyper-text-f078093eb0d243e3-light.jpg"
+    }
+  },
+  "magic-ui/icon-cloud": {
+    "signature": "0c61a28c4622ac01",
+    "images": {
+      "light": "magic-ui--icon-cloud-0c61a28c4622ac01-light.jpg"
+    }
+  },
+  "magic-ui/interactive-grid-pattern": {
+    "signature": "f0ad49d8bcc161d1",
+    "images": {
+      "light": "magic-ui--interactive-grid-pattern-f0ad49d8bcc161d1-light.jpg",
+      "lightActive": "magic-ui--interactive-grid-pattern-f0ad49d8bcc161d1-light-active.jpg"
+    }
+  },
+  "magic-ui/interactive-hover-button": {
+    "signature": "140a7f0f10d43358",
+    "images": {
+      "light": "magic-ui--interactive-hover-button-140a7f0f10d43358-light.jpg",
+      "lightActive": "magic-ui--interactive-hover-button-140a7f0f10d43358-light-active.jpg"
+    }
+  },
+  "magic-ui/iphone": {
+    "signature": "1deb2b9b3ba6adb9",
+    "images": {
+      "light": "magic-ui--iphone-1deb2b9b3ba6adb9-light.jpg"
+    }
+  },
+  "magic-ui/kinetic-text": {
+    "signature": "c0ab1d875e0e7db2",
+    "images": {
+      "light": "magic-ui--kinetic-text-c0ab1d875e0e7db2-light.jpg"
+    }
+  },
+  "magic-ui/lens": {
+    "signature": "306e5b39b9bf5aa9",
+    "images": {
+      "light": "magic-ui--lens-306e5b39b9bf5aa9-light.jpg",
+      "lightActive": "magic-ui--lens-306e5b39b9bf5aa9-light-active.jpg"
+    }
+  },
+  "magic-ui/light-rays": {
+    "signature": "6e2b39f4e5245e92",
+    "images": {
+      "light": "magic-ui--light-rays-6e2b39f4e5245e92-light.jpg"
+    }
+  },
+  "magic-ui/line-shadow-text": {
+    "signature": "dcabcecbe760bd68",
+    "images": {
+      "light": "magic-ui--line-shadow-text-dcabcecbe760bd68-light.jpg"
+    }
+  },
+  "magic-ui/magic-card": {
+    "signature": "addc5daade780b50",
+    "images": {
+      "light": "magic-ui--magic-card-addc5daade780b50-light.jpg"
+    }
+  },
+  "magic-ui/marquee": {
+    "signature": "b2ad1476485e760b",
+    "images": {
+      "light": "magic-ui--marquee-b2ad1476485e760b-light.jpg"
+    }
+  },
+  "magic-ui/meteors": {
+    "signature": "2fd05a14446a460f",
+    "images": {
+      "light": "magic-ui--meteors-2fd05a14446a460f-light.jpg"
+    }
+  },
+  "magic-ui/morphing-text": {
+    "signature": "7b03fe434318e45e",
+    "images": {
+      "light": "magic-ui--morphing-text-7b03fe434318e45e-light.jpg"
+    }
+  },
+  "magic-ui/neon-gradient-card": {
+    "signature": "9beb453143095686",
+    "images": {
+      "light": "magic-ui--neon-gradient-card-9beb453143095686-light.jpg"
+    }
+  },
+  "magic-ui/noise-texture": {
+    "signature": "c9007ec10cb797a6",
+    "images": {
+      "light": "magic-ui--noise-texture-c9007ec10cb797a6-light.jpg"
+    }
+  },
+  "magic-ui/number-ticker": {
+    "signature": "4393a1d52d2f0398",
+    "images": {
+      "light": "magic-ui--number-ticker-4393a1d52d2f0398-light.jpg"
+    }
+  },
+  "magic-ui/orbiting-circles": {
+    "signature": "add6bdb60fe30424",
+    "images": {
+      "light": "magic-ui--orbiting-circles-add6bdb60fe30424-light.jpg"
+    }
+  },
+  "magic-ui/particles": {
+    "signature": "308784a27086bf34",
+    "images": {
+      "light": "magic-ui--particles-308784a27086bf34-light.jpg"
+    }
+  },
+  "magic-ui/pixel-image": {
+    "signature": "c6a7629b0a70c853",
+    "images": {
+      "light": "magic-ui--pixel-image-c6a7629b0a70c853-light.jpg"
+    }
+  },
+  "magic-ui/pointer": {
+    "signature": "277ea33cb2cc1a03",
+    "images": {
+      "light": "magic-ui--pointer-277ea33cb2cc1a03-light.jpg",
+      "lightActive": "magic-ui--pointer-277ea33cb2cc1a03-light-active.jpg"
+    }
+  },
+  "magic-ui/progressive-blur": {
+    "signature": "1b6143daac6fc830",
+    "images": {
+      "light": "magic-ui--progressive-blur-1b6143daac6fc830-light.jpg"
+    }
+  },
+  "magic-ui/pulsating-button": {
+    "signature": "51433051337eca41",
+    "images": {
+      "light": "magic-ui--pulsating-button-51433051337eca41-light.jpg"
+    }
+  },
+  "magic-ui/rainbow-button": {
+    "signature": "390b91cd02ca923b",
+    "images": {
+      "light": "magic-ui--rainbow-button-390b91cd02ca923b-light.jpg"
+    }
+  },
+  "magic-ui/retro-grid": {
+    "signature": "573ba41ec8ea31ae",
+    "images": {
+      "light": "magic-ui--retro-grid-573ba41ec8ea31ae-light.jpg"
+    }
+  },
+  "magic-ui/ripple": {
+    "signature": "b3afdcf4c1334129",
+    "images": {
+      "light": "magic-ui--ripple-b3afdcf4c1334129-light.jpg"
+    }
+  },
+  "magic-ui/ripple-button": {
+    "signature": "7ffbd0ecdd83815f",
+    "images": {
+      "light": "magic-ui--ripple-button-7ffbd0ecdd83815f-light.jpg"
+    }
+  },
+  "magic-ui/safari": {
+    "signature": "38f4025e5f06df5c",
+    "images": {
+      "light": "magic-ui--safari-38f4025e5f06df5c-light.jpg"
+    }
+  },
+  "magic-ui/scroll-based-velocity": {
+    "signature": "7c95ca170f11e816",
+    "images": {
+      "light": "magic-ui--scroll-based-velocity-7c95ca170f11e816-light.jpg"
+    }
+  },
+  "magic-ui/scroll-progress": {
+    "signature": "22b06e0d278e7998",
+    "images": {
+      "light": "magic-ui--scroll-progress-22b06e0d278e7998-light.jpg"
+    }
+  },
+  "magic-ui/shimmer-button": {
+    "signature": "11cdc013e52a4159",
+    "images": {
+      "light": "magic-ui--shimmer-button-11cdc013e52a4159-light.jpg",
+      "lightActive": "magic-ui--shimmer-button-11cdc013e52a4159-light-active.jpg"
+    }
+  },
+  "magic-ui/shine-border": {
+    "signature": "8f0aed440ee9ba70",
+    "images": {
+      "light": "magic-ui--shine-border-8f0aed440ee9ba70-light.jpg"
+    }
+  },
+  "magic-ui/shiny-button": {
+    "signature": "1fb2fef62b83aacd",
+    "images": {
+      "light": "magic-ui--shiny-button-1fb2fef62b83aacd-light.jpg"
+    }
+  },
+  "magic-ui/smooth-cursor": {
+    "signature": "6b3ce9bd0bc06536",
+    "images": {
+      "light": "magic-ui--smooth-cursor-6b3ce9bd0bc06536-light.jpg"
+    }
+  },
+  "magic-ui/sparkles-text": {
+    "signature": "adf684f3edb2b1b5",
+    "images": {
+      "light": "magic-ui--sparkles-text-adf684f3edb2b1b5-light.jpg"
+    }
+  },
+  "magic-ui/spinning-text": {
+    "signature": "15a670ad013d397f",
+    "images": {
+      "light": "magic-ui--spinning-text-15a670ad013d397f-light.jpg"
+    }
+  },
+  "magic-ui/striped-pattern": {
+    "signature": "d2a3547a7a56d836",
+    "images": {
+      "light": "magic-ui--striped-pattern-d2a3547a7a56d836-light.jpg"
+    }
+  },
+  "magic-ui/terminal": {
+    "signature": "eb77067cde77621a",
+    "images": {
+      "light": "magic-ui--terminal-eb77067cde77621a-light.jpg"
+    }
+  },
+  "magic-ui/text-3d-flip": {
+    "signature": "f8bda8c4f0342a57",
+    "images": {
+      "light": "magic-ui--text-3d-flip-f8bda8c4f0342a57-light.jpg"
+    }
+  },
+  "magic-ui/text-animate": {
+    "signature": "85b70d133c13418e",
+    "images": {
+      "light": "magic-ui--text-animate-85b70d133c13418e-light.jpg"
+    }
+  },
+  "magic-ui/text-reveal": {
+    "signature": "fcda42559869103f",
+    "images": {
+      "light": "magic-ui--text-reveal-fcda42559869103f-light.jpg",
+      "lightActive": "magic-ui--text-reveal-fcda42559869103f-light-active.jpg"
+    }
+  },
+  "magic-ui/typing-animation": {
+    "signature": "97912e45d71faf4f",
+    "images": {
+      "light": "magic-ui--typing-animation-97912e45d71faf4f-light.jpg"
+    }
+  },
+  "magic-ui/video-text": {
+    "signature": "c5874f5c20bf5b93",
+    "images": {
+      "light": "magic-ui--video-text-c5874f5c20bf5b93-light.jpg"
+    }
+  },
+  "magic-ui/warp-background": {
+    "signature": "b3505852b3e14e4a",
+    "images": {
+      "light": "magic-ui--warp-background-b3505852b3e14e4a-light.jpg"
+    }
+  },
+  "magic-ui/word-rotate": {
+    "signature": "86f91b4cebd94b49",
+    "images": {
+      "light": "magic-ui--word-rotate-86f91b4cebd94b49-light.jpg"
+    }
+  },
+  "number-flow/number-flow": {
+    "signature": "0784783e68adf924",
+    "images": {
+      "light": "number-flow--number-flow-0784783e68adf924-light.jpg"
+    }
+  },
+  "number-flow/number-flow-group": {
+    "signature": "f307fae394265d1e",
+    "images": {
+      "light": "number-flow--number-flow-group-f307fae394265d1e-light.jpg"
+    }
+  },
+  "radix-primitives/accordion": {
+    "signature": "502e04bf42b72fbd",
+    "images": {
+      "light": "radix-primitives--accordion-502e04bf42b72fbd-light.jpg",
+      "lightActive": "radix-primitives--accordion-502e04bf42b72fbd-light-active.jpg"
+    }
+  },
+  "radix-primitives/alert-dialog": {
+    "signature": "00b2d9761669a16a",
+    "images": {
+      "light": "radix-primitives--alert-dialog-00b2d9761669a16a-light.jpg",
+      "lightActive": "radix-primitives--alert-dialog-00b2d9761669a16a-light-active.jpg"
+    }
+  },
+  "radix-primitives/aspect-ratio": {
+    "signature": "5f25b9656fc6b22c",
+    "images": {
+      "light": "radix-primitives--aspect-ratio-5f25b9656fc6b22c-light.jpg"
+    }
+  },
+  "radix-primitives/avatar": {
+    "signature": "84f914383cf4fabe",
+    "images": {
+      "light": "radix-primitives--avatar-84f914383cf4fabe-light.jpg"
+    }
+  },
+  "radix-primitives/checkbox": {
+    "signature": "10d38bb7433c2cdc",
+    "images": {
+      "light": "radix-primitives--checkbox-10d38bb7433c2cdc-light.jpg",
+      "lightActive": "radix-primitives--checkbox-10d38bb7433c2cdc-light-active.jpg"
+    }
+  },
+  "radix-primitives/collapsible": {
+    "signature": "08fb585d10c1fb5d",
+    "images": {
+      "light": "radix-primitives--collapsible-08fb585d10c1fb5d-light.jpg",
+      "lightActive": "radix-primitives--collapsible-08fb585d10c1fb5d-light-active.jpg"
+    }
+  },
+  "radix-primitives/context-menu": {
+    "signature": "5a2d389166b1fb76",
+    "images": {
+      "light": "radix-primitives--context-menu-5a2d389166b1fb76-light.jpg",
+      "lightActive": "radix-primitives--context-menu-5a2d389166b1fb76-light-active.jpg"
+    }
+  },
+  "radix-primitives/dialog": {
+    "signature": "19055033bf128296",
+    "images": {
+      "light": "radix-primitives--dialog-19055033bf128296-light.jpg",
+      "lightActive": "radix-primitives--dialog-19055033bf128296-light-active.jpg"
+    }
+  },
+  "radix-primitives/dropdown-menu": {
+    "signature": "d88182cb4d34aff0",
+    "images": {
+      "light": "radix-primitives--dropdown-menu-d88182cb4d34aff0-light.jpg",
+      "lightActive": "radix-primitives--dropdown-menu-d88182cb4d34aff0-light-active.jpg"
+    }
+  },
+  "radix-primitives/form": {
+    "signature": "85094a67e8e1e1e2",
+    "images": {
+      "light": "radix-primitives--form-85094a67e8e1e1e2-light.jpg"
+    }
+  },
+  "radix-primitives/hover-card": {
+    "signature": "c06dcd62e87a1a26",
+    "images": {
+      "light": "radix-primitives--hover-card-c06dcd62e87a1a26-light.jpg",
+      "lightActive": "radix-primitives--hover-card-c06dcd62e87a1a26-light-active.jpg"
+    }
+  },
+  "radix-primitives/label": {
+    "signature": "f99f2a5a8befc24e",
+    "images": {
+      "light": "radix-primitives--label-f99f2a5a8befc24e-light.jpg"
+    }
+  },
+  "radix-primitives/menubar": {
+    "signature": "1221831f5dc0dec4",
+    "images": {
+      "light": "radix-primitives--menubar-1221831f5dc0dec4-light.jpg",
+      "lightActive": "radix-primitives--menubar-1221831f5dc0dec4-light-active.jpg"
+    }
+  },
+  "radix-primitives/navigation-menu": {
+    "signature": "f45ecb1dad9d6288",
+    "images": {
+      "light": "radix-primitives--navigation-menu-f45ecb1dad9d6288-light.jpg",
+      "lightActive": "radix-primitives--navigation-menu-f45ecb1dad9d6288-light-active.jpg"
+    }
+  },
+  "radix-primitives/one-time-password-field": {
+    "signature": "8817ce35a43bcbe8",
+    "images": {
+      "light": "radix-primitives--one-time-password-field-8817ce35a43bcbe8-light.jpg"
+    }
+  },
+  "radix-primitives/password-toggle-field": {
+    "signature": "33060b0492c45ba7",
+    "images": {
+      "light": "radix-primitives--password-toggle-field-33060b0492c45ba7-light.jpg"
+    }
+  },
+  "radix-primitives/popover": {
+    "signature": "7522ad7706c12e22",
+    "images": {
+      "light": "radix-primitives--popover-7522ad7706c12e22-light.jpg",
+      "lightActive": "radix-primitives--popover-7522ad7706c12e22-light-active.jpg"
+    }
+  },
+  "radix-primitives/progress": {
+    "signature": "cecc3ad507c6524f",
+    "images": {
+      "light": "radix-primitives--progress-cecc3ad507c6524f-light.jpg"
+    }
+  },
+  "radix-primitives/radio-group": {
+    "signature": "acb64195b57d8c7f",
+    "images": {
+      "light": "radix-primitives--radio-group-acb64195b57d8c7f-light.jpg",
+      "lightActive": "radix-primitives--radio-group-acb64195b57d8c7f-light-active.jpg"
+    }
+  },
+  "radix-primitives/scroll-area": {
+    "signature": "3b7f182d94f5b7a7",
+    "images": {
+      "light": "radix-primitives--scroll-area-3b7f182d94f5b7a7-light.jpg"
+    }
+  },
+  "radix-primitives/select": {
+    "signature": "1bdf5dab9301c018",
+    "images": {
+      "light": "radix-primitives--select-1bdf5dab9301c018-light.jpg",
+      "lightActive": "radix-primitives--select-1bdf5dab9301c018-light-active.jpg"
+    }
+  },
+  "radix-primitives/separator": {
+    "signature": "61a4d58da641e46e",
+    "images": {
+      "light": "radix-primitives--separator-61a4d58da641e46e-light.jpg"
+    }
+  },
+  "radix-primitives/slider": {
+    "signature": "1cd5ef29fd27afc5",
+    "images": {
+      "light": "radix-primitives--slider-1cd5ef29fd27afc5-light.jpg",
+      "lightActive": "radix-primitives--slider-1cd5ef29fd27afc5-light-active.jpg"
+    }
+  },
+  "radix-primitives/switch": {
+    "signature": "7f36d105ab52ab1a",
+    "images": {
+      "light": "radix-primitives--switch-7f36d105ab52ab1a-light.jpg",
+      "lightActive": "radix-primitives--switch-7f36d105ab52ab1a-light-active.jpg"
+    }
+  },
+  "radix-primitives/tabs": {
+    "signature": "3ad8c5e8b47a8018",
+    "images": {
+      "light": "radix-primitives--tabs-3ad8c5e8b47a8018-light.jpg",
+      "lightActive": "radix-primitives--tabs-3ad8c5e8b47a8018-light-active.jpg"
+    }
+  },
+  "radix-primitives/toast": {
+    "signature": "4dc53e59704b9e99",
+    "images": {
+      "light": "radix-primitives--toast-4dc53e59704b9e99-light.jpg"
+    }
+  },
+  "radix-primitives/toggle": {
+    "signature": "f6f5d295476414c8",
+    "images": {
+      "light": "radix-primitives--toggle-f6f5d295476414c8-light.jpg",
+      "lightActive": "radix-primitives--toggle-f6f5d295476414c8-light-active.jpg"
+    }
+  },
+  "radix-primitives/toggle-group": {
+    "signature": "56d053ba2f0de4dd",
+    "images": {
+      "light": "radix-primitives--toggle-group-56d053ba2f0de4dd-light.jpg"
+    }
+  },
+  "radix-primitives/toolbar": {
+    "signature": "ca7c162d258cd0cc",
+    "images": {
+      "light": "radix-primitives--toolbar-ca7c162d258cd0cc-light.jpg"
+    }
+  },
+  "radix-primitives/tooltip": {
+    "signature": "4ac87757e2a9d2f2",
+    "images": {
+      "light": "radix-primitives--tooltip-4ac87757e2a9d2f2-light.jpg",
+      "lightActive": "radix-primitives--tooltip-4ac87757e2a9d2f2-light-active.jpg"
+    }
+  },
+  "radix-themes/alert-dialog": {
+    "signature": "863e97eb67817062",
+    "images": {
+      "light": "radix-themes--alert-dialog-863e97eb67817062-light.jpg",
+      "lightActive": "radix-themes--alert-dialog-863e97eb67817062-light-active.jpg",
+      "dark": "radix-themes--alert-dialog-863e97eb67817062-dark.jpg",
+      "darkActive": "radix-themes--alert-dialog-863e97eb67817062-dark-active.jpg"
+    }
+  },
+  "radix-themes/aspect-ratio": {
+    "signature": "d158d5111aa28a33",
+    "images": {
+      "light": "radix-themes--aspect-ratio-d158d5111aa28a33-light.jpg",
+      "dark": "radix-themes--aspect-ratio-d158d5111aa28a33-dark.jpg"
+    }
+  },
+  "radix-themes/avatar": {
+    "signature": "108201603b656e35",
+    "images": {
+      "light": "radix-themes--avatar-108201603b656e35-light.jpg",
+      "dark": "radix-themes--avatar-108201603b656e35-dark.jpg"
+    }
+  },
+  "radix-themes/badge": {
+    "signature": "ce8ecd70ccee1ffe",
+    "images": {
+      "light": "radix-themes--badge-ce8ecd70ccee1ffe-light.jpg",
+      "dark": "radix-themes--badge-ce8ecd70ccee1ffe-dark.jpg"
+    }
+  },
+  "radix-themes/button": {
+    "signature": "e87477bf962e0b67",
+    "images": {
+      "light": "radix-themes--button-e87477bf962e0b67-light.jpg",
+      "lightActive": "radix-themes--button-e87477bf962e0b67-light-active.jpg",
+      "dark": "radix-themes--button-e87477bf962e0b67-dark.jpg",
+      "darkActive": "radix-themes--button-e87477bf962e0b67-dark-active.jpg"
+    }
+  },
+  "radix-themes/callout": {
+    "signature": "564be5ded3173a82",
+    "images": {
+      "light": "radix-themes--callout-564be5ded3173a82-light.jpg",
+      "dark": "radix-themes--callout-564be5ded3173a82-dark.jpg"
+    }
+  },
+  "radix-themes/card": {
+    "signature": "8b0bbffd0889fc08",
+    "images": {
+      "light": "radix-themes--card-8b0bbffd0889fc08-light.jpg",
+      "dark": "radix-themes--card-8b0bbffd0889fc08-dark.jpg"
+    }
+  },
+  "radix-themes/checkbox": {
+    "signature": "1a64548ae0ce4e0c",
+    "images": {
+      "light": "radix-themes--checkbox-1a64548ae0ce4e0c-light.jpg",
+      "lightActive": "radix-themes--checkbox-1a64548ae0ce4e0c-light-active.jpg",
+      "dark": "radix-themes--checkbox-1a64548ae0ce4e0c-dark.jpg",
+      "darkActive": "radix-themes--checkbox-1a64548ae0ce4e0c-dark-active.jpg"
+    }
+  },
+  "radix-themes/checkbox-cards": {
+    "signature": "3113ce43160153e2",
+    "images": {
+      "light": "radix-themes--checkbox-cards-3113ce43160153e2-light.jpg",
+      "dark": "radix-themes--checkbox-cards-3113ce43160153e2-dark.jpg"
+    }
+  },
+  "radix-themes/checkbox-group": {
+    "signature": "3665d8f30d549190",
+    "images": {
+      "light": "radix-themes--checkbox-group-3665d8f30d549190-light.jpg",
+      "dark": "radix-themes--checkbox-group-3665d8f30d549190-dark.jpg"
+    }
+  },
+  "radix-themes/context-menu": {
+    "signature": "731375bf6d9fa0b4",
+    "images": {
+      "light": "radix-themes--context-menu-731375bf6d9fa0b4-light.jpg",
+      "lightActive": "radix-themes--context-menu-731375bf6d9fa0b4-light-active.jpg",
+      "dark": "radix-themes--context-menu-731375bf6d9fa0b4-dark.jpg",
+      "darkActive": "radix-themes--context-menu-731375bf6d9fa0b4-dark-active.jpg"
+    }
+  },
+  "radix-themes/data-list": {
+    "signature": "df26f2d448ecc9c7",
+    "images": {
+      "light": "radix-themes--data-list-df26f2d448ecc9c7-light.jpg",
+      "dark": "radix-themes--data-list-df26f2d448ecc9c7-dark.jpg"
+    }
+  },
+  "radix-themes/dialog": {
+    "signature": "63c5ed72f2bf1d6f",
+    "images": {
+      "light": "radix-themes--dialog-63c5ed72f2bf1d6f-light.jpg",
+      "lightActive": "radix-themes--dialog-63c5ed72f2bf1d6f-light-active.jpg",
+      "dark": "radix-themes--dialog-63c5ed72f2bf1d6f-dark.jpg",
+      "darkActive": "radix-themes--dialog-63c5ed72f2bf1d6f-dark-active.jpg"
+    }
+  },
+  "radix-themes/dropdown-menu": {
+    "signature": "558494545719b2dd",
+    "images": {
+      "light": "radix-themes--dropdown-menu-558494545719b2dd-light.jpg",
+      "lightActive": "radix-themes--dropdown-menu-558494545719b2dd-light-active.jpg",
+      "dark": "radix-themes--dropdown-menu-558494545719b2dd-dark.jpg",
+      "darkActive": "radix-themes--dropdown-menu-558494545719b2dd-dark-active.jpg"
+    }
+  },
+  "radix-themes/hover-card": {
+    "signature": "3832261d777a26b2",
+    "images": {
+      "light": "radix-themes--hover-card-3832261d777a26b2-light.jpg",
+      "lightActive": "radix-themes--hover-card-3832261d777a26b2-light-active.jpg",
+      "dark": "radix-themes--hover-card-3832261d777a26b2-dark.jpg",
+      "darkActive": "radix-themes--hover-card-3832261d777a26b2-dark-active.jpg"
+    }
+  },
+  "radix-themes/icon-button": {
+    "signature": "16d0235e04162efd",
+    "images": {
+      "light": "radix-themes--icon-button-16d0235e04162efd-light.jpg",
+      "dark": "radix-themes--icon-button-16d0235e04162efd-dark.jpg"
+    }
+  },
+  "radix-themes/inset": {
+    "signature": "1e75be4c9d51db08",
+    "images": {
+      "light": "radix-themes--inset-1e75be4c9d51db08-light.jpg",
+      "dark": "radix-themes--inset-1e75be4c9d51db08-dark.jpg"
+    }
+  },
+  "radix-themes/popover": {
+    "signature": "862dc0ce2c8bb659",
+    "images": {
+      "light": "radix-themes--popover-862dc0ce2c8bb659-light.jpg",
+      "lightActive": "radix-themes--popover-862dc0ce2c8bb659-light-active.jpg",
+      "dark": "radix-themes--popover-862dc0ce2c8bb659-dark.jpg",
+      "darkActive": "radix-themes--popover-862dc0ce2c8bb659-dark-active.jpg"
+    }
+  },
+  "radix-themes/progress": {
+    "signature": "3d8473cd076ea39a",
+    "images": {
+      "light": "radix-themes--progress-3d8473cd076ea39a-light.jpg",
+      "dark": "radix-themes--progress-3d8473cd076ea39a-dark.jpg"
+    }
+  },
+  "radix-themes/radio": {
+    "signature": "1fea47e0d5b1c2a8",
+    "images": {
+      "light": "radix-themes--radio-1fea47e0d5b1c2a8-light.jpg",
+      "dark": "radix-themes--radio-1fea47e0d5b1c2a8-dark.jpg"
+    }
+  },
+  "radix-themes/radio-cards": {
+    "signature": "2e283472ab6b7c9c",
+    "images": {
+      "light": "radix-themes--radio-cards-2e283472ab6b7c9c-light.jpg",
+      "dark": "radix-themes--radio-cards-2e283472ab6b7c9c-dark.jpg"
+    }
+  },
+  "radix-themes/radio-group": {
+    "signature": "47437391dd562108",
+    "images": {
+      "light": "radix-themes--radio-group-47437391dd562108-light.jpg",
+      "lightActive": "radix-themes--radio-group-47437391dd562108-light-active.jpg",
+      "dark": "radix-themes--radio-group-47437391dd562108-dark.jpg",
+      "darkActive": "radix-themes--radio-group-47437391dd562108-dark-active.jpg"
+    }
+  },
+  "radix-themes/scroll-area": {
+    "signature": "d84f1ada6812980c",
+    "images": {
+      "light": "radix-themes--scroll-area-d84f1ada6812980c-light.jpg",
+      "dark": "radix-themes--scroll-area-d84f1ada6812980c-dark.jpg"
+    }
+  },
+  "radix-themes/segmented-control": {
+    "signature": "443e6e3525ad00d3",
+    "images": {
+      "light": "radix-themes--segmented-control-443e6e3525ad00d3-light.jpg",
+      "lightActive": "radix-themes--segmented-control-443e6e3525ad00d3-light-active.jpg",
+      "dark": "radix-themes--segmented-control-443e6e3525ad00d3-dark.jpg",
+      "darkActive": "radix-themes--segmented-control-443e6e3525ad00d3-dark-active.jpg"
+    }
+  },
+  "radix-themes/select": {
+    "signature": "44973afd13272ad5",
+    "images": {
+      "light": "radix-themes--select-44973afd13272ad5-light.jpg",
+      "lightActive": "radix-themes--select-44973afd13272ad5-light-active.jpg",
+      "dark": "radix-themes--select-44973afd13272ad5-dark.jpg",
+      "darkActive": "radix-themes--select-44973afd13272ad5-dark-active.jpg"
+    }
+  },
+  "radix-themes/separator": {
+    "signature": "fe3e5b7faba8e9e2",
+    "images": {
+      "light": "radix-themes--separator-fe3e5b7faba8e9e2-light.jpg",
+      "dark": "radix-themes--separator-fe3e5b7faba8e9e2-dark.jpg"
+    }
+  },
+  "radix-themes/skeleton": {
+    "signature": "0ae31e269ce452f8",
+    "images": {
+      "light": "radix-themes--skeleton-0ae31e269ce452f8-light.jpg",
+      "dark": "radix-themes--skeleton-0ae31e269ce452f8-dark.jpg"
+    }
+  },
+  "radix-themes/slider": {
+    "signature": "e4ee44262424fce7",
+    "images": {
+      "light": "radix-themes--slider-e4ee44262424fce7-light.jpg",
+      "lightActive": "radix-themes--slider-e4ee44262424fce7-light-active.jpg",
+      "dark": "radix-themes--slider-e4ee44262424fce7-dark.jpg",
+      "darkActive": "radix-themes--slider-e4ee44262424fce7-dark-active.jpg"
+    }
+  },
+  "radix-themes/spinner": {
+    "signature": "1c2684e57c041973",
+    "images": {
+      "light": "radix-themes--spinner-1c2684e57c041973-light.jpg",
+      "dark": "radix-themes--spinner-1c2684e57c041973-dark.jpg"
+    }
+  },
+  "radix-themes/switch": {
+    "signature": "bcfdea786c0dff09",
+    "images": {
+      "light": "radix-themes--switch-bcfdea786c0dff09-light.jpg",
+      "lightActive": "radix-themes--switch-bcfdea786c0dff09-light-active.jpg",
+      "dark": "radix-themes--switch-bcfdea786c0dff09-dark.jpg",
+      "darkActive": "radix-themes--switch-bcfdea786c0dff09-dark-active.jpg"
+    }
+  },
+  "radix-themes/tab-nav": {
+    "signature": "d16316a2ba127553",
+    "images": {
+      "light": "radix-themes--tab-nav-d16316a2ba127553-light.jpg",
+      "dark": "radix-themes--tab-nav-d16316a2ba127553-dark.jpg"
+    }
+  },
+  "radix-themes/table": {
+    "signature": "8ee78a7ca484bda0",
+    "images": {
+      "light": "radix-themes--table-8ee78a7ca484bda0-light.jpg",
+      "dark": "radix-themes--table-8ee78a7ca484bda0-dark.jpg"
+    }
+  },
+  "radix-themes/tabs": {
+    "signature": "7e24754e273f6405",
+    "images": {
+      "light": "radix-themes--tabs-7e24754e273f6405-light.jpg",
+      "lightActive": "radix-themes--tabs-7e24754e273f6405-light-active.jpg",
+      "dark": "radix-themes--tabs-7e24754e273f6405-dark.jpg",
+      "darkActive": "radix-themes--tabs-7e24754e273f6405-dark-active.jpg"
+    }
+  },
+  "radix-themes/text-area": {
+    "signature": "972b7c854d51b2a3",
+    "images": {
+      "light": "radix-themes--text-area-972b7c854d51b2a3-light.jpg",
+      "dark": "radix-themes--text-area-972b7c854d51b2a3-dark.jpg"
+    }
+  },
+  "radix-themes/text-field": {
+    "signature": "049261da289c3651",
+    "images": {
+      "light": "radix-themes--text-field-049261da289c3651-light.jpg",
+      "dark": "radix-themes--text-field-049261da289c3651-dark.jpg"
+    }
+  },
+  "radix-themes/tooltip": {
+    "signature": "24bee2b1ab663cc0",
+    "images": {
+      "light": "radix-themes--tooltip-24bee2b1ab663cc0-light.jpg",
+      "lightActive": "radix-themes--tooltip-24bee2b1ab663cc0-light-active.jpg",
+      "dark": "radix-themes--tooltip-24bee2b1ab663cc0-dark.jpg",
+      "darkActive": "radix-themes--tooltip-24bee2b1ab663cc0-dark-active.jpg"
+    }
+  },
+  "rareui/ai-message-feedback": {
+    "signature": "24a9170083507a9f",
+    "images": {
+      "light": "rareui--ai-message-feedback-24a9170083507a9f-light.jpg"
+    }
+  },
+  "rareui/animated-tab": {
+    "signature": "742878312cbe3545",
+    "images": {
+      "light": "rareui--animated-tab-742878312cbe3545-light.jpg"
+    }
+  },
+  "rareui/book-3d": {
+    "signature": "e7ece65245427535",
+    "images": {
+      "light": "rareui--book-3d-e7ece65245427535-light.jpg"
+    }
+  },
+  "rareui/dynamic-island-nav": {
+    "signature": "b6ce7bd63c06f149",
+    "images": {
+      "light": "rareui--dynamic-island-nav-b6ce7bd63c06f149-light.jpg"
+    }
+  },
+  "rareui/floating-navigation": {
+    "signature": "2f53c2030a7ce93d",
+    "images": {
+      "light": "rareui--floating-navigation-2f53c2030a7ce93d-light.jpg",
+      "lightActive": "rareui--floating-navigation-2f53c2030a7ce93d-light-active.jpg"
+    }
+  },
+  "rareui/interactive-contact-button": {
+    "signature": "3e9c8eea6110f876",
+    "images": {
+      "light": "rareui--interactive-contact-button-3e9c8eea6110f876-light.jpg",
+      "lightActive": "rareui--interactive-contact-button-3e9c8eea6110f876-light-active.jpg"
+    }
+  },
+  "rareui/liquid-button": {
+    "signature": "6bb81e9a5235a985",
+    "images": {
+      "light": "rareui--liquid-button-6bb81e9a5235a985-light.jpg",
+      "lightActive": "rareui--liquid-button-6bb81e9a5235a985-light-active.jpg"
+    }
+  },
+  "rareui/liquid-tooltip": {
+    "signature": "5a76cdd487b1b661",
+    "images": {
+      "light": "rareui--liquid-tooltip-5a76cdd487b1b661-light.jpg",
+      "lightActive": "rareui--liquid-tooltip-5a76cdd487b1b661-light-active.jpg"
+    }
+  },
+  "rareui/liquid-wave": {
+    "signature": "dfb6429e3faccc32",
+    "images": {
+      "light": "rareui--liquid-wave-dfb6429e3faccc32-light.jpg"
+    }
+  },
+  "rareui/loading-spinner": {
+    "signature": "79f81813407f918c",
+    "images": {
+      "light": "rareui--loading-spinner-79f81813407f918c-light.jpg"
+    }
+  },
+  "rareui/magnetic-scatter-text": {
+    "signature": "6ace126948dcb912",
+    "images": {
+      "light": "rareui--magnetic-scatter-text-6ace126948dcb912-light.jpg",
+      "lightActive": "rareui--magnetic-scatter-text-6ace126948dcb912-light-active.jpg"
+    }
+  },
+  "rareui/premium-button": {
+    "signature": "1eb80ceda348e02f",
+    "images": {
+      "light": "rareui--premium-button-1eb80ceda348e02f-light.jpg",
+      "lightActive": "rareui--premium-button-1eb80ceda348e02f-light-active.jpg"
+    }
+  },
+  "rareui/retro-pixel-button": {
+    "signature": "e6b0aaf851b2e4de",
+    "images": {
+      "light": "rareui--retro-pixel-button-e6b0aaf851b2e4de-light.jpg",
+      "lightActive": "rareui--retro-pixel-button-e6b0aaf851b2e4de-light-active.jpg"
+    }
+  },
+  "rareui/sound-text": {
+    "signature": "a722f2572f56e8c8",
+    "images": {
+      "light": "rareui--sound-text-a722f2572f56e8c8-light.jpg"
+    }
+  },
+  "rareui/toast-tabs": {
+    "signature": "d12a9bd07608ca40",
+    "images": {
+      "light": "rareui--toast-tabs-d12a9bd07608ca40-light.jpg",
+      "lightActive": "rareui--toast-tabs-d12a9bd07608ca40-light-active.jpg"
+    }
+  },
+  "rareui/vapor-smoke-text": {
+    "signature": "cf4a0670e76ee8de",
+    "images": {
+      "light": "rareui--vapor-smoke-text-cf4a0670e76ee8de-light.jpg"
+    }
+  },
+  "rareui/word-magnet": {
+    "signature": "0e286cdb53427bb2",
+    "images": {
+      "light": "rareui--word-magnet-0e286cdb53427bb2-light.jpg",
+      "lightActive": "rareui--word-magnet-0e286cdb53427bb2-light-active.jpg"
+    }
+  },
+  "shadcn/accordion": {
+    "signature": "0fa2a6bea6f25967",
+    "images": {
+      "light": "shadcn--accordion-0fa2a6bea6f25967-light.jpg",
+      "lightActive": "shadcn--accordion-0fa2a6bea6f25967-light-active.jpg",
+      "dark": "shadcn--accordion-0fa2a6bea6f25967-dark.jpg",
+      "darkActive": "shadcn--accordion-0fa2a6bea6f25967-dark-active.jpg"
+    }
+  },
+  "shadcn/ai-chain-of-thought": {
+    "signature": "64abfd5493d6e0d6",
+    "images": {
+      "light": "shadcn--ai-chain-of-thought-64abfd5493d6e0d6-light.jpg",
+      "dark": "shadcn--ai-chain-of-thought-64abfd5493d6e0d6-dark.jpg"
+    }
+  },
+  "shadcn/ai-chat": {
+    "signature": "a1ac5683b6e20d98",
+    "images": {
+      "light": "shadcn--ai-chat-a1ac5683b6e20d98-light.jpg",
+      "dark": "shadcn--ai-chat-a1ac5683b6e20d98-dark.jpg"
+    }
+  },
+  "shadcn/ai-checkpoint": {
+    "signature": "f2c5723ff5cf9b34",
+    "images": {
+      "light": "shadcn--ai-checkpoint-f2c5723ff5cf9b34-light.jpg",
+      "dark": "shadcn--ai-checkpoint-f2c5723ff5cf9b34-dark.jpg"
+    }
+  },
+  "shadcn/ai-confirmation": {
+    "signature": "a3663434d6683f80",
+    "images": {
+      "light": "shadcn--ai-confirmation-a3663434d6683f80-light.jpg",
+      "dark": "shadcn--ai-confirmation-a3663434d6683f80-dark.jpg"
+    }
+  },
+  "shadcn/ai-context": {
+    "signature": "8110ed46def4857e",
+    "images": {
+      "light": "shadcn--ai-context-8110ed46def4857e-light.jpg",
+      "dark": "shadcn--ai-context-8110ed46def4857e-dark.jpg"
+    }
+  },
+  "shadcn/ai-file-tree": {
+    "signature": "513e47b9b3be226b",
+    "images": {
+      "light": "shadcn--ai-file-tree-513e47b9b3be226b-light.jpg",
+      "dark": "shadcn--ai-file-tree-513e47b9b3be226b-dark.jpg"
+    }
+  },
+  "shadcn/ai-inline-citation": {
+    "signature": "1fb7fcaa28f7fcde",
+    "images": {
+      "light": "shadcn--ai-inline-citation-1fb7fcaa28f7fcde-light.jpg",
+      "dark": "shadcn--ai-inline-citation-1fb7fcaa28f7fcde-dark.jpg"
+    }
+  },
+  "shadcn/ai-message": {
+    "signature": "8afa8bab08e9ff77",
+    "images": {
+      "light": "shadcn--ai-message-8afa8bab08e9ff77-light.jpg",
+      "dark": "shadcn--ai-message-8afa8bab08e9ff77-dark.jpg"
+    }
+  },
+  "shadcn/ai-model-selector": {
+    "signature": "410885c6d3c08e5d",
+    "images": {
+      "light": "shadcn--ai-model-selector-410885c6d3c08e5d-light.jpg",
+      "dark": "shadcn--ai-model-selector-410885c6d3c08e5d-dark.jpg"
+    }
+  },
+  "shadcn/ai-plan": {
+    "signature": "3d5aa0690d67c6d5",
+    "images": {
+      "light": "shadcn--ai-plan-3d5aa0690d67c6d5-light.jpg",
+      "dark": "shadcn--ai-plan-3d5aa0690d67c6d5-dark.jpg"
+    }
+  },
+  "shadcn/ai-prompt-input": {
+    "signature": "624b18a00dc63d67",
+    "images": {
+      "light": "shadcn--ai-prompt-input-624b18a00dc63d67-light.jpg",
+      "dark": "shadcn--ai-prompt-input-624b18a00dc63d67-dark.jpg"
+    }
+  },
+  "shadcn/ai-queue": {
+    "signature": "16581ebbb7186366",
+    "images": {
+      "light": "shadcn--ai-queue-16581ebbb7186366-light.jpg",
+      "dark": "shadcn--ai-queue-16581ebbb7186366-dark.jpg"
+    }
+  },
+  "shadcn/ai-reasoning": {
+    "signature": "6eb18e0cd0ae3309",
+    "images": {
+      "light": "shadcn--ai-reasoning-6eb18e0cd0ae3309-light.jpg",
+      "dark": "shadcn--ai-reasoning-6eb18e0cd0ae3309-dark.jpg"
+    }
+  },
+  "shadcn/ai-sources": {
+    "signature": "87f7102312d01e30",
+    "images": {
+      "light": "shadcn--ai-sources-87f7102312d01e30-light.jpg",
+      "dark": "shadcn--ai-sources-87f7102312d01e30-dark.jpg"
+    }
+  },
+  "shadcn/ai-stack-trace": {
+    "signature": "4f0e04e258908d85",
+    "images": {
+      "light": "shadcn--ai-stack-trace-4f0e04e258908d85-light.jpg",
+      "dark": "shadcn--ai-stack-trace-4f0e04e258908d85-dark.jpg"
+    }
+  },
+  "shadcn/ai-subagent": {
+    "signature": "0ceb243467ba4dce",
+    "images": {
+      "light": "shadcn--ai-subagent-0ceb243467ba4dce-light.jpg",
+      "dark": "shadcn--ai-subagent-0ceb243467ba4dce-dark.jpg"
+    }
+  },
+  "shadcn/ai-suggestion": {
+    "signature": "e5da3f3cee4f4964",
+    "images": {
+      "light": "shadcn--ai-suggestion-e5da3f3cee4f4964-light.jpg",
+      "dark": "shadcn--ai-suggestion-e5da3f3cee4f4964-dark.jpg"
+    }
+  },
+  "shadcn/ai-task": {
+    "signature": "204c7b04a5bf8e81",
+    "images": {
+      "light": "shadcn--ai-task-204c7b04a5bf8e81-light.jpg",
+      "dark": "shadcn--ai-task-204c7b04a5bf8e81-dark.jpg"
+    }
+  },
+  "shadcn/ai-terminal": {
+    "signature": "a1bd2a1328c3a3eb",
+    "images": {
+      "light": "shadcn--ai-terminal-a1bd2a1328c3a3eb-light.jpg",
+      "dark": "shadcn--ai-terminal-a1bd2a1328c3a3eb-dark.jpg"
+    }
+  },
+  "shadcn/ai-test-results": {
+    "signature": "c7e8cee0e456fdc2",
+    "images": {
+      "light": "shadcn--ai-test-results-c7e8cee0e456fdc2-light.jpg",
+      "dark": "shadcn--ai-test-results-c7e8cee0e456fdc2-dark.jpg"
+    }
+  },
+  "shadcn/ai-tool": {
+    "signature": "db1639f65270915e",
+    "images": {
+      "light": "shadcn--ai-tool-db1639f65270915e-light.jpg",
+      "dark": "shadcn--ai-tool-db1639f65270915e-dark.jpg"
+    }
+  },
+  "shadcn/alert": {
+    "signature": "6dcc476bb9189de7",
+    "images": {
+      "light": "shadcn--alert-6dcc476bb9189de7-light.jpg",
+      "dark": "shadcn--alert-6dcc476bb9189de7-dark.jpg"
+    }
+  },
+  "shadcn/alert-dialog": {
+    "signature": "c900f8c918d342af",
+    "images": {
+      "light": "shadcn--alert-dialog-c900f8c918d342af-light.jpg",
+      "lightActive": "shadcn--alert-dialog-c900f8c918d342af-light-active.jpg",
+      "dark": "shadcn--alert-dialog-c900f8c918d342af-dark.jpg",
+      "darkActive": "shadcn--alert-dialog-c900f8c918d342af-dark-active.jpg"
+    }
+  },
+  "shadcn/aspect-ratio": {
+    "signature": "9b8e7618da8a63cb",
+    "images": {
+      "light": "shadcn--aspect-ratio-9b8e7618da8a63cb-light.jpg",
+      "dark": "shadcn--aspect-ratio-9b8e7618da8a63cb-dark.jpg"
+    }
+  },
+  "shadcn/attachment": {
+    "signature": "72f20148c13499a1",
+    "images": {
+      "light": "shadcn--attachment-72f20148c13499a1-light.jpg",
+      "dark": "shadcn--attachment-72f20148c13499a1-dark.jpg"
+    }
+  },
+  "shadcn/avatar": {
+    "signature": "cb13f34fda535b24",
+    "images": {
+      "light": "shadcn--avatar-cb13f34fda535b24-light.jpg",
+      "dark": "shadcn--avatar-cb13f34fda535b24-dark.jpg"
+    }
+  },
+  "shadcn/badge": {
+    "signature": "bc8a525a56877a7a",
+    "images": {
+      "light": "shadcn--badge-bc8a525a56877a7a-light.jpg",
+      "dark": "shadcn--badge-bc8a525a56877a7a-dark.jpg"
+    }
+  },
+  "shadcn/breadcrumb": {
+    "signature": "002e12d437a3ad50",
+    "images": {
+      "light": "shadcn--breadcrumb-002e12d437a3ad50-light.jpg",
+      "dark": "shadcn--breadcrumb-002e12d437a3ad50-dark.jpg"
+    }
+  },
+  "shadcn/bubble": {
+    "signature": "e099ba6d6be65b98",
+    "images": {
+      "light": "shadcn--bubble-e099ba6d6be65b98-light.jpg",
+      "dark": "shadcn--bubble-e099ba6d6be65b98-dark.jpg"
+    }
+  },
+  "shadcn/button": {
+    "signature": "2c489a98486317bd",
+    "images": {
+      "light": "shadcn--button-2c489a98486317bd-light.jpg",
+      "lightActive": "shadcn--button-2c489a98486317bd-light-active.jpg",
+      "dark": "shadcn--button-2c489a98486317bd-dark.jpg",
+      "darkActive": "shadcn--button-2c489a98486317bd-dark-active.jpg"
+    }
+  },
+  "shadcn/button-group": {
+    "signature": "4063fd9bc7820aa0",
+    "images": {
+      "light": "shadcn--button-group-4063fd9bc7820aa0-light.jpg",
+      "dark": "shadcn--button-group-4063fd9bc7820aa0-dark.jpg"
+    }
+  },
+  "shadcn/calendar": {
+    "signature": "318244ebe23bdc58",
+    "images": {
+      "light": "shadcn--calendar-318244ebe23bdc58-light.jpg",
+      "dark": "shadcn--calendar-318244ebe23bdc58-dark.jpg"
+    }
+  },
+  "shadcn/card": {
+    "signature": "189e833e10e449e5",
+    "images": {
+      "light": "shadcn--card-189e833e10e449e5-light.jpg",
+      "dark": "shadcn--card-189e833e10e449e5-dark.jpg"
+    }
+  },
+  "shadcn/carousel": {
+    "signature": "3f03f95f4b17666b",
+    "images": {
+      "light": "shadcn--carousel-3f03f95f4b17666b-light.jpg",
+      "dark": "shadcn--carousel-3f03f95f4b17666b-dark.jpg"
+    }
+  },
+  "shadcn/chart": {
+    "signature": "4ceecfbeff740f46",
+    "images": {
+      "light": "shadcn--chart-4ceecfbeff740f46-light.jpg",
+      "dark": "shadcn--chart-4ceecfbeff740f46-dark.jpg"
+    }
+  },
+  "shadcn/checkbox": {
+    "signature": "8c880b4c2f9d7767",
+    "images": {
+      "light": "shadcn--checkbox-8c880b4c2f9d7767-light.jpg",
+      "lightActive": "shadcn--checkbox-8c880b4c2f9d7767-light-active.jpg",
+      "dark": "shadcn--checkbox-8c880b4c2f9d7767-dark.jpg",
+      "darkActive": "shadcn--checkbox-8c880b4c2f9d7767-dark-active.jpg"
+    }
+  },
+  "shadcn/code-block": {
+    "signature": "8ab84abf4cc58dc3",
+    "images": {
+      "light": "shadcn--code-block-8ab84abf4cc58dc3-light.jpg",
+      "dark": "shadcn--code-block-8ab84abf4cc58dc3-dark.jpg"
+    }
+  },
+  "shadcn/collapsible": {
+    "signature": "1922ef9dcf83f8fc",
+    "images": {
+      "light": "shadcn--collapsible-1922ef9dcf83f8fc-light.jpg",
+      "lightActive": "shadcn--collapsible-1922ef9dcf83f8fc-light-active.jpg",
+      "dark": "shadcn--collapsible-1922ef9dcf83f8fc-dark.jpg",
+      "darkActive": "shadcn--collapsible-1922ef9dcf83f8fc-dark-active.jpg"
+    }
+  },
+  "shadcn/combobox": {
+    "signature": "4806b5ff7870278a",
+    "images": {
+      "light": "shadcn--combobox-4806b5ff7870278a-light.jpg",
+      "lightActive": "shadcn--combobox-4806b5ff7870278a-light-active.jpg",
+      "dark": "shadcn--combobox-4806b5ff7870278a-dark.jpg",
+      "darkActive": "shadcn--combobox-4806b5ff7870278a-dark-active.jpg"
+    }
+  },
+  "shadcn/command": {
+    "signature": "60a325f33c31bbd9",
+    "images": {
+      "light": "shadcn--command-60a325f33c31bbd9-light.jpg",
+      "dark": "shadcn--command-60a325f33c31bbd9-dark.jpg"
+    }
+  },
+  "shadcn/context-menu": {
+    "signature": "10a7ffbec75e9941",
+    "images": {
+      "light": "shadcn--context-menu-10a7ffbec75e9941-light.jpg",
+      "lightActive": "shadcn--context-menu-10a7ffbec75e9941-light-active.jpg",
+      "dark": "shadcn--context-menu-10a7ffbec75e9941-dark.jpg",
+      "darkActive": "shadcn--context-menu-10a7ffbec75e9941-dark-active.jpg"
+    }
+  },
+  "shadcn/data-table": {
+    "signature": "eb45653131579ad6",
+    "images": {
+      "light": "shadcn--data-table-eb45653131579ad6-light.jpg",
+      "dark": "shadcn--data-table-eb45653131579ad6-dark.jpg"
+    }
+  },
+  "shadcn/date-picker": {
+    "signature": "cddcc15ccff1bc0a",
+    "images": {
+      "light": "shadcn--date-picker-cddcc15ccff1bc0a-light.jpg",
+      "dark": "shadcn--date-picker-cddcc15ccff1bc0a-dark.jpg"
+    }
+  },
+  "shadcn/dialog": {
+    "signature": "514b3e71393ce960",
+    "images": {
+      "light": "shadcn--dialog-514b3e71393ce960-light.jpg",
+      "lightActive": "shadcn--dialog-514b3e71393ce960-light-active.jpg",
+      "dark": "shadcn--dialog-514b3e71393ce960-dark.jpg",
+      "darkActive": "shadcn--dialog-514b3e71393ce960-dark-active.jpg"
+    }
+  },
+  "shadcn/direction": {
+    "signature": "98aa26e72967bd9e",
+    "images": {
+      "light": "shadcn--direction-98aa26e72967bd9e-light.jpg",
+      "dark": "shadcn--direction-98aa26e72967bd9e-dark.jpg"
+    }
+  },
+  "shadcn/drawer": {
+    "signature": "c8f30f2747851fab",
+    "images": {
+      "light": "shadcn--drawer-c8f30f2747851fab-light.jpg",
+      "lightActive": "shadcn--drawer-c8f30f2747851fab-light-active.jpg",
+      "dark": "shadcn--drawer-c8f30f2747851fab-dark.jpg",
+      "darkActive": "shadcn--drawer-c8f30f2747851fab-dark-active.jpg"
+    }
+  },
+  "shadcn/dropdown-menu": {
+    "signature": "ce7767f1707f9857",
+    "images": {
+      "light": "shadcn--dropdown-menu-ce7767f1707f9857-light.jpg",
+      "lightActive": "shadcn--dropdown-menu-ce7767f1707f9857-light-active.jpg",
+      "dark": "shadcn--dropdown-menu-ce7767f1707f9857-dark.jpg",
+      "darkActive": "shadcn--dropdown-menu-ce7767f1707f9857-dark-active.jpg"
+    }
+  },
+  "shadcn/empty": {
+    "signature": "bdecb682b25517f1",
+    "images": {
+      "light": "shadcn--empty-bdecb682b25517f1-light.jpg",
+      "dark": "shadcn--empty-bdecb682b25517f1-dark.jpg"
+    }
+  },
+  "shadcn/field": {
+    "signature": "2f1a0e16112c732f",
+    "images": {
+      "light": "shadcn--field-2f1a0e16112c732f-light.jpg",
+      "dark": "shadcn--field-2f1a0e16112c732f-dark.jpg"
+    }
+  },
+  "shadcn/hover-card": {
+    "signature": "26e7a2dd001335b4",
+    "images": {
+      "light": "shadcn--hover-card-26e7a2dd001335b4-light.jpg",
+      "lightActive": "shadcn--hover-card-26e7a2dd001335b4-light-active.jpg",
+      "dark": "shadcn--hover-card-26e7a2dd001335b4-dark.jpg",
+      "darkActive": "shadcn--hover-card-26e7a2dd001335b4-dark-active.jpg"
+    }
+  },
+  "shadcn/input": {
+    "signature": "f7d5a3680be940ec",
+    "images": {
+      "light": "shadcn--input-f7d5a3680be940ec-light.jpg",
+      "dark": "shadcn--input-f7d5a3680be940ec-dark.jpg"
+    }
+  },
+  "shadcn/input-group": {
+    "signature": "0642c55379414c67",
+    "images": {
+      "light": "shadcn--input-group-0642c55379414c67-light.jpg",
+      "dark": "shadcn--input-group-0642c55379414c67-dark.jpg"
+    }
+  },
+  "shadcn/input-otp": {
+    "signature": "0fabf7080cbe6d2a",
+    "images": {
+      "light": "shadcn--input-otp-0fabf7080cbe6d2a-light.jpg",
+      "dark": "shadcn--input-otp-0fabf7080cbe6d2a-dark.jpg"
+    }
+  },
+  "shadcn/item": {
+    "signature": "bf5d11adfae34a3c",
+    "images": {
+      "light": "shadcn--item-bf5d11adfae34a3c-light.jpg",
+      "dark": "shadcn--item-bf5d11adfae34a3c-dark.jpg"
+    }
+  },
+  "shadcn/kbd": {
+    "signature": "2b56384e8dad17e4",
+    "images": {
+      "light": "shadcn--kbd-2b56384e8dad17e4-light.jpg",
+      "dark": "shadcn--kbd-2b56384e8dad17e4-dark.jpg"
+    }
+  },
+  "shadcn/label": {
+    "signature": "eb8b4b60c5dab64f",
+    "images": {
+      "light": "shadcn--label-eb8b4b60c5dab64f-light.jpg",
+      "dark": "shadcn--label-eb8b4b60c5dab64f-dark.jpg"
+    }
+  },
+  "shadcn/marker": {
+    "signature": "b4f8308d0027b610",
+    "images": {
+      "light": "shadcn--marker-b4f8308d0027b610-light.jpg",
+      "dark": "shadcn--marker-b4f8308d0027b610-dark.jpg"
+    }
+  },
+  "shadcn/menubar": {
+    "signature": "44b095ad233d33a7",
+    "images": {
+      "light": "shadcn--menubar-44b095ad233d33a7-light.jpg",
+      "lightActive": "shadcn--menubar-44b095ad233d33a7-light-active.jpg",
+      "dark": "shadcn--menubar-44b095ad233d33a7-dark.jpg",
+      "darkActive": "shadcn--menubar-44b095ad233d33a7-dark-active.jpg"
+    }
+  },
+  "shadcn/message": {
+    "signature": "f7a9df3e2b03e4a7",
+    "images": {
+      "light": "shadcn--message-f7a9df3e2b03e4a7-light.jpg",
+      "dark": "shadcn--message-f7a9df3e2b03e4a7-dark.jpg"
+    }
+  },
+  "shadcn/message-scroller": {
+    "signature": "e21bb1166c297234",
+    "images": {
+      "light": "shadcn--message-scroller-e21bb1166c297234-light.jpg",
+      "dark": "shadcn--message-scroller-e21bb1166c297234-dark.jpg"
+    }
+  },
+  "shadcn/native-select": {
+    "signature": "20367f4d3133fa0c",
+    "images": {
+      "light": "shadcn--native-select-20367f4d3133fa0c-light.jpg",
+      "dark": "shadcn--native-select-20367f4d3133fa0c-dark.jpg"
+    }
+  },
+  "shadcn/navigation-menu": {
+    "signature": "2a7d0224dc853082",
+    "images": {
+      "light": "shadcn--navigation-menu-2a7d0224dc853082-light.jpg",
+      "lightActive": "shadcn--navigation-menu-2a7d0224dc853082-light-active.jpg",
+      "dark": "shadcn--navigation-menu-2a7d0224dc853082-dark.jpg",
+      "darkActive": "shadcn--navigation-menu-2a7d0224dc853082-dark-active.jpg"
+    }
+  },
+  "shadcn/pagination": {
+    "signature": "1758c46ac007a05d",
+    "images": {
+      "light": "shadcn--pagination-1758c46ac007a05d-light.jpg",
+      "dark": "shadcn--pagination-1758c46ac007a05d-dark.jpg"
+    }
+  },
+  "shadcn/popover": {
+    "signature": "b2b1e63449dbe0c3",
+    "images": {
+      "light": "shadcn--popover-b2b1e63449dbe0c3-light.jpg",
+      "lightActive": "shadcn--popover-b2b1e63449dbe0c3-light-active.jpg",
+      "dark": "shadcn--popover-b2b1e63449dbe0c3-dark.jpg",
+      "darkActive": "shadcn--popover-b2b1e63449dbe0c3-dark-active.jpg"
+    }
+  },
+  "shadcn/progress": {
+    "signature": "8fcd09ebb1191de2",
+    "images": {
+      "light": "shadcn--progress-8fcd09ebb1191de2-light.jpg",
+      "dark": "shadcn--progress-8fcd09ebb1191de2-dark.jpg"
+    }
+  },
+  "shadcn/questionnaire": {
+    "signature": "63ca05f4bd399106",
+    "images": {
+      "light": "shadcn--questionnaire-63ca05f4bd399106-light.jpg",
+      "dark": "shadcn--questionnaire-63ca05f4bd399106-dark.jpg"
+    }
+  },
+  "shadcn/radio-group": {
+    "signature": "604b45d97ebb4c64",
+    "images": {
+      "light": "shadcn--radio-group-604b45d97ebb4c64-light.jpg",
+      "lightActive": "shadcn--radio-group-604b45d97ebb4c64-light-active.jpg",
+      "dark": "shadcn--radio-group-604b45d97ebb4c64-dark.jpg",
+      "darkActive": "shadcn--radio-group-604b45d97ebb4c64-dark-active.jpg"
+    }
+  },
+  "shadcn/resizable": {
+    "signature": "65e9f7237881b755",
+    "images": {
+      "light": "shadcn--resizable-65e9f7237881b755-light.jpg",
+      "dark": "shadcn--resizable-65e9f7237881b755-dark.jpg"
+    }
+  },
+  "shadcn/scroll-area": {
+    "signature": "1f4ac46510eb6802",
+    "images": {
+      "light": "shadcn--scroll-area-1f4ac46510eb6802-light.jpg",
+      "dark": "shadcn--scroll-area-1f4ac46510eb6802-dark.jpg"
+    }
+  },
+  "shadcn/select": {
+    "signature": "81ea13c0a041d1fe",
+    "images": {
+      "light": "shadcn--select-81ea13c0a041d1fe-light.jpg",
+      "lightActive": "shadcn--select-81ea13c0a041d1fe-light-active.jpg",
+      "dark": "shadcn--select-81ea13c0a041d1fe-dark.jpg",
+      "darkActive": "shadcn--select-81ea13c0a041d1fe-dark-active.jpg"
+    }
+  },
+  "shadcn/separator": {
+    "signature": "93d6c579007732d6",
+    "images": {
+      "light": "shadcn--separator-93d6c579007732d6-light.jpg",
+      "dark": "shadcn--separator-93d6c579007732d6-dark.jpg"
+    }
+  },
+  "shadcn/sheet": {
+    "signature": "541a1d840316ff23",
+    "images": {
+      "light": "shadcn--sheet-541a1d840316ff23-light.jpg",
+      "dark": "shadcn--sheet-541a1d840316ff23-dark.jpg"
+    }
+  },
+  "shadcn/sidebar": {
+    "signature": "427f9a042332ce35",
+    "images": {
+      "light": "shadcn--sidebar-427f9a042332ce35-light.jpg",
+      "dark": "shadcn--sidebar-427f9a042332ce35-dark.jpg"
+    }
+  },
+  "shadcn/skeleton": {
+    "signature": "46446e19cd17b66d",
+    "images": {
+      "light": "shadcn--skeleton-46446e19cd17b66d-light.jpg",
+      "dark": "shadcn--skeleton-46446e19cd17b66d-dark.jpg"
+    }
+  },
+  "shadcn/slider": {
+    "signature": "2c5f649ae89d8d9a",
+    "images": {
+      "light": "shadcn--slider-2c5f649ae89d8d9a-light.jpg",
+      "lightActive": "shadcn--slider-2c5f649ae89d8d9a-light-active.jpg",
+      "dark": "shadcn--slider-2c5f649ae89d8d9a-dark.jpg",
+      "darkActive": "shadcn--slider-2c5f649ae89d8d9a-dark-active.jpg"
+    }
+  },
+  "shadcn/sonner": {
+    "signature": "6e50f2cbcec4d3d4",
+    "images": {
+      "light": "shadcn--sonner-6e50f2cbcec4d3d4-light.jpg",
+      "dark": "shadcn--sonner-6e50f2cbcec4d3d4-dark.jpg"
+    }
+  },
+  "shadcn/spinner": {
+    "signature": "4bcf5591e9336a85",
+    "images": {
+      "light": "shadcn--spinner-4bcf5591e9336a85-light.jpg",
+      "dark": "shadcn--spinner-4bcf5591e9336a85-dark.jpg"
+    }
+  },
+  "shadcn/switch": {
+    "signature": "42718b592fb22268",
+    "images": {
+      "light": "shadcn--switch-42718b592fb22268-light.jpg",
+      "lightActive": "shadcn--switch-42718b592fb22268-light-active.jpg",
+      "dark": "shadcn--switch-42718b592fb22268-dark.jpg",
+      "darkActive": "shadcn--switch-42718b592fb22268-dark-active.jpg"
+    }
+  },
+  "shadcn/table": {
+    "signature": "cd1e260eceb09dd1",
+    "images": {
+      "light": "shadcn--table-cd1e260eceb09dd1-light.jpg",
+      "dark": "shadcn--table-cd1e260eceb09dd1-dark.jpg"
+    }
+  },
+  "shadcn/tabs": {
+    "signature": "3dc2424d3daf56ec",
+    "images": {
+      "light": "shadcn--tabs-3dc2424d3daf56ec-light.jpg",
+      "lightActive": "shadcn--tabs-3dc2424d3daf56ec-light-active.jpg",
+      "dark": "shadcn--tabs-3dc2424d3daf56ec-dark.jpg",
+      "darkActive": "shadcn--tabs-3dc2424d3daf56ec-dark-active.jpg"
+    }
+  },
+  "shadcn/textarea": {
+    "signature": "ca603d8f1a03be84",
+    "images": {
+      "light": "shadcn--textarea-ca603d8f1a03be84-light.jpg",
+      "dark": "shadcn--textarea-ca603d8f1a03be84-dark.jpg"
+    }
+  },
+  "shadcn/toast": {
+    "signature": "ddd07da8ac25633d",
+    "images": {
+      "light": "shadcn--toast-ddd07da8ac25633d-light.jpg",
+      "dark": "shadcn--toast-ddd07da8ac25633d-dark.jpg"
+    }
+  },
+  "shadcn/toggle": {
+    "signature": "0ac8e020ad615394",
+    "images": {
+      "light": "shadcn--toggle-0ac8e020ad615394-light.jpg",
+      "lightActive": "shadcn--toggle-0ac8e020ad615394-light-active.jpg",
+      "dark": "shadcn--toggle-0ac8e020ad615394-dark.jpg",
+      "darkActive": "shadcn--toggle-0ac8e020ad615394-dark-active.jpg"
+    }
+  },
+  "shadcn/toggle-group": {
+    "signature": "1a678bce876cf362",
+    "images": {
+      "light": "shadcn--toggle-group-1a678bce876cf362-light.jpg",
+      "lightActive": "shadcn--toggle-group-1a678bce876cf362-light-active.jpg",
+      "dark": "shadcn--toggle-group-1a678bce876cf362-dark.jpg",
+      "darkActive": "shadcn--toggle-group-1a678bce876cf362-dark-active.jpg"
+    }
+  },
+  "shadcn/tooltip": {
+    "signature": "467a45d1c61171e0",
+    "images": {
+      "light": "shadcn--tooltip-467a45d1c61171e0-light.jpg",
+      "dark": "shadcn--tooltip-467a45d1c61171e0-dark.jpg"
+    }
+  },
+  "shadcn/trace": {
+    "signature": "e42aea9430f7a242",
+    "images": {
+      "light": "shadcn--trace-e42aea9430f7a242-light.jpg",
+      "dark": "shadcn--trace-e42aea9430f7a242-dark.jpg"
+    }
+  },
+  "shadcn/typography": {
+    "signature": "cdda48069fe2943d",
+    "images": {
+      "light": "shadcn--typography-cdda48069fe2943d-light.jpg",
+      "dark": "shadcn--typography-cdda48069fe2943d-dark.jpg"
+    }
+  },
+  "sonner/toaster": {
+    "signature": "170b50a09fea7afd",
+    "images": {
+      "light": "sonner--toaster-170b50a09fea7afd-light.jpg"
+    }
+  },
+  "vaul/drawer": {
+    "signature": "0242af2f6e0adb28",
+    "images": {
+      "light": "vaul--drawer-0242af2f6e0adb28-light.jpg",
+      "lightActive": "vaul--drawer-0242af2f6e0adb28-light-active.jpg"
+    }
+  }
+}

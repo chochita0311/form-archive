@@ -1,0 +1,365 @@
+{
+  "title": "Vaul",
+  "url": "https://vaul.emilkowal.ski/",
+  "version": "1.1.2",
+  "license": "MIT",
+  "source": "https://github.com/emilkowalski/vaul",
+  "coverage": {
+    "basis": "Official drawer API. Root, NestedRoot, Trigger, Portal, Overlay, Content, Close, Title, Description, and Handle are parts or variants of the Drawer family. The browser observed the homepage drawer trigger and React event handler.",
+    "upstreamStatus": "Author's README describes the repository as unmaintained.",
+    "apiIndexUrl": "https://vaul.emilkowal.ski/getting-started",
+    "recordCount": 1,
+    "successfulDetailChecks": 1,
+    "previewsLinked": 1,
+    "groups": {
+      "Components": 1
+    },
+    "website": {
+      "publicCode": 13,
+      "courseOnly": [
+        "dynamic-drawer"
+      ]
+    }
+  },
+  "demoCoverage": {},
+  "records": [
+    {
+      "id": "drawer",
+      "title": "Drawer",
+      "kind": "component",
+      "group": "Components",
+      "description": "A draggable React drawer with composable dialog parts, optional snap points, and nested drawers.",
+      "url": "https://vaul.emilkowal.ski/api",
+      "access": "원본 문서",
+      "external": "https://vaul.emilkowal.ski/",
+      "fields": {
+        "원본 분류": "component",
+        "원본 코드": "https://github.com/emilkowalski/vaul/blob/main/src/index.tsx",
+        "공식 미리보기": "https://vaul.emilkowal.ski/"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://vaul.emilkowal.ski/api",
+          "files": [],
+          "examples": [
+            {
+              "id": "release-readme",
+              "label": "release-readme",
+              "file": "examples/drawer/release-readme.jsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/6ba4c44ad99fdfec7def4fa47cabd229fc261965/README.md#L16-L30",
+              "files": [
+                "examples/drawer/release-readme.jsx"
+              ],
+              "entry": "render/examples/drawer/release-readme.jsx"
+            },
+            {
+              "id": "controlled",
+              "label": "controlled",
+              "file": "test/src/app/controlled/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/controlled/page.tsx",
+              "files": [
+                "test/src/app/controlled/page.tsx"
+              ],
+              "entry": "test/src/app/controlled/page.tsx"
+            },
+            {
+              "id": "default-open",
+              "label": "default-open",
+              "file": "test/src/app/default-open/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/default-open/page.tsx",
+              "files": [
+                "test/src/app/default-open/page.tsx"
+              ],
+              "entry": "test/src/app/default-open/page.tsx"
+            },
+            {
+              "id": "different-directions",
+              "label": "different-directions",
+              "file": "test/src/app/different-directions/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/different-directions/page.tsx",
+              "files": [
+                "test/src/app/different-directions/page.tsx"
+              ],
+              "entry": "test/src/app/different-directions/page.tsx"
+            },
+            {
+              "id": "initial-snap",
+              "label": "initial-snap",
+              "file": "test/src/app/initial-snap/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/initial-snap/page.tsx",
+              "files": [
+                "test/src/app/initial-snap/page.tsx"
+              ],
+              "entry": "test/src/app/initial-snap/page.tsx"
+            },
+            {
+              "id": "nested-drawers",
+              "label": "nested-drawers",
+              "file": "test/src/app/nested-drawers/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/nested-drawers/page.tsx",
+              "files": [
+                "test/src/app/nested-drawers/page.tsx"
+              ],
+              "entry": "test/src/app/nested-drawers/page.tsx"
+            },
+            {
+              "id": "non-dismissible",
+              "label": "non-dismissible",
+              "file": "test/src/app/non-dismissible/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/non-dismissible/page.tsx",
+              "files": [
+                "test/src/app/non-dismissible/page.tsx"
+              ],
+              "entry": "test/src/app/non-dismissible/page.tsx"
+            },
+            {
+              "id": "open-another-drawer",
+              "label": "open-another-drawer",
+              "file": "test/src/app/open-another-drawer/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/open-another-drawer/page.tsx",
+              "files": [
+                "test/src/app/open-another-drawer/page.tsx"
+              ],
+              "entry": "test/src/app/open-another-drawer/page.tsx"
+            },
+            {
+              "id": "parent-container",
+              "label": "parent-container",
+              "file": "test/src/app/parent-container/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/parent-container/page.tsx",
+              "files": [
+                "test/src/app/parent-container/page.tsx"
+              ],
+              "entry": "test/src/app/parent-container/page.tsx"
+            },
+            {
+              "id": "scrollable-page",
+              "label": "scrollable-page",
+              "file": "test/src/app/scrollable-page/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/scrollable-page/page.tsx",
+              "files": [
+                "test/src/app/scrollable-page/page.tsx"
+              ],
+              "entry": "test/src/app/scrollable-page/page.tsx"
+            },
+            {
+              "id": "scrollable-with-inputs",
+              "label": "scrollable-with-inputs",
+              "file": "test/src/app/scrollable-with-inputs/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/scrollable-with-inputs/page.tsx",
+              "files": [
+                "test/src/app/scrollable-with-inputs/page.tsx"
+              ],
+              "entry": "test/src/app/scrollable-with-inputs/page.tsx"
+            },
+            {
+              "id": "with-handle",
+              "label": "with-handle",
+              "file": "test/src/app/with-handle/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/with-handle/page.tsx",
+              "files": [
+                "test/src/app/with-handle/page.tsx"
+              ],
+              "entry": "test/src/app/with-handle/page.tsx"
+            },
+            {
+              "id": "with-modal-false",
+              "label": "with-modal-false",
+              "file": "test/src/app/with-modal-false/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/with-modal-false/page.tsx",
+              "files": [
+                "test/src/app/with-modal-false/page.tsx"
+              ],
+              "entry": "test/src/app/with-modal-false/page.tsx"
+            },
+            {
+              "id": "with-redirect",
+              "label": "with-redirect",
+              "file": "test/src/app/with-redirect/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/with-redirect/page.tsx",
+              "files": [
+                "test/src/app/with-redirect/page.tsx"
+              ]
+            },
+            {
+              "id": "with-scaled-background",
+              "label": "with-scaled-background",
+              "file": "test/src/app/with-scaled-background/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/with-scaled-background/page.tsx",
+              "files": [
+                "test/src/app/with-scaled-background/page.tsx"
+              ],
+              "entry": "test/src/app/with-scaled-background/page.tsx"
+            },
+            {
+              "id": "with-snap-points",
+              "label": "with-snap-points",
+              "file": "test/src/app/with-snap-points/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/with-snap-points/page.tsx",
+              "files": [
+                "test/src/app/with-snap-points/page.tsx"
+              ],
+              "entry": "test/src/app/with-snap-points/page.tsx"
+            },
+            {
+              "id": "without-scaled-background",
+              "label": "without-scaled-background",
+              "file": "test/src/app/without-scaled-background/page.tsx",
+              "url": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/test/src/app/without-scaled-background/page.tsx",
+              "files": [
+                "test/src/app/without-scaled-background/page.tsx"
+              ],
+              "entry": "test/src/app/without-scaled-background/page.tsx"
+            }
+          ]
+        },
+        {
+          "id": "website",
+          "label": "공식 사이트",
+          "url": "https://vaul.emilkowal.ski/",
+          "files": [],
+          "examples": [
+            {
+              "id": "default",
+              "label": "Default · Default",
+              "file": "website/default.tsx",
+              "url": "https://vaul.emilkowal.ski/default",
+              "files": [
+                "website/default.tsx"
+              ],
+              "entry": "website/default.tsx"
+            },
+            {
+              "id": "side-drawer",
+              "label": "Default · Side drawer",
+              "file": "website/side-drawer.tsx",
+              "url": "https://vaul.emilkowal.ski/default",
+              "files": [
+                "website/side-drawer.tsx"
+              ],
+              "entry": "website/side-drawer.tsx"
+            },
+            {
+              "id": "nested-drawers",
+              "label": "Default · Nested Drawers",
+              "file": "website/nested-drawers.tsx",
+              "url": "https://vaul.emilkowal.ski/default",
+              "files": [
+                "website/nested-drawers.tsx"
+              ],
+              "entry": "website/nested-drawers.tsx"
+            },
+            {
+              "id": "scrollable",
+              "label": "Default · Scrollable",
+              "file": "website/scrollable.tsx",
+              "url": "https://vaul.emilkowal.ski/default",
+              "files": [
+                "website/scrollable.tsx"
+              ],
+              "entry": "website/scrollable.tsx"
+            },
+            {
+              "id": "controlled",
+              "label": "Default · Controlled",
+              "file": "website/controlled.tsx",
+              "url": "https://vaul.emilkowal.ski/default",
+              "files": [
+                "website/controlled.tsx"
+              ],
+              "entry": "website/controlled.tsx"
+            },
+            {
+              "id": "snap-points",
+              "label": "Snap Points · Snap Points",
+              "file": "website/snap-points.tsx",
+              "url": "https://vaul.emilkowal.ski/snap-points",
+              "files": [
+                "website/snap-points.tsx"
+              ],
+              "entry": "website/snap-points.tsx"
+            },
+            {
+              "id": "interact-with-background",
+              "label": "Snap Points · Interact with background",
+              "file": "website/interact-with-background.tsx",
+              "url": "https://vaul.emilkowal.ski/snap-points",
+              "files": [
+                "website/interact-with-background.tsx"
+              ],
+              "entry": "website/interact-with-background.tsx"
+            },
+            {
+              "id": "snap-to-sequential-points",
+              "label": "Snap Points · Snap to sequential points",
+              "file": "website/snap-to-sequential-points.tsx",
+              "url": "https://vaul.emilkowal.ski/snap-points",
+              "files": [
+                "website/snap-to-sequential-points.tsx"
+              ],
+              "entry": "website/snap-to-sequential-points.tsx"
+            },
+            {
+              "id": "custom-fade-index",
+              "label": "Snap Points · Custom fade index",
+              "file": "website/custom-fade-index.tsx",
+              "url": "https://vaul.emilkowal.ski/snap-points",
+              "files": [
+                "website/custom-fade-index.tsx"
+              ],
+              "entry": "website/custom-fade-index.tsx"
+            },
+            {
+              "id": "inputs",
+              "label": "Inputs · Inputs",
+              "file": "website/inputs.tsx",
+              "url": "https://vaul.emilkowal.ski/inputs",
+              "files": [
+                "website/inputs.tsx"
+              ],
+              "entry": "website/inputs.tsx"
+            },
+            {
+              "id": "no-repositioning",
+              "label": "Inputs · No repositioning",
+              "file": "website/no-repositioning.tsx",
+              "url": "https://vaul.emilkowal.ski/inputs",
+              "files": [
+                "website/no-repositioning.tsx"
+              ],
+              "entry": "website/no-repositioning.tsx"
+            },
+            {
+              "id": "non-modal",
+              "label": "Other · Non-modal",
+              "file": "website/non-modal.tsx",
+              "url": "https://vaul.emilkowal.ski/other",
+              "files": [
+                "website/non-modal.tsx"
+              ],
+              "entry": "website/non-modal.tsx"
+            },
+            {
+              "id": "non-dismissible",
+              "label": "Other · Non-dismissible",
+              "file": "website/non-dismissible.tsx",
+              "url": "https://vaul.emilkowal.ski/other",
+              "files": [
+                "website/non-dismissible.tsx"
+              ],
+              "entry": "website/non-dismissible.tsx"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        {
+          "label": "Dynamic Drawer · 제작자 유료 강의",
+          "url": "https://vaul.emilkowal.ski/other"
+        }
+      ]
+    }
+  ]
+}

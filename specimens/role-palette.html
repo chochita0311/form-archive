@@ -1,0 +1,47 @@
+<style>
+  body {grid-template-columns:minmax(0,1fr)}
+  :root {--paper:#f4f5f7;--ink:#242733}
+  .roles {width:min(100%,390px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .proof {border:1px solid var(--border);border-radius:8px;background:var(--background);padding:14px 18px;color:var(--foreground)}
+  .proof p {font:650 18px/1.28 system-ui;margin:0;overflow-wrap:anywhere}
+  .proof small {display:block;font:12px/1.32 system-ui;margin:2px 0 8px;overflow-wrap:anywhere}
+  .proof .rule {height:2px;background:var(--secondary);width:34px;margin:0 0 10px}
+  .proof .primary,.proof .accent {font:600 12px system-ui;display:inline-block;padding:5px 9px;border-radius:4px;background:var(--primary);color:var(--on-primary)}
+  .proof .accent {background:var(--accent);color:var(--on-accent)}
+  .controls label {max-width:100%;min-width:0}
+  .controls select {width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+  .controls {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .controls label {display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px}
+  .read {min-width:0}
+  @media(max-height:240px){body{padding:8px}.roles{gap:5px}.proof{padding:7px 10px}.proof p{font-size:14px}.proof small{font-size:11px;margin-bottom:4px}.proof .rule{display:none}}
+  @media(max-width:360px){.controls label{display:grid;grid-template-columns:minmax(0,1fr);gap:1px}}
+  .read {display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:12px ui-monospace,monospace}
+  .read i {width:14px;height:14px;border:1px solid #0003;border-radius:3px}
+  .controls {justify-content:flex-start}
+</style>
+<div class="roles">
+  <div class="proof" data-part="proof"><p></p><small lang="en"></small><div class="rule" aria-hidden="true"></div><span class="primary">Primary</span> <span class="accent">Accent</span></div>
+  <div class="controls"><label>Product <select data-preset data-part="set"></select></label><label>Role <select data-part="role"></select></label></div>
+  <div class="read"><i aria-hidden="true"></i><output aria-live="polite" data-part="value"></output></div><pre data-export hidden></pre>
+</div>
+<!-- @form-archive/role-palettes -->
+<script>
+  const library = JSON.parse(document.getElementById("role-palettes").textContent);
+  const set = document.querySelector("[data-part=set]"), role = document.querySelector("[data-part=role]");
+  for (const item of library.sets) set.add(new Option(item.name, item.id));
+  for (const key of library.roles) role.add(new Option(key, key));
+  set.value = "uupm-162";
+  function update() {
+    const palette = library.sets[set.selectedIndex];
+    const proof = document.querySelector(".proof");
+    proof.querySelector("p").textContent = palette.name;
+    proof.querySelector("small").textContent = library.roles.length + " color roles";
+    for (const [i, key] of library.roles.entries()) proof.style.setProperty("--" + key, palette.values[i]);
+    const value = palette.values[role.selectedIndex];
+    document.querySelector(".read i").style.background = value;
+    document.querySelector("output").textContent = "--" + role.value + " · " + value;
+    document.querySelector("[data-export]").textContent = ":root {\n" + library.roles.map((key,i) => "  --" + key + ": " + palette.values[i] + ";").join("\n") + "\n}";
+  }
+  set.onchange = role.onchange = update;
+  update();
+</script>

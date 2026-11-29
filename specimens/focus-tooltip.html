@@ -1,0 +1,20 @@
+<style>
+  :root { --paper: #f0dfc7; --ink: #3d3329; }
+  .field { display: flex; align-items: center; gap: 8px; position: relative; font-weight: 600; }
+  .hint { border-radius: 50%; width: 28px; height: 28px; padding: 0; font: bold 16px Georgia, serif; }
+  [role=tooltip] { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 200px; border-radius: 4px; background: #352e27; color: #fff; font-size: 13px; font-weight: 450; padding: 7px 10px; }
+  [role=tooltip]::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 7px; }
+</style>
+<div class="field">Binding margin <button class="hint" data-part="trigger" aria-label="About the binding margin" aria-describedby="hint">i</button><span id="hint" data-part="hint" role="tooltip" hidden>The width of paper reserved for the binding</span></div>
+<script>
+  const host = document.querySelector(".field");
+  const trigger = host.querySelector("button");
+  const hint = host.querySelector("[role=tooltip]");
+  const show = () => { hint.hidden = false; };
+  trigger.onfocus = show;
+  trigger.onclick = show;
+  host.onpointerenter = show;
+  host.onpointerleave = () => { if (document.activeElement !== trigger) hint.hidden = true; };
+  trigger.onblur = () => { if (!host.matches(":hover")) hint.hidden = true; };
+  document.onkeydown = event => { if (event.key === "Escape") hint.hidden = true; };
+</script>

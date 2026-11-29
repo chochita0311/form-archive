@@ -1,0 +1,551 @@
+{
+  "title": "NumberFlow",
+  "url": "https://number-flow.barvian.me/",
+  "version": "0.6.2",
+  "license": "MIT",
+  "source": "https://github.com/barvian/number-flow",
+  "coverage": {
+    "basis": "All separately named component/plugin/hook entries in the official React docs. Nine registered number-flow-react elements were rendered. Other framework adapters use the same family names.",
+    "officialExamplesUrl": "https://number-flow.barvian.me/examples",
+    "reactSourceOnlyExportsObserved": [
+      "NumberFlowElement",
+      "useIsSupported",
+      "usePrefersReducedMotion"
+    ],
+    "reactSourceOnlyScope": "These support exports appear in React source. They do not have named sections in the observed public docs catalog.",
+    "recordCount": 4,
+    "successfulDetailChecks": 4,
+    "previewsLinked": 4,
+    "groups": {
+      "Components": 2,
+      "API": 2
+    },
+    "frameworkPlacements": {
+      "React": [
+        "react-input",
+        "react-activity",
+        "react-countdown",
+        "react-motion-for-react",
+        "react-grouping"
+      ],
+      "Vue": [
+        "vue-input",
+        "vue-activity",
+        "vue-countdown",
+        "vue-grouping"
+      ],
+      "Svelte": [
+        "svelte-input",
+        "svelte-activity",
+        "svelte-countdown",
+        "svelte-grouping"
+      ],
+      "Vanilla": [
+        "vanilla-activity",
+        "vanilla-countdown",
+        "vanilla-grouping"
+      ]
+    }
+  },
+  "demoCoverage": {},
+  "records": [
+    {
+      "id": "number-flow",
+      "title": "NumberFlow",
+      "kind": "component",
+      "group": "Components",
+      "description": "Animates the digits and symbols of a formatted number as its value changes.",
+      "url": "https://number-flow.barvian.me/#basic-usage",
+      "access": "원본 문서",
+      "external": "https://number-flow.barvian.me/",
+      "fields": {
+        "원본 분류": "component",
+        "원본 코드": "https://github.com/barvian/number-flow/blob/main/packages/react/src/NumberFlow.tsx",
+        "공식 미리보기": "https://number-flow.barvian.me/"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://number-flow.barvian.me/#basic-usage",
+          "files": [],
+          "examples": [
+            {
+              "id": "hero",
+              "label": "hero",
+              "file": "site/src/pages/[...framework]/_Hero.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_Hero.tsx",
+              "files": [
+                "site/src/hooks/useCycle.ts",
+                "site/src/pages/[...framework]/_Hero.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_Hero.tsx"
+            },
+            {
+              "id": "suffix",
+              "label": "suffix",
+              "file": "site/src/pages/[...framework]/_demos/Suffix.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/Suffix.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/hooks/useCycle.ts",
+                "site/src/lib/spring.ts",
+                "site/src/lib/types.ts",
+                "site/src/pages/[...framework]/_demos/Suffix.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/Suffix.tsx"
+            },
+            {
+              "id": "timings",
+              "label": "timings",
+              "file": "site/src/pages/[...framework]/_demos/Timings.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/Timings.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/hooks/useCycle.ts",
+                "site/src/lib/spring.ts",
+                "site/src/lib/types.ts",
+                "site/src/pages/[...framework]/_demos/Timings.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/Timings.tsx"
+            },
+            {
+              "id": "trend",
+              "label": "trend",
+              "file": "site/src/pages/[...framework]/_demos/Trend.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/Trend.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/hooks/useCycle.ts",
+                "site/src/lib/spring.ts",
+                "site/src/pages/[...framework]/_demos/Trend.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/Trend.tsx"
+            },
+            {
+              "id": "isolate",
+              "label": "isolate",
+              "file": "site/src/pages/[...framework]/_demos/Isolate.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/Isolate.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/pages/[...framework]/_demos/Isolate.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/Isolate.tsx"
+            },
+            {
+              "id": "styling",
+              "label": "styling",
+              "file": "site/src/pages/[...framework]/_demos/Styling.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/Styling.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/hooks/useCycle.ts",
+                "site/src/lib/spring.ts",
+                "site/src/lib/types.ts",
+                "site/src/pages/[...framework]/_demos/Styling.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/Styling.tsx"
+            },
+            {
+              "id": "tabular-numbers",
+              "label": "tabular-numbers",
+              "file": "site/src/pages/[...framework]/_demos/TabularNums.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/TabularNums.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/pages/[...framework]/_demos/TabularNums.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/TabularNums.tsx"
+            },
+            {
+              "id": "input",
+              "label": "input",
+              "file": "site/src/pages/[...framework]/examples/_Input/react/index.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/examples/_Input/react/index.tsx",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Input/react/Component.tsx",
+                "site/src/pages/[...framework]/examples/_Input/react/index.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/examples/_Input/react/index.tsx"
+            },
+            {
+              "id": "activity",
+              "label": "activity",
+              "file": "site/src/pages/[...framework]/examples/_Activity/react/index.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/examples/_Activity/react/index.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/lib/stores.ts",
+                "site/src/pages/[...framework]/examples/_Activity/index.tsx",
+                "site/src/pages/[...framework]/examples/_Activity/react/Component.tsx",
+                "site/src/pages/[...framework]/examples/_Activity/react/index.tsx",
+                "site/src/pages/[...framework]/examples/_Activity/stores.ts"
+              ],
+              "entry": "site/src/pages/[...framework]/examples/_Activity/react/index.tsx"
+            },
+            {
+              "id": "countdown",
+              "label": "countdown",
+              "file": "site/src/pages/[...framework]/examples/_Countdown/react/index.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/examples/_Countdown/react/index.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/lib/stores.ts",
+                "site/src/pages/[...framework]/examples/_Countdown/index.tsx",
+                "site/src/pages/[...framework]/examples/_Countdown/react/Component.tsx",
+                "site/src/pages/[...framework]/examples/_Countdown/react/index.tsx",
+                "site/src/pages/[...framework]/examples/_Countdown/stores.ts"
+              ],
+              "entry": "site/src/pages/[...framework]/examples/_Countdown/react/index.tsx"
+            },
+            {
+              "id": "motion-for-react",
+              "label": "motion-for-react",
+              "file": "site/src/pages/[...framework]/examples/_Motion/react/index.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/examples/_Motion/react/index.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/lib/stores.ts",
+                "site/src/pages/[...framework]/examples/_Motion/index.tsx",
+                "site/src/pages/[...framework]/examples/_Motion/react/Component.tsx",
+                "site/src/pages/[...framework]/examples/_Motion/react/index.tsx",
+                "site/src/pages/[...framework]/examples/_Motion/stores.ts"
+              ],
+              "entry": "site/src/pages/[...framework]/examples/_Motion/react/index.tsx"
+            }
+          ]
+        },
+        {
+          "id": "vue",
+          "label": "Vue",
+          "url": "https://number-flow.barvian.me/vue/examples",
+          "files": [],
+          "examples": [
+            {
+              "id": "vue-input",
+              "label": "Vue · Input",
+              "file": "site/src/pages/[...framework]/examples/_Input/vue/index.vue",
+              "url": "https://number-flow.barvian.me/vue/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Input/vue/index.vue",
+                "site/src/pages/[...framework]/examples/_Input/vue/Component.vue"
+              ],
+              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            },
+            {
+              "id": "vue-activity",
+              "label": "Vue · Activity",
+              "file": "site/src/pages/[...framework]/examples/_Activity/vue/index.vue",
+              "url": "https://number-flow.barvian.me/vue/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Activity/vue/index.vue",
+                "site/src/pages/[...framework]/examples/_Activity/vue/Component.vue"
+              ],
+              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            },
+            {
+              "id": "vue-countdown",
+              "label": "Vue · Countdown",
+              "file": "site/src/pages/[...framework]/examples/_Countdown/vue/index.vue",
+              "url": "https://number-flow.barvian.me/vue/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Countdown/vue/index.vue",
+                "site/src/pages/[...framework]/examples/_Countdown/vue/Component.vue"
+              ],
+              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            }
+          ]
+        },
+        {
+          "id": "svelte",
+          "label": "Svelte",
+          "url": "https://number-flow.barvian.me/svelte/examples",
+          "files": [],
+          "examples": [
+            {
+              "id": "svelte-input",
+              "label": "Svelte · Input",
+              "file": "site/src/pages/[...framework]/examples/_Input/svelte/index.svelte",
+              "url": "https://number-flow.barvian.me/svelte/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Input/svelte/index.svelte",
+                "site/src/pages/[...framework]/examples/_Input/svelte/Component.svelte"
+              ],
+              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            },
+            {
+              "id": "svelte-activity",
+              "label": "Svelte · Activity",
+              "file": "site/src/pages/[...framework]/examples/_Activity/svelte/index.svelte",
+              "url": "https://number-flow.barvian.me/svelte/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Activity/svelte/index.svelte",
+                "site/src/pages/[...framework]/examples/_Activity/svelte/Component.svelte"
+              ],
+              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            },
+            {
+              "id": "svelte-countdown",
+              "label": "Svelte · Countdown",
+              "file": "site/src/pages/[...framework]/examples/_Countdown/svelte/index.svelte",
+              "url": "https://number-flow.barvian.me/svelte/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Countdown/svelte/index.svelte",
+                "site/src/pages/[...framework]/examples/_Countdown/svelte/Component.svelte"
+              ],
+              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            }
+          ]
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla",
+          "url": "https://number-flow.barvian.me/vanilla/examples",
+          "files": [],
+          "examples": [
+            {
+              "id": "vanilla-activity",
+              "label": "Vanilla · Activity",
+              "file": "site/src/pages/[...framework]/examples/_Activity/vanilla/index.astro",
+              "url": "https://number-flow.barvian.me/vanilla/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Activity/vanilla/index.astro",
+                "site/src/pages/[...framework]/examples/_Activity/vanilla/Component.astro"
+              ],
+              "adaptation": "Vanilla 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            },
+            {
+              "id": "vanilla-countdown",
+              "label": "Vanilla · Countdown",
+              "file": "site/src/pages/[...framework]/examples/_Countdown/vanilla/index.astro",
+              "url": "https://number-flow.barvian.me/vanilla/examples",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Countdown/vanilla/index.astro"
+              ],
+              "adaptation": "Vanilla 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-flow-group",
+      "title": "NumberFlowGroup",
+      "kind": "component",
+      "group": "Components",
+      "description": "Coordinates transitions between NumberFlow instances whose positions depend on each other.",
+      "url": "https://number-flow.barvian.me/#grouping",
+      "access": "원본 문서",
+      "external": "https://number-flow.barvian.me/#grouping",
+      "fields": {
+        "원본 분류": "component",
+        "원본 코드": "https://github.com/barvian/number-flow/blob/main/packages/react/src/NumberFlow.tsx",
+        "공식 미리보기": "https://number-flow.barvian.me/#grouping"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://number-flow.barvian.me/#grouping",
+          "files": [],
+          "examples": [
+            {
+              "id": "grouping",
+              "label": "grouping",
+              "file": "site/src/pages/[...framework]/examples/_Group/react/index.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/examples/_Group/react/index.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/lib/stores.ts",
+                "site/src/pages/[...framework]/examples/_Group/index.tsx",
+                "site/src/pages/[...framework]/examples/_Group/react/Component.tsx",
+                "site/src/pages/[...framework]/examples/_Group/react/index.tsx",
+                "site/src/pages/[...framework]/examples/_Group/stores.ts"
+              ],
+              "entry": "site/src/pages/[...framework]/examples/_Group/react/index.tsx"
+            }
+          ]
+        },
+        {
+          "id": "vue",
+          "label": "Vue",
+          "url": "https://number-flow.barvian.me/vue",
+          "files": [],
+          "examples": [
+            {
+              "id": "vue-grouping",
+              "label": "Vue · Grouping",
+              "file": "site/src/pages/[...framework]/examples/_Group/vue/index.vue",
+              "url": "https://number-flow.barvian.me/vue",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Group/vue/index.vue",
+                "site/src/pages/[...framework]/examples/_Group/vue/Component.vue"
+              ],
+              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            }
+          ]
+        },
+        {
+          "id": "svelte",
+          "label": "Svelte",
+          "url": "https://number-flow.barvian.me/svelte",
+          "files": [],
+          "examples": [
+            {
+              "id": "svelte-grouping",
+              "label": "Svelte · Grouping",
+              "file": "site/src/pages/[...framework]/examples/_Group/svelte/index.svelte",
+              "url": "https://number-flow.barvian.me/svelte",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Group/svelte/index.svelte",
+                "site/src/pages/[...framework]/examples/_Group/svelte/Component.svelte"
+              ],
+              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            }
+          ]
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla",
+          "url": "https://number-flow.barvian.me/vanilla",
+          "files": [],
+          "examples": [
+            {
+              "id": "vanilla-grouping",
+              "label": "Vanilla · Grouping",
+              "file": "site/src/pages/[...framework]/examples/_Group/vanilla/index.astro",
+              "url": "https://number-flow.barvian.me/vanilla",
+              "files": [
+                "site/src/pages/[...framework]/examples/_Group/vanilla/index.astro"
+              ],
+              "adaptation": "Vanilla 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-can-animate",
+      "title": "useCanAnimate",
+      "kind": "hook",
+      "group": "API",
+      "description": "Reports browser animation support, with an option to respect the user's reduced-motion preference.",
+      "url": "https://number-flow.barvian.me/#hooks",
+      "access": "원본 문서",
+      "external": "https://number-flow.barvian.me/examples",
+      "fields": {
+        "원본 분류": "hook",
+        "원본 코드": "https://github.com/barvian/number-flow/blob/main/packages/react/src/index.tsx",
+        "공식 미리보기": "https://number-flow.barvian.me/examples"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://number-flow.barvian.me/#hooks",
+          "files": [],
+          "examples": [
+            {
+              "id": "motion-for-react",
+              "label": "motion-for-react",
+              "file": "site/src/pages/[...framework]/examples/_Motion/react/index.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/examples/_Motion/react/index.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/lib/spring.ts",
+                "site/src/lib/stores.ts",
+                "site/src/pages/[...framework]/examples/_Motion/index.tsx",
+                "site/src/pages/[...framework]/examples/_Motion/react/Component.tsx",
+                "site/src/pages/[...framework]/examples/_Motion/react/index.tsx",
+                "site/src/pages/[...framework]/examples/_Motion/stores.ts"
+              ],
+              "entry": "site/src/pages/[...framework]/examples/_Motion/react/index.tsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuous",
+      "title": "continuous",
+      "kind": "reference",
+      "group": "API",
+      "description": "Makes a number transition appear to pass through intermediate values, when the trend is nonzero.",
+      "url": "https://number-flow.barvian.me/#props",
+      "access": "원본 문서",
+      "external": "https://number-flow.barvian.me/#props",
+      "fields": {
+        "원본 분류": "plugin",
+        "원본 코드": "https://github.com/barvian/number-flow/blob/main/packages/number-flow/src/plugins/continuous.ts",
+        "공식 미리보기": "https://number-flow.barvian.me/#props"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://number-flow.barvian.me/#props",
+          "files": [],
+          "examples": [
+            {
+              "id": "continuous",
+              "label": "continuous",
+              "file": "site/src/pages/[...framework]/_demos/Continuous.tsx",
+              "url": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/site/src/pages/%5B...framework%5D/_demos/Continuous.tsx",
+              "files": [
+                "site/src/components/AnimateHeightFragment.tsx",
+                "site/src/components/Demo.tsx",
+                "site/src/components/Freeze.tsx",
+                "site/src/components/Snapshotter.tsx",
+                "site/src/hooks/useCycle.ts",
+                "site/src/lib/spring.ts",
+                "site/src/lib/types.ts",
+                "site/src/pages/[...framework]/_demos/Continuous.tsx"
+              ],
+              "entry": "site/src/pages/[...framework]/_demos/Continuous.tsx"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

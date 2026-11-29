@@ -1,0 +1,25 @@
+<style>
+  :root { --paper: #f5e1b4; --ink: #564329; }
+  .celebration { width: min(100%, 250px); height: 75px; position: relative; display: grid; place-items: center; overflow: hidden; }
+  .seal { border: 1px solid #9a7851; border-radius: 50%; width: 54px; height: 54px; display: grid; place-items: center; font: italic 28px Georgia, serif; }
+  .particle { position: absolute; left: 50%; top: 60%; width: 6px; height: 9px; pointer-events: none; }
+</style>
+<div class="study"><div class="celebration" data-part="stage"><span class="seal" data-part="seal" role="status">Ready</span></div><button>Complete</button></div>
+<script>
+  const stage = document.querySelector(".celebration");
+  document.querySelector("button").onclick = () => {
+    stage.querySelector(".seal").textContent = "✓";
+    stage.querySelector(".seal").setAttribute("aria-label", "Done");
+    stage.querySelectorAll(".particle").forEach(piece => piece.remove());
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i=0; i<22; i++) {
+      const piece = document.createElement("i");
+      piece.className = "particle";
+      piece.style.background = ["#a84b33","#4e7568","#74628a","#d69538"][i%4];
+      stage.append(piece);
+      const x = Math.cos(i*.88)*(35 + i*3), y = -25 - (i%6)*8;
+      const animation = piece.animate([{transform:"translate(0,0)", opacity:1},{transform:"translate(" + x + "px," + y + "px) rotate(150deg)",offset:.6},{transform:"translate(" + x*1.2 + "px,28px) rotate(255deg)",opacity:0}], {duration:650+i*7,easing:"ease-out"});
+      animation.onfinish = () => piece.remove();
+    }
+  };
+</script>

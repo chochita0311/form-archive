@@ -1,0 +1,36 @@
+<style>
+  :root { --paper: #eaf0fb; --ink: #28488b; }
+  .scope { width: min(100%, 270px); }
+  .scope svg { width: 100%; height: 104px; display: block; overflow: visible; }
+  .scope path { fill: none; stroke: currentColor; stroke-width: 3; }
+  .rail { border-top: 1px solid #9aaecb; margin: 9px 6px 0; position: relative; }
+  .dot { position: absolute; width: 11px; height: 11px; background: #2d50a0; border-radius: 50%; top: -6px; left: -5px; }
+  @media (max-height:240px) { .scope svg {height:86px} .controls select,.controls button {font-size:12px;padding:4px 6px} }
+</style>
+<div class="study">
+  <div class="scope" data-part="graph">
+    <svg viewBox="0 0 230 90" role="img" aria-label="Time on the horizontal axis, progress on the vertical axis"><defs><pattern id="grid" width="23" height="18" patternUnits="userSpaceOnUse"><path d="M23 0H0V18" style="stroke:#546e9947;stroke-width:1"/></pattern></defs><rect width="230" height="90" fill="url(#grid)"/><path id="curve"/></svg>
+    <div class="rail"><i class="dot" data-part="traveler"></i></div>
+  </div>
+  <div class="controls"><select aria-label="Easing"><option value="0.16,1,0.3,1">Ease out</option><option value="0.42,0,1,1">Ease in</option><option value="0.42,0,0.58,1">Ease in-out</option><option value="0,0,1,1">Linear</option></select><select data-part="duration" aria-label="Duration"><option value="180">180ms</option><option value="320">320ms</option><option value="850" selected>850ms</option></select><button>Play</button></div>
+  <pre data-export hidden></pre>
+</div>
+<script>
+  const select = document.querySelector("select");
+  function replay() {
+    const dot = document.querySelector(".dot");
+    for (const animation of dot.getAnimations()) animation.cancel();
+    const [x1,y1,x2,y2] = select.value.split(",").map(Number);
+    document.querySelector("#curve").setAttribute("d", "M0 90 C" + [x1*230,90-y1*90,x2*230,90-y2*90,230,0].join(" "));
+    const timing = "cubic-bezier(" + select.value + ")";
+    const duration = Number(document.querySelector("[data-part=duration]").value);
+    const end = document.querySelector(".rail").clientWidth;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) dot.animate([{transform:"translateX(0)"},{transform:"translateX(" + end + "px)"}], {duration,easing:timing,fill:"forwards"});
+    else dot.style.transform = "translateX(" + end + "px)";
+    document.querySelector("[data-export]").textContent = "--ease: " + timing + ";\n--duration: " + duration + "ms;";
+  }
+  select.onchange = replay;
+  document.querySelector("[data-part=duration]").onchange = replay;
+  document.querySelector("button").onclick = replay;
+  replay();
+</script>

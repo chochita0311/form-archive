@@ -1,0 +1,27 @@
+<style>
+  :root { --paper: #d8e7e4; --ink: #21524e; }
+  svg { width: min(100%, 265px); height: 88px; }
+  path { fill: none; stroke: #317b72; stroke-width: 3; }
+  circle { fill: #e77746; stroke: #333d33; stroke-width: 1; }
+</style>
+<div class="study"><svg viewBox="0 0 240 82" role="img" aria-label="A line drawing and a dot moving along the path"><path data-part="path" d="M12 67 C65 66 42 8 94 16 S155 91 180 49 Q202 13 226 17"/><circle data-part="dot" cx="226" cy="17" r="6"/></svg>
+  <div class="controls"><select data-preset="" aria-label="Path motion"><option>Line Drawing</option><option>Motion Path</option></select><button>Play</button></div></div>
+<script>
+  const path = document.querySelector("path"), dot = document.querySelector("circle"), length = path.getTotalLength();
+  let frame;
+  function play() {
+    cancelAnimationFrame(frame);
+    const draw = document.querySelector("select").value === "Line Drawing";
+    path.style.strokeDasharray = length;
+    const start = performance.now(), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function tick(now) {
+      const p = reduced ? 1 : Math.min(1, (now-start)/960);
+      path.style.strokeDashoffset = draw ? length*(1-p) : 0;
+      const point = path.getPointAtLength(p*length);
+      dot.setAttribute("cx", point.x); dot.setAttribute("cy", point.y);
+      if (p < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  document.querySelector("button").onclick = play; document.querySelector("select").onchange = play;
+</script>

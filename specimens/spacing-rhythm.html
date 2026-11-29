@@ -1,0 +1,20 @@
+<style>
+  :root { --paper: #d9e8ea; --ink: #25434a; }
+  .measure { width: min(100%, 240px); display: grid; gap: var(--gap, 8px); border-left: 2px solid #276671; padding-left: var(--gap, 8px); }
+  .measure i { height: 12px; background: #457d85; border-radius: 1px; }
+  .measure i:nth-child(2) { width: 72%; } .measure i:last-child { width: 84%; }
+</style>
+<div class="study"><div class="measure" data-part="stack" role="img" aria-label="Spacing between three lines"></div>
+  <label class="controls" data-part="unit">Base unit <input type="range" min="2" max="12" step="2" value="4"><output></output></label><pre data-export hidden></pre></div>
+<script>
+  const sample = document.querySelector(".measure");
+  for (let n = 0; n < 3; n++) sample.append(document.createElement("i"));
+  function render() {
+    const step = Number(document.querySelector("input").value);
+    sample.style.setProperty("--gap", step * 2 + "px");
+    document.querySelector("output").textContent = step + "px";
+    document.querySelector("[data-export]").textContent = ":root {\n" + [1,2,3,4,6,8].map(n => "  --space-" + n + ": " + n*step + "px;").join("\n") + "\n}";
+  }
+  document.querySelector("input").oninput = render;
+  render();
+</script>

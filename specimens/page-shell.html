@@ -1,0 +1,26 @@
+<style>
+  :root { --paper: #e4e6db; --ink: #343d2a; }
+  .mini { width: min(100%, 310px); height: 115px; overflow-y: auto; border: 1px solid #9ca18e; background: #f6f6ee; border-radius: 4px; }
+  .mini header { background: #e2e7d1; border-bottom: 1px solid #acb69b; padding: 4px 9px; font: bold 12px Georgia, serif; z-index: 1; }
+  .mini.sticky header { position: sticky; top: 0; }
+  .sheet { display: grid; gap: 5px; padding: 7px; }
+  .block { background: #c5cfba; padding: 8px; min-height: 45px; font-size: 12px; }
+  .block:first-child { background: #485c4b; color: #fff; }
+  .split .sheet { grid-template-columns: 1fr 1fr; }
+  .sidebar .sheet { grid-template-columns: 32% 1fr; }
+  .sidebar .block:first-child { grid-row: span 3; }
+  .hero .block:first-child { min-height: 69px; font: italic 26px Georgia, serif; }
+</style>
+<div class="study">
+  <div class="mini split" tabindex="0" data-part="viewport" aria-label="Scrollable layout example"><header data-part="header">Studio journal</header>
+    <div class="sheet" data-part="layout"><div class="block">Field notes.</div><div class="block">Index</div><div class="block">Materials</div><div class="block">Process</div><div class="block">Archive</div></div>
+  </div>
+  <label>Layout <select data-preset=""><option value="split">Split layout</option><option value="sidebar">Sidebar layout</option><option value="hero">Hero section</option><option value="sticky">Sticky header</option></select></label>
+</div>
+<script>
+  document.querySelector("select").onchange = event => {
+    const mini = document.querySelector(".mini");
+    mini.className = "mini " + event.target.value;
+    mini.scrollTop = 0;
+  };
+</script>

@@ -1,0 +1,42 @@
+<style>
+  :root {--paper:#f3f2f0;--ink:#333332}
+  .tabs {width:min(100%,270px);padding:12px 14px;background:#fff;border:1px solid #cfceca;border-radius:8px;box-shadow:0 2px 3px #20202008}
+  [role=tablist] {display:flex;gap:4px;border-bottom:1px solid #e4e2dd}
+  [role=tab] {border:0;border-bottom:2px solid transparent;border-radius:0;padding:5px 9px;color:#6b6965;font-size:12px}
+  [role=tab][aria-selected=true] {border-color:#242422;color:#242422;font-weight:700}
+  [role=tabpanel] {padding:18px 0 5px;min-height:46px;font-size:13px}
+  [role=tabpanel]::before {content:"";display:inline-block;vertical-align:middle;width:22px;height:22px;border-radius:50%;margin-right:11px;background:linear-gradient(90deg,#272a28 50%,#db633f 50%)}
+  #p-paper::before {border:1px solid #bcbbad;border-radius:1px;background:#f4efda}
+  #p-bind::before {border:1px solid #bbb8b0;border-radius:1px;background:repeating-linear-gradient(90deg,#c7c1b2 0px 2px,#faf9f5 2px 6px)}
+</style>
+<div class="tabs">
+  <div role="tablist" aria-label="Print settings" data-part="tabs">
+    <button role="tab" id="t-ink" aria-controls="p-ink" aria-selected="true">Ink</button>
+    <button role="tab" id="t-paper" aria-controls="p-paper" aria-selected="false" tabindex="-1">Paper</button>
+    <button role="tab" id="t-bind" aria-controls="p-bind" aria-selected="false" tabindex="-1">Binding</button>
+  </div>
+  <div role="tabpanel" data-part="panel" id="p-ink" aria-labelledby="t-ink" tabindex="0">Two spot colors · black and vermilion</div>
+  <div role="tabpanel" data-part="panel" id="p-paper" aria-labelledby="t-paper" tabindex="0" hidden>Ivory stock · 120 g/m²</div>
+  <div role="tabpanel" data-part="panel" id="p-bind" aria-labelledby="t-bind" tabindex="0" hidden>Saddle stitch · 32 pages</div>
+</div>
+<script>
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  function selectTab(target) {
+    for (const tab of tabs) {
+      const selected = tab === target;
+      tab.setAttribute("aria-selected", selected);
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    }
+    target.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.onclick = () => selectTab(tab);
+    tab.onkeydown = event => {
+      const positions = {ArrowRight:(index+1)%tabs.length, ArrowLeft:(index+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1};
+      if (!(event.key in positions)) return;
+      event.preventDefault();
+      selectTab(tabs[positions[event.key]]);
+    };
+  });
+</script>

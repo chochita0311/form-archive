@@ -1,0 +1,27 @@
+<style>
+  :root { --paper: #e4e3ef; --ink: #322e4b; }
+  .samples { display: flex; align-items: baseline; justify-content: center; width: 100%; gap: 9px; border-bottom: 1px solid #7c7894; }
+  .samples span { font-family: Georgia, serif; line-height: 1.1; letter-spacing: -.055em; }
+  .controls select { border-radius: 16px; }
+</style>
+<div class="study"><div class="samples" data-part="scale" aria-label="Four type sizes"></div><div class="controls"><label>Scale <select data-part="ratio"><option>1.200</option><option selected>1.333</option><option>1.500</option></select></label></div><pre data-export hidden></pre></div>
+<script>
+  const ratio = document.querySelector("select");
+  function render() {
+    const values = [];
+    const samples = document.querySelector(".samples");
+    samples.replaceChildren();
+    for (let step = 0; step < 4; step++) {
+      const size = (1.25 * Number(ratio.value) ** step).toFixed(3) + "rem";
+      const item = document.createElement("span");
+      item.textContent = step === 3 ? "Ag" : "a";
+      item.style.fontSize = size;
+      item.title = size;
+      samples.append(item);
+      values.push("  --type-" + step + ": " + size + ";");
+    }
+    document.querySelector("[data-export]").textContent = ":root {\n" + values.join("\n") + "\n}";
+  }
+  ratio.onchange = render;
+  render();
+</script>

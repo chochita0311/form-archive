@@ -1,0 +1,20 @@
+{
+  "rareui/ai-message-feedback": "Rate a reply, copy it, or leave a reason for a negative rating.",
+  "rareui/animated-tab": "Switch between four sections and watch the active indicator move to the selected tab.",
+  "rareui/book-3d": "Open a book cover and turn its pages in perspective.",
+  "rareui/dynamic-island-nav": "Expand the compact navigation bar to choose a destination.",
+  "rareui/floating-navigation": "Choose a destination from a floating row of navigation controls.",
+  "rareui/interactive-contact-button": "Hover over the contact control to change its label, or activate it to open the contact options.",
+  "magic-ui/interactive-hover-button": "Hover over the button to reveal an arrow and reverse the label contrast.",
+  "rareui/liquid-button": "Move the pointer across the button to see the surface react.",
+  "rareui/liquid-tooltip": "Hover over a target to reveal its tooltip and follow how it responds to the pointer.",
+  "rareui/liquid-wave": "A WebGL surface renders a moving wave across the preview.",
+  "rareui/loading-spinner": "A looping spinner indicates that an operation is still in progress.",
+  "rareui/magnetic-scatter-text": "Hover over the text to scatter its letters, then move away to let them settle.",
+  "rareui/premium-button": "Hover over the button to shift the gradient behind its label.",
+  "rareui/retro-pixel-button": "Hover over the button to animate its pixel treatment.",
+  "rareui/sound-text": "Move across the letters to play individual tones.",
+  "rareui/toast-tabs": "Select a portrait to bring its accompanying message into view.",
+  "rareui/vapor-smoke-text": "Letters resolve into focus in a staggered entrance.",
+  "rareui/word-magnet": "Move the pointer through a sentence to displace its individual words."
+}

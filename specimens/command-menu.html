@@ -1,0 +1,13 @@
+<style>
+  :root { --paper: #f3f3f1; --ink: #312c25; }
+  #root { width: min(100%, 300px); }
+  .launcher { padding: 8px 15px; background: #443c31; color: #fbf9ea; margin-bottom: 5px; }
+  [cmdk-root] { border-radius: 8px; border: 1px solid #b4ac9c; background: #faf9f4; box-shadow: 0 3px 8px #59462a14; overflow: hidden; }
+  [cmdk-input] { width: 100%; border: 0; border-bottom: 1px solid #d7d0c2; padding: 9px 12px; background: white; font-size: .9rem; }
+  [cmdk-list] { max-height: 112px; overflow: auto; padding: 4px; }
+  [cmdk-item], [cmdk-empty] { padding: 4px 9px; border-radius: 3px; font-size: .86rem; }
+  [cmdk-item] { cursor: pointer; }
+  [cmdk-item][data-selected=true] { background: #e2e5c4; }
+  .result { display: block; text-align: left; margin-top: 6px; }
+</style>
+<div id="root"></div>

@@ -1,0 +1,17 @@
+<style>
+  :root { --paper: #cfded8; --ink: #24433a; }
+  .toggle { width: 57px; height: 57px; border-radius: 50%; background: #254438; position: relative; border: 0; }
+  .lines i { position: absolute; left: 15px; top: 27px; height: 2px; width: 27px; background: #eff3db; transition: transform 200ms ease, opacity 200ms; }
+  .lines i:first-child { transform: translateY(-7px); } .lines i:last-child { transform: translateY(7px); }
+  [aria-expanded=true] i:first-child { transform: rotate(45deg); } [aria-expanded=true] i:nth-child(2) { opacity: 0; } [aria-expanded=true] i:last-child { transform: rotate(-45deg); }
+  .contents { min-height: 22px; font-size: 14px; }
+</style>
+<div class="study"><button class="toggle" data-part="trigger" aria-expanded="false" aria-controls="contents" aria-label="Open contents"><span class="lines" data-part="lines" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="contents"><span id="contents" hidden>Foreword · Field notes · Index</span></div></div>
+<script>
+  const toggle = document.querySelector(".toggle"), contents = document.querySelector("#contents");
+  toggle.onclick = () => {
+    contents.hidden = !contents.hidden;
+    toggle.setAttribute("aria-expanded", String(!contents.hidden));
+    toggle.setAttribute("aria-label", contents.hidden ? "Open contents" : "Close contents");
+  };
+</script>

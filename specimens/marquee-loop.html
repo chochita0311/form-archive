@@ -1,0 +1,18 @@
+<style>
+  :root { --paper: #302f3d; --ink: #eadfe6; }
+  .window { width: min(100%, 255px); overflow: hidden; }
+  .tape { display: flex; width: max-content; animation: move 7s linear infinite; }
+  .tape span { white-space: nowrap; padding-right: 16px; font: italic 31px Georgia, serif; }
+  .window:hover .tape, .window:focus .tape, .tape.paused { animation-play-state: paused; }
+  @keyframes move { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tape { animation: none !important; } }
+</style>
+<div class="study"><div class="window" tabindex="0" data-part="window" aria-label="Repeating word strip"><div class="tape" data-part="tape"><span>Paper · Ink · Type · Form ·</span><span aria-hidden="true">Paper · Ink · Type · Form ·</span></div></div><button aria-pressed="false">Pause</button></div>
+<script>
+  const button = document.querySelector("button");
+  button.onclick = () => {
+    const paused = document.querySelector(".tape").classList.toggle("paused");
+    button.setAttribute("aria-pressed", paused);
+    button.textContent = paused ? "Play" : "Pause";
+  };
+</script>

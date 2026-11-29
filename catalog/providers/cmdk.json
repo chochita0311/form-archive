@@ -1,0 +1,163 @@
+{
+  "title": "cmdk",
+  "url": "https://github.com/dip/cmdk",
+  "version": "1.1.1",
+  "license": "MIT",
+  "source": "https://github.com/dip/cmdk",
+  "coverage": {
+    "basis": "The published site redirects to the current repository. Both README anchors were verified in the browser, and both exports were verified in source. Named Command parts and modes remain part of the Command family.",
+    "originalIndexUrl": "https://cmdk.paco.me/",
+    "upstreamDemo": "The redirected page has no running demo. The repository includes demo website source.",
+    "recordCount": 2,
+    "successfulDetailChecks": 2,
+    "previewsLinked": 0,
+    "groups": {
+      "Components": 1,
+      "API": 1
+    },
+    "showcaseIds": [
+      "framer",
+      "linear",
+      "raycast",
+      "vercel"
+    ]
+  },
+  "demoCoverage": {},
+  "records": [
+    {
+      "id": "command",
+      "title": "Command",
+      "kind": "component",
+      "group": "Components",
+      "description": "An unstyled, filterable React command menu with composable parts and dialog support.",
+      "url": "https://github.com/dip/cmdk#command-cmdk-root",
+      "access": "원본 문서",
+      "external": "https://github.com/dip/cmdk/blob/main/cmdk/src/index.tsx",
+      "fields": {
+        "원본 분류": "component",
+        "원본 코드": "https://github.com/dip/cmdk/blob/main/cmdk/src/index.tsx"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://github.com/dip/cmdk#command-cmdk-root",
+          "files": [],
+          "examples": [
+            {
+              "id": "use-2",
+              "label": "Use",
+              "file": "examples/cmdk-command/use-2.tsx",
+              "url": "https://github.com/dip/cmdk/blob/dd2250ed608443e8f32bafc5fa2d1d07a3746aa3/README.md#L18-L38",
+              "files": [
+                "examples/cmdk-command/use-2.tsx"
+              ],
+              "entry": "render/examples/cmdk-command/use-2.tsx"
+            },
+            {
+              "id": "use-3",
+              "label": "Use",
+              "file": "examples/cmdk-command/use-3.tsx",
+              "url": "https://github.com/dip/cmdk/blob/dd2250ed608443e8f32bafc5fa2d1d07a3746aa3/README.md#L44-L79",
+              "files": [
+                "examples/cmdk-command/use-3.tsx"
+              ],
+              "entry": "render/examples/cmdk-command/use-3.tsx",
+              "adaptation": "원본의 ⌘K / Ctrl K 단축키를 실행하는 열기 버튼을 추가했습니다."
+            }
+          ]
+        },
+        {
+          "id": "website",
+          "label": "제작자 쇼케이스",
+          "url": "https://github.com/dip/cmdk",
+          "files": [],
+          "examples": [
+            {
+              "id": "framer",
+              "label": "Former website · Framer",
+              "file": "website/components/cmdk/framer.tsx",
+              "url": "https://github.com/dip/cmdk/blob/main/website/components/cmdk/framer.tsx",
+              "files": [
+                "website/components/cmdk/framer.tsx",
+                "website/styles/cmdk/framer.scss",
+                "website/styles/globals.scss"
+              ],
+              "adaptation": "제작자의 쇼케이스 TSX를 실행하고 원본 SCSS를 컴파일했습니다.",
+              "entry": "render/website/framer.tsx"
+            },
+            {
+              "id": "linear",
+              "label": "Former website · Linear",
+              "file": "website/components/cmdk/linear.tsx",
+              "url": "https://github.com/dip/cmdk/blob/main/website/components/cmdk/linear.tsx",
+              "files": [
+                "website/components/cmdk/linear.tsx",
+                "website/styles/cmdk/linear.scss",
+                "website/styles/globals.scss"
+              ],
+              "adaptation": "제작자의 쇼케이스 TSX를 실행하고 원본 SCSS를 컴파일했습니다.",
+              "entry": "render/website/linear.tsx"
+            },
+            {
+              "id": "raycast",
+              "label": "Former website · Raycast",
+              "file": "website/components/cmdk/raycast.tsx",
+              "url": "https://github.com/dip/cmdk/blob/main/website/components/cmdk/raycast.tsx",
+              "files": [
+                "website/components/cmdk/raycast.tsx",
+                "website/styles/cmdk/raycast.scss",
+                "website/styles/globals.scss"
+              ],
+              "adaptation": "제작자의 쇼케이스 TSX를 실행하고 원본 SCSS를 컴파일했습니다.",
+              "entry": "render/website/raycast.tsx"
+            },
+            {
+              "id": "vercel",
+              "label": "Former website · Vercel",
+              "file": "website/components/cmdk/vercel.tsx",
+              "url": "https://github.com/dip/cmdk/blob/main/website/components/cmdk/vercel.tsx",
+              "files": [
+                "website/components/cmdk/vercel.tsx",
+                "website/styles/cmdk/vercel.scss",
+                "website/styles/globals.scss"
+              ],
+              "adaptation": "제작자의 쇼케이스 TSX를 실행하고 원본 SCSS를 컴파일했습니다.",
+              "entry": "render/website/vercel.tsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-command-state",
+      "title": "useCommandState",
+      "kind": "hook",
+      "group": "API",
+      "description": "Subscribes to a selected value in the command menu's state.",
+      "url": "https://github.com/dip/cmdk#usecommandstatestate--stateselectedfield",
+      "access": "원본 문서",
+      "external": "https://github.com/dip/cmdk/blob/main/cmdk/src/index.tsx",
+      "fields": {
+        "원본 분류": "hook",
+        "원본 코드": "https://github.com/dip/cmdk/blob/main/cmdk/src/index.tsx"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://github.com/dip/cmdk#usecommandstatestate--stateselectedfield",
+          "files": [],
+          "examples": [
+            {
+              "id": "source-usecommandstate-state-state-selectedfield-19",
+              "label": "`useCommandState(state => state.selectedField)`",
+              "file": "examples/cmdk-use-command-state/usecommandstate-state-state-selectedfield-19.tsx",
+              "url": "https://github.com/dip/cmdk/blob/dd2250ed608443e8f32bafc5fa2d1d07a3746aa3/README.md#L281-L282"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

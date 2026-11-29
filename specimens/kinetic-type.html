@@ -1,0 +1,34 @@
+<style>
+  :root { --paper: #ede4ef; --ink: #523b5b; }
+  .word { font: 600 clamp(28px, 9vw, 48px)/1.2 Georgia, "Apple SD Gothic Neo", serif; letter-spacing: -.055em; margin: 0; }
+  .word span span { display: inline-block; white-space: pre; }
+</style>
+<div class="study"><p class="word" data-part="word" aria-label="Summer Ink"><span aria-hidden="true">Summer Ink</span></p><div class="controls" data-part="modes"><select data-preset="" aria-label="Text effect"><option>Typewriter</option><option>Text Scramble</option><option>Split Text</option></select><button>Play</button></div></div>
+<script>
+  const label = document.querySelector(".word"), target = label.firstElementChild;
+  const text = label.getAttribute("aria-label");
+  const letters = [...new Intl.Segmenter("ko", {granularity:"grapheme"}).segment(text)].map(item => item.segment);
+  const symbols = "◇○□△";
+  let frame;
+  function play() {
+    cancelAnimationFrame(frame);
+    const mode = document.querySelector("select").value;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { target.textContent = text; return; }
+    if (mode === "Split Text") {
+      target.replaceChildren(...letters.map((letter, i) => {
+        const span = document.createElement("span"); span.textContent = letter;
+        span.animate([{transform:"translateY(12px)",opacity:0},{transform:"translateY(0)",opacity:1}], {duration:280,delay:i*65,fill:"backwards"});
+        return span;
+      }));
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const count = Math.min(letters.length, Math.floor((now-start)/95));
+      target.textContent = letters.map((letter,i) => i<count ? letter : mode==="Typewriter" ? "" : symbols[(i+Math.floor((now-start)/65))%symbols.length]).join("");
+      if (count < letters.length) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  document.querySelector("button").onclick = play; document.querySelector("select").onchange = play;
+</script>

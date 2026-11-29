@@ -1,0 +1,23 @@
+<style>
+  :root { --paper: #f1d4be; --ink: #4b3328; }
+  .plane { width: min(100%, 260px); height: 63px; display: grid; place-items: center; border-bottom: 1px dashed #ad8064; }
+  .tile { width: 47px; height: 47px; background: #a34a2d; border-radius: 9px; }
+  .study { gap: 10px; } .controls input { width: 65px; }
+</style>
+<div class="study"><div class="plane"><div class="tile" data-part="tile"></div></div>
+  <div class="controls" data-part="timing"><select data-preset="" aria-label="Transform"><option>Fade</option><option>Slide</option><option>Scale</option></select><button>Play</button></div>
+  <div class="controls"><label>Duration <input id="duration" type="range" min="100" max="1000" step="50" value="400"></label><label>Delay <input id="delay" type="range" min="0" max="500" step="50" value="0"></label></div>
+  <output></output><pre data-export hidden></pre></div>
+<script>
+  const tile = document.querySelector(".tile"), effect = document.querySelector("select");
+  function play() {
+    const duration = Number(document.querySelector("#duration").value), delay = Number(document.querySelector("#delay").value);
+    for (const animation of tile.getAnimations()) animation.cancel();
+    const start = {Fade:{opacity:0}, Slide:{transform:"translateX(-85px)"}, Scale:{transform:"scale(.25)"}}[effect.value];
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) tile.animate([start, {opacity:1, transform:"none"}], {duration,delay,fill:"backwards",easing:"ease-out"});
+    document.querySelector("output").textContent = duration + "ms · delay " + delay + "ms";
+    document.querySelector("[data-export]").textContent = "animation-duration: " + duration + "ms;\nanimation-delay: " + delay + "ms;";
+  }
+  document.querySelector("button").onclick = play; document.oninput = play;
+  play();
+</script>

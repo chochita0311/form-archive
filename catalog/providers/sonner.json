@@ -1,0 +1,463 @@
+{
+  "title": "Sonner",
+  "url": "https://sonner.emilkowal.ski/",
+  "version": "2.0.8",
+  "license": "MIT",
+  "source": "https://github.com/emilkowalski/sonner",
+  "coverage": {
+    "basis": "Official API navigation plus the named public useSonner hook in Other. Public root exports matched the source file. A browser observed the homepage toast trigger and React event handler.",
+    "apiIndexUrl": "https://sonner.emilkowal.ski/getting-started",
+    "recordCount": 3,
+    "successfulDetailChecks": 3,
+    "previewsLinked": 2,
+    "groups": {
+      "Components": 1,
+      "API": 2
+    },
+    "websiteControlIds": [
+      "home-render-a-toast",
+      "types-default",
+      "types-description",
+      "types-success",
+      "types-info",
+      "types-warning",
+      "types-error",
+      "types-action",
+      "types-promise",
+      "types-custom",
+      "position-top-left",
+      "position-top-center",
+      "position-top-right",
+      "position-bottom-left",
+      "position-bottom-center",
+      "position-bottom-right",
+      "expand-expand",
+      "expand-default",
+      "other-rich-colors-success",
+      "other-rich-colors-error",
+      "other-rich-colors-info",
+      "other-rich-colors-warning",
+      "other-close-button",
+      "other-headless"
+    ]
+  },
+  "demoCoverage": {},
+  "records": [
+    {
+      "id": "toaster",
+      "title": "Toaster",
+      "kind": "component",
+      "group": "Components",
+      "description": "Renders and configures the viewport for React toast notifications.",
+      "url": "https://sonner.emilkowal.ski/toaster",
+      "access": "원본 문서",
+      "external": "https://sonner.emilkowal.ski/",
+      "fields": {
+        "원본 분류": "component",
+        "원본 코드": "https://github.com/emilkowalski/sonner/blob/main/src/index.tsx",
+        "공식 미리보기": "https://sonner.emilkowal.ski/"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://sonner.emilkowal.ski/toaster",
+          "files": [],
+          "examples": [
+            {
+              "id": "usage-1",
+              "label": "Usage",
+              "file": "examples/sonner/usage-1.jsx",
+              "url": "https://github.com/emilkowalski/sonner/blob/8e4662b39255120b62138312058f5d77c0139a5e/README.md#L23-L34",
+              "files": [
+                "examples/sonner/usage-1.jsx"
+              ],
+              "entry": "render/examples/sonner/usage-1.jsx"
+            },
+            {
+              "id": "test-app",
+              "label": "test-app",
+              "file": "test/src/app/page.tsx",
+              "url": "https://github.com/emilkowalski/sonner/blob/8e4662b39255120b62138312058f5d77c0139a5e/test/src/app/page.tsx",
+              "files": [
+                "test/src/app/action.tsx",
+                "test/src/app/page.tsx"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "title": "toast()",
+      "kind": "reference",
+      "group": "API",
+      "description": "Queues a toast and provides notification methods for success, errors, promises, and custom content.",
+      "url": "https://sonner.emilkowal.ski/toast",
+      "access": "원본 문서",
+      "external": "https://sonner.emilkowal.ski/toast#rendering-the-toast",
+      "fields": {
+        "원본 분류": "function",
+        "원본 코드": "https://github.com/emilkowalski/sonner/blob/main/src/state.ts",
+        "공식 미리보기": "https://sonner.emilkowal.ski/toast#rendering-the-toast"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://sonner.emilkowal.ski/toast",
+          "files": [],
+          "examples": [
+            {
+              "id": "usage-1",
+              "label": "Usage",
+              "file": "examples/sonner/usage-1.jsx",
+              "url": "https://github.com/emilkowalski/sonner/blob/8e4662b39255120b62138312058f5d77c0139a5e/README.md#L23-L34",
+              "files": [
+                "examples/sonner/usage-1.jsx"
+              ],
+              "entry": "render/examples/sonner/usage-1.jsx"
+            },
+            {
+              "id": "test-app",
+              "label": "test-app",
+              "file": "test/src/app/page.tsx",
+              "url": "https://github.com/emilkowalski/sonner/blob/8e4662b39255120b62138312058f5d77c0139a5e/test/src/app/page.tsx",
+              "files": [
+                "test/src/app/action.tsx",
+                "test/src/app/page.tsx"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "website",
+          "label": "공식 사이트",
+          "url": "https://sonner.emilkowal.ski/",
+          "files": [],
+          "examples": [
+            {
+              "id": "home-render-a-toast",
+              "label": "Hero · Render a toast",
+              "file": "website/home-render-a-toast.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/home-render-a-toast.jsx",
+                "render/website/home-render-a-toast.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/home-render-a-toast.jsx"
+            },
+            {
+              "id": "types-default",
+              "label": "Types · Default",
+              "file": "website/types-default.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-default.jsx",
+                "render/website/types-default.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-default.jsx"
+            },
+            {
+              "id": "types-description",
+              "label": "Types · Description",
+              "file": "website/types-description.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-description.jsx",
+                "render/website/types-description.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-description.jsx"
+            },
+            {
+              "id": "types-success",
+              "label": "Types · Success",
+              "file": "website/types-success.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-success.jsx",
+                "render/website/types-success.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-success.jsx"
+            },
+            {
+              "id": "types-info",
+              "label": "Types · Info",
+              "file": "website/types-info.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-info.jsx",
+                "render/website/types-info.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-info.jsx"
+            },
+            {
+              "id": "types-warning",
+              "label": "Types · Warning",
+              "file": "website/types-warning.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-warning.jsx",
+                "render/website/types-warning.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-warning.jsx"
+            },
+            {
+              "id": "types-error",
+              "label": "Types · Error",
+              "file": "website/types-error.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-error.jsx",
+                "render/website/types-error.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-error.jsx"
+            },
+            {
+              "id": "types-action",
+              "label": "Types · Action",
+              "file": "website/types-action.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-action.jsx",
+                "render/website/types-action.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-action.jsx"
+            },
+            {
+              "id": "types-promise",
+              "label": "Types · Promise",
+              "file": "website/types-promise.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-promise.jsx",
+                "render/website/types-promise.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-promise.jsx"
+            },
+            {
+              "id": "types-custom",
+              "label": "Types · Custom",
+              "file": "website/types-custom.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/types-custom.jsx",
+                "render/website/types-custom.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/types-custom.jsx"
+            },
+            {
+              "id": "position-top-left",
+              "label": "Position · top-left",
+              "file": "website/position-top-left.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/position-top-left.jsx",
+                "render/website/position-top-left.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/position-top-left.jsx"
+            },
+            {
+              "id": "position-top-center",
+              "label": "Position · top-center",
+              "file": "website/position-top-center.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/position-top-center.jsx",
+                "render/website/position-top-center.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/position-top-center.jsx"
+            },
+            {
+              "id": "position-top-right",
+              "label": "Position · top-right",
+              "file": "website/position-top-right.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/position-top-right.jsx",
+                "render/website/position-top-right.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/position-top-right.jsx"
+            },
+            {
+              "id": "position-bottom-left",
+              "label": "Position · bottom-left",
+              "file": "website/position-bottom-left.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/position-bottom-left.jsx",
+                "render/website/position-bottom-left.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/position-bottom-left.jsx"
+            },
+            {
+              "id": "position-bottom-center",
+              "label": "Position · bottom-center",
+              "file": "website/position-bottom-center.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/position-bottom-center.jsx",
+                "render/website/position-bottom-center.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/position-bottom-center.jsx"
+            },
+            {
+              "id": "position-bottom-right",
+              "label": "Position · bottom-right",
+              "file": "website/position-bottom-right.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/position-bottom-right.jsx",
+                "render/website/position-bottom-right.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/position-bottom-right.jsx"
+            },
+            {
+              "id": "expand-expand",
+              "label": "Expand · Expand",
+              "file": "website/expand-expand.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/expand-expand.jsx",
+                "render/website/expand-expand.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/expand-expand.jsx"
+            },
+            {
+              "id": "expand-default",
+              "label": "Expand · Default",
+              "file": "website/expand-default.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/expand-default.jsx",
+                "render/website/expand-default.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/expand-default.jsx"
+            },
+            {
+              "id": "other-rich-colors-success",
+              "label": "Other · Rich Colors Success",
+              "file": "website/other-rich-colors-success.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/other-rich-colors-success.jsx",
+                "render/website/other-rich-colors-success.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/other-rich-colors-success.jsx"
+            },
+            {
+              "id": "other-rich-colors-error",
+              "label": "Other · Rich Colors Error",
+              "file": "website/other-rich-colors-error.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/other-rich-colors-error.jsx",
+                "render/website/other-rich-colors-error.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/other-rich-colors-error.jsx"
+            },
+            {
+              "id": "other-rich-colors-info",
+              "label": "Other · Rich Colors Info",
+              "file": "website/other-rich-colors-info.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/other-rich-colors-info.jsx",
+                "render/website/other-rich-colors-info.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/other-rich-colors-info.jsx"
+            },
+            {
+              "id": "other-rich-colors-warning",
+              "label": "Other · Rich Colors Warning",
+              "file": "website/other-rich-colors-warning.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/other-rich-colors-warning.jsx",
+                "render/website/other-rich-colors-warning.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/other-rich-colors-warning.jsx"
+            },
+            {
+              "id": "other-close-button",
+              "label": "Other · Close Button",
+              "file": "website/other-close-button.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/other-close-button.jsx",
+                "render/website/other-close-button.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/other-close-button.jsx"
+            },
+            {
+              "id": "other-headless",
+              "label": "Other · Headless",
+              "file": "website/other-headless.jsx",
+              "url": "https://sonner.emilkowal.ski/",
+              "files": [
+                "website/other-headless.jsx",
+                "render/website/other-headless.jsx"
+              ],
+              "adaptation": "홈의 동작을 독립적으로 시험할 수 있도록 실행 버튼과 Toaster를 연결했습니다.",
+              "entry": "render/website/other-headless.jsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-sonner",
+      "title": "useSonner",
+      "kind": "hook",
+      "group": "API",
+      "description": "Reads the toasts currently visible in Sonner.",
+      "url": "https://sonner.emilkowal.ski/other#use-sonner",
+      "access": "원본 문서",
+      "external": "https://github.com/emilkowalski/sonner/blob/main/src/index.tsx",
+      "fields": {
+        "원본 분류": "hook",
+        "원본 코드": "https://github.com/emilkowalski/sonner/blob/main/src/index.tsx"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "url": "https://sonner.emilkowal.ski/other#use-sonner",
+          "files": [],
+          "examples": [
+            {
+              "id": "source-hook-implementation",
+              "label": "hook-implementation",
+              "file": "examples/use-sonner/hook-reference.ts",
+              "url": "https://github.com/emilkowalski/sonner/blob/8e4662b39255120b62138312058f5d77c0139a5e/src/index.tsx#L563-L602"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "swatch-fan",
+    "name": "Swatch fan",
+    "ko": "컬러 팬",
+    "intent": "다섯 색의 관계를 펼쳐 보고 선택한 팔레트의 CSS 변수를 가져간다.",
+    "parts": [
+      [
+        "deck",
+        "컬러 칩",
+        "각 부채꼴 칩에 실제 HEX 색을 표기한다."
+      ],
+      [
+        "editions",
+        "팔레트 선택",
+        "다섯 색 묶음을 함께 교체한다."
+      ],
+      [
+        "chips",
+        "색상 코드",
+        "다섯 색의 HEX 값을 한 줄에서 확인한다."
+      ]
+    ],
+    "states": [
+      "Pigment · 잉크와 주홍",
+      "Mineral · 청록과 회녹",
+      "Dusk · 보랏빛과 황토"
+    ],
+    "check": "선택된 버튼에 aria-pressed를 표시하고 색상 코드도 텍스트로 제공한다.",
+    "use": "색상 묶음을 선택한 뒤 구성 탭의 현재 CSS 값을 복사한다. 실제 텍스트 조합은 대비 표본에서 검사한다.",
+    "tags": [
+      "color",
+      "palette",
+      "swatch",
+      "token",
+      "팔레트",
+      "색상",
+      "색표",
+      "견본",
+      "컬러",
+      "팬"
+    ],
+    "sources": [
+      "tokens",
+      "design-md",
+      "oklch-palettes"
+    ],
+    "related": [
+      "contrast-pair",
+      "oklch-gamut"
+    ]
+  },
+  {
+    "id": "oklch-gamut",
+    "name": "Gamut probe",
+    "ko": "OKLCH 색역",
+    "intent": "명도·채도·색상각을 바꾸며 두 색역의 경계를 확인한다.",
+    "parts": [
+      [
+        "axes",
+        "세 좌표",
+        "L, C, H 값을 독립적으로 조절한다."
+      ],
+      [
+        "sample",
+        "화면색",
+        "브라우저가 현재 화면에 그린 색이다."
+      ],
+      [
+        "readout",
+        "색역 판정",
+        "변환한 선형 채널이 범위 안에 있는지 표시한다."
+      ],
+      [
+        "plane",
+        "색역 평면",
+        "현재 색상각에서 sRGB 실선과 Display P3 파선을 비교하고 지점을 고른다."
+      ]
+    ],
+    "states": [
+      "중성색 → 두 색역 안",
+      "채도 증가 → sRGB 밖·P3 안 또는 두 색역 밖",
+      "현재 좌표 → CSS 출력"
+    ],
+    "check": "계산은 D65 기준이며 0…1 경계에 10⁻⁶ 오차를 허용한다. 실제 모니터의 색역을 측정하는 기능은 없다.",
+    "use": "평면을 누르거나 드래그해 색을 선택한다. 방향키는 명도·채도를 바꾸고 Enter나 Space는 표시한 색상각을 적용한다. OKLCH와 sRGB HEX를 각각 복사할 수 있다.",
+    "tags": [
+      "oklch",
+      "gamut",
+      "p3",
+      "srgb",
+      "chroma",
+      "hue",
+      "색역",
+      "채도",
+      "명도",
+      "색상"
+    ],
+    "sources": [
+      "oklch",
+      "css-color"
+    ],
+    "related": [
+      "swatch-fan",
+      "contrast-pair"
+    ]
+  },
+  {
+    "id": "contrast-pair",
+    "name": "Contrast pair",
+    "ko": "텍스트 대비",
+    "intent": "전경·배경 조합을 바꾸며 일반 글자와 큰 글자의 판정을 비교한다.",
+    "parts": [
+      [
+        "proof",
+        "글자 견본",
+        "선택한 전경과 배경의 조합을 보여 준다."
+      ],
+      [
+        "ratio",
+        "대비 판정",
+        "선형 sRGB 상대 휘도 두 값에서 비율을 구한다."
+      ]
+    ],
+    "states": [
+      "색 변경 → 비율 재계산",
+      "일반 4.5:1 · 큰 글자 3:1 경계 판정"
+    ],
+    "check": "불투명한 sRGB 두 색의 WCAG 2.2 AA 텍스트 기준이다. 큰 글자는 18pt 이상 또는 14pt 이상 굵게가 기준이다. 판정에는 반올림 전 비율을 쓴다.",
+    "use": "글자와 배경의 CSS 선언을 복사한다. 투명 레이어나 사진 위의 실제 대비는 합성된 배경으로 다시 평가한다.",
+    "tags": [
+      "색상",
+      "접근성",
+      "대비",
+      "명암",
+      "명도",
+      "contrast",
+      "wcag",
+      "text",
+      "foreground"
+    ],
+    "sources": [
+      "contrast",
+      "css-color"
+    ],
+    "related": [
+      "swatch-fan",
+      "frosted-glass"
+    ]
+  },
+  {
+    "id": "frosted-glass",
+    "name": "Frosted glass",
+    "ko": "반투명 표면",
+    "intent": "같은 반투명 표면 아래에서 배경의 흐림만 바꾼다.",
+    "parts": [
+      [
+        "backdrop",
+        "배경 도형",
+        "윤곽이 뚜렷한 패턴으로 흐림의 차이를 드러낸다."
+      ],
+      [
+        "glass",
+        "유리층",
+        "반투명 바탕 위에 선명한 글자를 유지한다."
+      ]
+    ],
+    "states": [
+      "0px → 형태 유지",
+      "1…18px → 배경 경계가 섞임"
+    ],
+    "check": "장식 배경이 바뀔 때 글자 뒤의 대비도 달라진다. 실제 제품에서는 밝고 어두운 배경을 각각 확인한다.",
+    "use": "배경 위 레이어에 backdrop-filter와 반투명 색을 같이 둔다. 흐릴 배경이 있어야 효과가 보인다.",
+    "tags": [
+      "glassmorphism",
+      "glass",
+      "blur",
+      "유리",
+      "글래스모피즘",
+      "흐림",
+      "재질"
+    ],
+    "sources": [
+      "video-ui",
+      "aceternity"
+    ],
+    "related": [
+      "contrast-pair",
+      "swatch-fan"
+    ]
+  },
+  {
+    "id": "role-palette",
+    "name": "Semantic palette",
+    "ko": "역할별 UI 팔레트",
+    "intent": "같은 화면에 제품 용도별 팔레트를 적용하고 배경·글자·강조색의 관계를 비교한다.",
+    "parts": [
+      [
+        "proof",
+        "적용 예시",
+        "배경·본문과 두 강조색의 글자 조합을 함께 보여 준다."
+      ],
+      [
+        "set",
+        "제품 용도",
+        "목록에서 선택한 제품 팔레트를 적용한다."
+      ],
+      [
+        "role",
+        "색의 역할",
+        "확인할 CSS 변수 하나를 선택한다."
+      ],
+      [
+        "value",
+        "색상 코드",
+        "선택된 역할의 이름과 HEX 값을 읽는다."
+      ]
+    ],
+    "states": [
+      "용도를 바꾸면 미리보기와 16개 역할의 값이 함께 갱신된다.",
+      "역할을 고르면 적용 위치와 원본 색상값을 확인할 수 있다.",
+      "현재 세트의 CSS 변수 전체를 복사할 수 있다."
+    ],
+    "check": "Primary와 On Primary, Accent와 On Accent처럼 배경과 그 위 글자색을 짝지어 사용한다. 최종 사용 크기와 상태에서 텍스트 대비를 확인한다.",
+    "use": "제품 용도를 선택한 뒤 구성에서 현재 CSS 값을 복사한다. UI UX Pro Max의 고정 리비전에 있는 16개 역할을 원값 그대로 사용한다. 반투명 테두리는 RGBA 값을 유지한다. 원본 고지는 독립 HTML에 포함된다.",
+    "tags": [
+      "팔레트",
+      "토큰",
+      "semantic",
+      "tokens",
+      "primary",
+      "배경",
+      "색상",
+      "uupm"
+    ],
+    "sources": [
+      "uupm-colors",
+      "uupm",
+      "contrast"
+    ],
+    "related": [
+      "contrast-pair",
+      "swatch-fan",
+      "press-button"
+    ]
+  }
+]

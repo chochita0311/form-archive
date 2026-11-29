@@ -1,0 +1,28 @@
+<style>
+  :root { --paper: #eef0f5; --ink: #29354f; }
+  .viewport { width: min(100%, 320px); container-type: inline-size; transition: width 250ms; }
+  .viewport.narrow { width: min(100%, 160px); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 40px; gap: 4px; }
+  .cell { border-radius: 3px; background: #92a3c7; }
+  .cell:first-child { background: #41557d; }
+  .cell:nth-child(3) { background: #c5bd94; }
+  .bento .cell:first-child { grid-column: span 2; grid-row: span 2; }
+  @container (max-width: 190px) { .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 25px; } .bento .cell:first-child { grid-column: span 2; grid-row: auto; } }
+  @media (max-height:240px) { .grid {grid-auto-rows:30px} }
+</style>
+<div class="study"><div class="viewport" data-part="container"><div class="grid bento" data-part="grid" role="img" aria-label="Bento grid with a featured cell"><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i></div></div>
+  <div class="controls"><select data-preset="" aria-label="Grid layout"><option value="bento">Bento grid</option><option value="equal">Card layout</option></select><button aria-pressed="false">Narrower</button></div>
+</div>
+<script>
+  const grid = document.querySelector(".grid"), viewport = document.querySelector(".viewport");
+  document.querySelector("select").onchange = event => {
+    grid.classList.toggle("bento", event.target.value === "bento");
+    grid.setAttribute("aria-label", event.target.value === "bento" ? "Bento grid with a featured cell" : "Grid of equal cards");
+  };
+  const size = document.querySelector("button");
+  size.onclick = () => {
+    const narrow = viewport.classList.toggle("narrow");
+    size.setAttribute("aria-pressed", narrow);
+    size.textContent = narrow ? "Wider" : "Narrower";
+  };
+</script>

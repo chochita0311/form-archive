@@ -1,0 +1,4776 @@
+{
+  "title": "Magic UI",
+  "url": "https://magicui.design/docs",
+  "source": "https://magicui.design/docs",
+  "license": {
+    "publicSource": {
+      "name": "MIT",
+      "url": "https://github.com/magicuidesign/magicui/blob/main/LICENSE.md"
+    },
+    "proSource": {
+      "name": "Magic UI Pro License",
+      "url": "https://pro.magicui.design/license"
+    }
+  },
+  "version": "1278d872938a718a27fd026da314f3c0f48d85e6",
+  "coverage": {
+    "componentDetailPages": 78,
+    "installHelpersWithoutDetailPage": [
+      "client-tweet-card"
+    ],
+    "templateDetailPages": 9,
+    "registryExampleCount": 177,
+    "separateProBlockCatalog": "https://pro.magicui.design/",
+    "limit": "The public docs sitemap and OSS registry were reconciled. Pro advertises 50+ blocks and templates on its separate storefront; no authenticated Pro items or total block inventory were captured.",
+    "proSectionCategories": [
+      {
+        "id": "header",
+        "url": "https://pro.magicui.design/docs/sections/header",
+        "count": 4
+      },
+      {
+        "id": "hero",
+        "url": "https://pro.magicui.design/docs/sections/hero",
+        "count": 26
+      },
+      {
+        "id": "social-proof",
+        "url": "https://pro.magicui.design/docs/sections/social-proof",
+        "count": 13
+      },
+      {
+        "id": "feature",
+        "url": "https://pro.magicui.design/docs/sections/feature",
+        "count": 1
+      },
+      {
+        "id": "feature-scroll",
+        "url": "https://pro.magicui.design/docs/sections/feature-scroll",
+        "count": 1
+      },
+      {
+        "id": "feature-slideshow",
+        "url": "https://pro.magicui.design/docs/sections/feature-slideshow",
+        "count": 2
+      },
+      {
+        "id": "feature-cards",
+        "url": "https://pro.magicui.design/docs/sections/feature-cards",
+        "count": 10
+      },
+      {
+        "id": "carousel",
+        "url": "https://pro.magicui.design/docs/sections/carousel",
+        "count": 2
+      },
+      {
+        "id": "pricing",
+        "url": "https://pro.magicui.design/docs/sections/pricing",
+        "count": 9
+      },
+      {
+        "id": "call-to-action",
+        "url": "https://pro.magicui.design/docs/sections/call-to-action",
+        "count": 13
+      },
+      {
+        "id": "faq",
+        "url": "https://pro.magicui.design/docs/sections/faq",
+        "count": 3
+      },
+      {
+        "id": "footer",
+        "url": "https://pro.magicui.design/docs/sections/footer",
+        "count": 11
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "android",
+      "title": "Android",
+      "kind": "component",
+      "group": "Device Mocks",
+      "description": "A mockup of an Android device.",
+      "url": "https://magicui.design/docs/components/android",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/android.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/android.tsx",
+            "content/docs/components/android.mdx"
+          ],
+          "examples": [
+            {
+              "id": "android-demo-1",
+              "file": "registry/example/android-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/android-demo.tsx"
+            },
+            {
+              "id": "android-demo-2-2",
+              "file": "registry/example/android-demo-2.tsx",
+              "label": "With Image",
+              "entry": "registry/example/android-demo-2.tsx"
+            },
+            {
+              "id": "android-demo-3-3",
+              "file": "registry/example/android-demo-3.tsx",
+              "label": "With Video",
+              "entry": "registry/example/android-demo-3.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/android",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/android.json"
+          ],
+          "docs": "content/docs/components/android.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-beam",
+      "title": "Animated Beam",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+      "url": "https://magicui.design/docs/components/animated-beam",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-beam.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-beam.tsx",
+            "content/docs/components/animated-beam.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-beam-demo-1",
+              "file": "registry/example/animated-beam-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-beam-demo.tsx"
+            },
+            {
+              "id": "animated-beam-unidirectional-2",
+              "file": "registry/example/animated-beam-unidirectional.tsx",
+              "label": "Animated Beam Uni-Directional",
+              "entry": "registry/example/animated-beam-unidirectional.tsx"
+            },
+            {
+              "id": "animated-beam-bidirectional-3",
+              "file": "registry/example/animated-beam-bidirectional.tsx",
+              "label": "Animated Beam Bi-Directional",
+              "entry": "registry/example/animated-beam-bidirectional.tsx"
+            },
+            {
+              "id": "animated-beam-multiple-inputs-4",
+              "file": "registry/example/animated-beam-multiple-inputs.tsx",
+              "label": "Animated Beam Multiple Inputs",
+              "entry": "registry/example/animated-beam-multiple-inputs.tsx"
+            },
+            {
+              "id": "animated-beam-multiple-outputs-5",
+              "file": "registry/example/animated-beam-multiple-outputs.tsx",
+              "label": "Animated Beam Multiple Outputs",
+              "entry": "registry/example/animated-beam-multiple-outputs.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-beam",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-beam.json"
+          ],
+          "docs": "content/docs/components/animated-beam.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-circular-progress-bar",
+      "title": "Animated Circular Progress Bar",
+      "kind": "component",
+      "group": "Community",
+      "description": "Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.",
+      "url": "https://magicui.design/docs/components/animated-circular-progress-bar",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-circular-progress-bar.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-circular-progress-bar.tsx",
+            "content/docs/components/animated-circular-progress-bar.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-circular-progress-bar-demo-1",
+              "file": "registry/example/animated-circular-progress-bar-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-circular-progress-bar-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-circular-progress-bar",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-circular-progress-bar.json"
+          ],
+          "docs": "content/docs/components/animated-circular-progress-bar.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-gradient-text",
+      "title": "Animated Gradient Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "An animated gradient background which transitions between colors for text.",
+      "url": "https://magicui.design/docs/components/animated-gradient-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-gradient-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-gradient-text.tsx",
+            "content/docs/components/animated-gradient-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-gradient-text-demo-1",
+              "file": "registry/example/animated-gradient-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-gradient-text-demo.tsx"
+            },
+            {
+              "id": "animated-gradient-text-demo-2-2",
+              "file": "registry/example/animated-gradient-text-demo-2.tsx",
+              "label": "Custom Speed",
+              "entry": "registry/example/animated-gradient-text-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-gradient-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-gradient-text.json"
+          ],
+          "docs": "content/docs/components/animated-gradient-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-grid-pattern",
+      "title": "Animated Grid Pattern",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/animated-grid-pattern",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-grid-pattern.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-grid-pattern.tsx",
+            "content/docs/components/animated-grid-pattern.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-grid-pattern-demo-1",
+              "file": "registry/example/animated-grid-pattern-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-grid-pattern-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-grid-pattern",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-grid-pattern.json"
+          ],
+          "docs": "content/docs/components/animated-grid-pattern.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-list",
+      "title": "Animated List",
+      "kind": "component",
+      "group": "Components",
+      "description": "A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.",
+      "url": "https://magicui.design/docs/components/animated-list",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-list.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-list.tsx",
+            "content/docs/components/animated-list.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-list-demo-1",
+              "file": "registry/example/animated-list-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-list-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-list",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-list.json"
+          ],
+          "docs": "content/docs/components/animated-list.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-shiny-text",
+      "title": "Animated Shiny Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A light glare effect which pans across text making it appear as if it is shimmering.",
+      "url": "https://magicui.design/docs/components/animated-shiny-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-shiny-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-shiny-text.tsx",
+            "content/docs/components/animated-shiny-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-shiny-text-demo-1",
+              "file": "registry/example/animated-shiny-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-shiny-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-shiny-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-shiny-text.json"
+          ],
+          "docs": "content/docs/components/animated-shiny-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "animated-theme-toggler",
+      "title": "Theme Toggler",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.",
+      "url": "https://magicui.design/docs/components/animated-theme-toggler",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/animated-theme-toggler.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/animated-theme-toggler.tsx",
+            "content/docs/components/animated-theme-toggler.mdx"
+          ],
+          "examples": [
+            {
+              "id": "animated-theme-toggler-demo-1",
+              "file": "registry/example/animated-theme-toggler-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/animated-theme-toggler-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-square-demo-2",
+              "file": "registry/example/animated-theme-toggler-square-demo.tsx",
+              "label": "Square",
+              "entry": "registry/example/animated-theme-toggler-square-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-diamond-demo-3",
+              "file": "registry/example/animated-theme-toggler-diamond-demo.tsx",
+              "label": "Diamond",
+              "entry": "registry/example/animated-theme-toggler-diamond-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-rectangle-demo-4",
+              "file": "registry/example/animated-theme-toggler-rectangle-demo.tsx",
+              "label": "Rectangle",
+              "entry": "registry/example/animated-theme-toggler-rectangle-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-hexagon-demo-5",
+              "file": "registry/example/animated-theme-toggler-hexagon-demo.tsx",
+              "label": "Hexagon",
+              "entry": "registry/example/animated-theme-toggler-hexagon-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-triangle-demo-6",
+              "file": "registry/example/animated-theme-toggler-triangle-demo.tsx",
+              "label": "Triangle",
+              "entry": "registry/example/animated-theme-toggler-triangle-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-star-demo-7",
+              "file": "registry/example/animated-theme-toggler-star-demo.tsx",
+              "label": "Star",
+              "entry": "registry/example/animated-theme-toggler-star-demo.tsx"
+            },
+            {
+              "id": "animated-theme-toggler-next-themes-demo-8",
+              "file": "registry/example/animated-theme-toggler-next-themes-demo.tsx",
+              "label": "Next.js (next-themes)",
+              "entry": "registry/example/animated-theme-toggler-next-themes-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/animated-theme-toggler",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/animated-theme-toggler.json"
+          ],
+          "docs": "content/docs/components/animated-theme-toggler.mdx"
+        }
+      ]
+    },
+    {
+      "id": "aurora-text",
+      "title": "Aurora Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A beautiful aurora text effect",
+      "url": "https://magicui.design/docs/components/aurora-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/aurora-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/aurora-text.tsx",
+            "content/docs/components/aurora-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "aurora-text-demo-1",
+              "file": "registry/example/aurora-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/aurora-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/aurora-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/aurora-text.json"
+          ],
+          "docs": "content/docs/components/aurora-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "avatar-circles",
+      "title": "Avatar Circles",
+      "kind": "component",
+      "group": "Components",
+      "description": "Overlapping circles of avatars.",
+      "url": "https://magicui.design/docs/components/avatar-circles",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/avatar-circles.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/avatar-circles.tsx",
+            "content/docs/components/avatar-circles.mdx"
+          ],
+          "examples": [
+            {
+              "id": "avatar-circles-demo-1",
+              "file": "registry/example/avatar-circles-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/avatar-circles-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/avatar-circles",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/avatar-circles.json"
+          ],
+          "docs": "content/docs/components/avatar-circles.mdx"
+        }
+      ]
+    },
+    {
+      "id": "backlight",
+      "title": "Backlight",
+      "kind": "component",
+      "group": "Community",
+      "description": "A backlight glow effect for videos, images, and SVGs.",
+      "url": "https://magicui.design/docs/components/backlight",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/backlight.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/backlight.tsx",
+            "content/docs/components/backlight.mdx"
+          ],
+          "examples": [
+            {
+              "id": "backlight-video-demo-1",
+              "file": "registry/example/backlight-video-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/backlight-video-demo.tsx"
+            },
+            {
+              "id": "backlight-image-demo-2",
+              "file": "registry/example/backlight-image-demo.tsx",
+              "label": "Image",
+              "entry": "registry/example/backlight-image-demo.tsx"
+            },
+            {
+              "id": "backlight-svg-demo-3",
+              "file": "registry/example/backlight-svg-demo.tsx",
+              "label": "SVG",
+              "entry": "registry/example/backlight-svg-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/backlight",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/backlight.json"
+          ],
+          "docs": "content/docs/components/backlight.mdx"
+        }
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "title": "Bento Grid",
+      "kind": "component",
+      "group": "Components",
+      "description": "Bento grid is a layout used to showcase the features of a product in a simple and elegant way.",
+      "url": "https://magicui.design/docs/components/bento-grid",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/bento-grid.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/bento-grid.tsx",
+            "content/docs/components/bento-grid.mdx"
+          ],
+          "examples": [
+            {
+              "id": "bento-demo-1",
+              "file": "registry/example/bento-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/bento-demo.tsx"
+            },
+            {
+              "id": "bento-demo-vertical-2",
+              "file": "registry/example/bento-demo-vertical.tsx",
+              "label": "Examples",
+              "entry": "registry/example/bento-demo-vertical.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/bento-grid",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/bento-grid.json"
+          ],
+          "docs": "content/docs/components/bento-grid.mdx"
+        }
+      ]
+    },
+    {
+      "id": "blur-fade",
+      "title": "Blur Fade",
+      "kind": "component",
+      "group": "Animations",
+      "description": "Blur fade in and out animation. Used to smoothly fade in and out content.",
+      "url": "https://magicui.design/docs/components/blur-fade",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/blur-fade.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/blur-fade.tsx",
+            "content/docs/components/blur-fade.mdx"
+          ],
+          "examples": [
+            {
+              "id": "blur-fade-demo-1",
+              "file": "registry/example/blur-fade-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/blur-fade-demo.tsx"
+            },
+            {
+              "id": "blur-fade-text-demo-2",
+              "file": "registry/example/blur-fade-text-demo.tsx",
+              "label": "Examples",
+              "entry": "registry/example/blur-fade-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/blur-fade",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/blur-fade.json"
+          ],
+          "docs": "content/docs/components/blur-fade.mdx"
+        }
+      ]
+    },
+    {
+      "id": "border-beam",
+      "title": "Border Beam",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "An animated beam of light which travels along the border of its container.",
+      "url": "https://magicui.design/docs/components/border-beam",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/border-beam.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/border-beam.tsx",
+            "content/docs/components/border-beam.mdx"
+          ],
+          "examples": [
+            {
+              "id": "border-beam-demo-1",
+              "file": "registry/example/border-beam-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/border-beam-demo.tsx"
+            },
+            {
+              "id": "border-beam-demo-2-2",
+              "file": "registry/example/border-beam-demo-2.tsx",
+              "label": "2 Border Beams",
+              "entry": "registry/example/border-beam-demo-2.tsx"
+            },
+            {
+              "id": "border-beam-demo-3-3",
+              "file": "registry/example/border-beam-demo-3.tsx",
+              "label": "Reverse",
+              "entry": "registry/example/border-beam-demo-3.tsx"
+            },
+            {
+              "id": "border-beam-demo-4-4",
+              "file": "registry/example/border-beam-demo-4.tsx",
+              "label": "Spring Animation",
+              "entry": "registry/example/border-beam-demo-4.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/border-beam",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/border-beam.json"
+          ],
+          "docs": "content/docs/components/border-beam.mdx"
+        }
+      ]
+    },
+    {
+      "id": "code-comparison",
+      "title": "Code Comparison",
+      "kind": "component",
+      "group": "Community",
+      "description": "A component which compares two code snippets.",
+      "url": "https://magicui.design/docs/components/code-comparison",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/code-comparison.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/code-comparison.tsx",
+            "content/docs/components/code-comparison.mdx"
+          ],
+          "examples": [
+            {
+              "id": "code-comparison-demo-1",
+              "file": "registry/example/code-comparison-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/code-comparison-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/code-comparison",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/code-comparison.json"
+          ],
+          "docs": "content/docs/components/code-comparison.mdx"
+        }
+      ]
+    },
+    {
+      "id": "comic-text",
+      "title": "Comic Text",
+      "kind": "component",
+      "group": "Community",
+      "description": "Comic text animation",
+      "url": "https://magicui.design/docs/components/comic-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/comic-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/comic-text.tsx",
+            "content/docs/components/comic-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "comic-text-demo-1",
+              "file": "registry/example/comic-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/comic-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/comic-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/comic-text.json"
+          ],
+          "docs": "content/docs/components/comic-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "confetti",
+      "title": "Confetti",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "Confetti animations are best used to delight your users when something special happens",
+      "url": "https://magicui.design/docs/components/confetti",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/confetti.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/confetti.tsx",
+            "content/docs/components/confetti.mdx"
+          ],
+          "examples": [
+            {
+              "id": "confetti-demo-1",
+              "file": "registry/example/confetti-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/confetti-demo.tsx"
+            },
+            {
+              "id": "confetti-basic-cannon-2",
+              "file": "registry/example/confetti-basic-cannon.tsx",
+              "label": "Basic",
+              "entry": "registry/example/confetti-basic-cannon.tsx"
+            },
+            {
+              "id": "confetti-random-direction-3",
+              "file": "registry/example/confetti-random-direction.tsx",
+              "label": "Random Direction",
+              "entry": "registry/example/confetti-random-direction.tsx"
+            },
+            {
+              "id": "confetti-fireworks-4",
+              "file": "registry/example/confetti-fireworks.tsx",
+              "label": "Fireworks",
+              "entry": "registry/example/confetti-fireworks.tsx"
+            },
+            {
+              "id": "confetti-side-cannons-5",
+              "file": "registry/example/confetti-side-cannons.tsx",
+              "label": "Side Cannons",
+              "entry": "registry/example/confetti-side-cannons.tsx"
+            },
+            {
+              "id": "confetti-stars-6",
+              "file": "registry/example/confetti-stars.tsx",
+              "label": "Stars",
+              "entry": "registry/example/confetti-stars.tsx"
+            },
+            {
+              "id": "confetti-custom-shapes-7",
+              "file": "registry/example/confetti-custom-shapes.tsx",
+              "label": "Custom Shapes",
+              "entry": "registry/example/confetti-custom-shapes.tsx"
+            },
+            {
+              "id": "confetti-emoji-8",
+              "file": "registry/example/confetti-emoji.tsx",
+              "label": "Emoji",
+              "entry": "registry/example/confetti-emoji.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/confetti",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/confetti.json"
+          ],
+          "docs": "content/docs/components/confetti.mdx"
+        }
+      ]
+    },
+    {
+      "id": "cool-mode",
+      "title": "Cool Mode",
+      "kind": "component",
+      "group": "Community",
+      "description": "Cool mode effect for buttons, links, and other DOMs",
+      "url": "https://magicui.design/docs/components/cool-mode",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/cool-mode.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/cool-mode.tsx",
+            "content/docs/components/cool-mode.mdx"
+          ],
+          "examples": [
+            {
+              "id": "cool-mode-demo-1",
+              "file": "registry/example/cool-mode-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/cool-mode-demo.tsx"
+            },
+            {
+              "id": "cool-mode-custom-2",
+              "file": "registry/example/cool-mode-custom.tsx",
+              "label": "Custom Particle",
+              "entry": "registry/example/cool-mode-custom.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/cool-mode",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/cool-mode.json"
+          ],
+          "docs": "content/docs/components/cool-mode.mdx"
+        }
+      ]
+    },
+    {
+      "id": "dia-text-reveal",
+      "title": "Dia Text Reveal",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.",
+      "url": "https://magicui.design/docs/components/dia-text-reveal",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/dia-text-reveal.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/dia-text-reveal.tsx",
+            "content/docs/components/dia-text-reveal.mdx"
+          ],
+          "examples": [
+            {
+              "id": "dia-text-reveal-demo-1",
+              "file": "registry/example/dia-text-reveal-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/dia-text-reveal-demo.tsx"
+            },
+            {
+              "id": "dia-text-reveal-demo-2-2",
+              "file": "registry/example/dia-text-reveal-demo-2.tsx",
+              "label": "Custom gradient",
+              "entry": "registry/example/dia-text-reveal-demo-2.tsx"
+            },
+            {
+              "id": "dia-text-reveal-demo-3-3",
+              "file": "registry/example/dia-text-reveal-demo-3.tsx",
+              "label": "Rotating phrases in a heading",
+              "entry": "registry/example/dia-text-reveal-demo-3.tsx"
+            },
+            {
+              "id": "dia-text-reveal-demo-4-4",
+              "file": "registry/example/dia-text-reveal-demo-4.tsx",
+              "label": "Duration and delay",
+              "entry": "registry/example/dia-text-reveal-demo-4.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/dia-text-reveal",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/dia-text-reveal.json"
+          ],
+          "docs": "content/docs/components/dia-text-reveal.mdx"
+        }
+      ]
+    },
+    {
+      "id": "dither",
+      "title": "Dither",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.",
+      "url": "https://magicui.design/docs/components/dither",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/dither.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/dither.tsx",
+            "content/docs/components/dither.mdx"
+          ],
+          "examples": [
+            {
+              "id": "dither-demo-1",
+              "file": "registry/example/dither-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/dither-demo.tsx"
+            },
+            {
+              "id": "dither-card-demo-2",
+              "file": "registry/example/dither-card-demo.tsx",
+              "label": "Card Backgrounds",
+              "entry": "registry/example/dither-card-demo.tsx"
+            },
+            {
+              "id": "dither-pointer-demo-3",
+              "file": "registry/example/dither-pointer-demo.tsx",
+              "label": "Mouse Interaction",
+              "entry": "registry/example/dither-pointer-demo.tsx"
+            },
+            {
+              "id": "dither-text-demo-4",
+              "file": "registry/example/dither-text-demo.tsx",
+              "label": "Text Mask",
+              "entry": "registry/example/dither-text-demo.tsx"
+            },
+            {
+              "id": "dither-image-demo-5",
+              "file": "registry/example/dither-image-demo.tsx",
+              "label": "Image",
+              "entry": "registry/example/dither-image-demo.tsx"
+            },
+            {
+              "id": "dither-shader-demo-6",
+              "file": "registry/example/dither-shader-demo.tsx",
+              "label": "Custom Shader",
+              "entry": "registry/example/dither-shader-demo.tsx"
+            },
+            {
+              "id": "dither-patterns-demo-7",
+              "file": "registry/example/dither-patterns-demo.tsx",
+              "label": "Patterns",
+              "entry": "registry/example/dither-patterns-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/dither",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/dither.json"
+          ],
+          "docs": "content/docs/components/dither.mdx"
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "title": "Dock",
+      "kind": "component",
+      "group": "Components",
+      "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
+      "url": "https://magicui.design/docs/components/dock",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/dock.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/dock.tsx",
+            "content/docs/components/dock.mdx"
+          ],
+          "examples": [
+            {
+              "id": "dock-demo-1",
+              "file": "registry/example/dock-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/dock-demo.tsx"
+            },
+            {
+              "id": "dock-demo-2-2",
+              "file": "registry/example/dock-demo-2.tsx",
+              "label": "Custom Direction",
+              "entry": "registry/example/dock-demo-2.tsx"
+            },
+            {
+              "id": "dock-demo-3-3",
+              "file": "registry/example/dock-demo-3.tsx",
+              "label": "Custom magnification",
+              "entry": "registry/example/dock-demo-3.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/dock",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/dock.json"
+          ],
+          "docs": "content/docs/components/dock.mdx"
+        }
+      ]
+    },
+    {
+      "id": "dot-pattern",
+      "title": "Dot Pattern",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/dot-pattern",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/dot-pattern.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/dot-pattern.tsx",
+            "content/docs/components/dot-pattern.mdx"
+          ],
+          "examples": [
+            {
+              "id": "dot-pattern-demo-1",
+              "file": "registry/example/dot-pattern-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/dot-pattern-demo.tsx"
+            },
+            {
+              "id": "dot-pattern-linear-gradient-2",
+              "file": "registry/example/dot-pattern-linear-gradient.tsx",
+              "label": "Linear Gradient",
+              "entry": "registry/example/dot-pattern-linear-gradient.tsx"
+            },
+            {
+              "id": "dot-pattern-with-glow-effect-3",
+              "file": "registry/example/dot-pattern-with-glow-effect.tsx",
+              "label": "With Glow Effect",
+              "entry": "registry/example/dot-pattern-with-glow-effect.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/dot-pattern",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/dot-pattern.json"
+          ],
+          "docs": "content/docs/components/dot-pattern.mdx"
+        }
+      ]
+    },
+    {
+      "id": "dotted-map",
+      "title": "Dotted Map",
+      "kind": "component",
+      "group": "Components",
+      "description": "A component with a dotted map.",
+      "url": "https://magicui.design/docs/components/dotted-map",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/dotted-map.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/dotted-map.tsx",
+            "content/docs/components/dotted-map.mdx"
+          ],
+          "examples": [
+            {
+              "id": "dotted-map-demo-1",
+              "file": "registry/example/dotted-map-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/dotted-map-demo.tsx"
+            },
+            {
+              "id": "dotted-map-demo-2-2",
+              "file": "registry/example/dotted-map-demo-2.tsx",
+              "label": "Smaller Dots",
+              "entry": "registry/example/dotted-map-demo-2.tsx"
+            },
+            {
+              "id": "dotted-map-demo-3-3",
+              "file": "registry/example/dotted-map-demo-3.tsx",
+              "label": "PulseMarker",
+              "entry": "registry/example/dotted-map-demo-3.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/dotted-map",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/dotted-map.json"
+          ],
+          "docs": "content/docs/components/dotted-map.mdx"
+        }
+      ]
+    },
+    {
+      "id": "file-tree",
+      "title": "File Tree",
+      "kind": "component",
+      "group": "Community",
+      "description": "A component used to showcase the folder and file structure of a directory.",
+      "url": "https://magicui.design/docs/components/file-tree",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/file-tree.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/file-tree.tsx",
+            "content/docs/components/file-tree.mdx"
+          ],
+          "examples": [
+            {
+              "id": "file-tree-demo-1",
+              "file": "registry/example/file-tree-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/file-tree-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/file-tree",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/file-tree.json"
+          ],
+          "docs": "content/docs/components/file-tree.mdx"
+        }
+      ]
+    },
+    {
+      "id": "flickering-grid",
+      "title": "Flickering Grid",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/flickering-grid",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/flickering-grid.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/flickering-grid.tsx",
+            "content/docs/components/flickering-grid.mdx"
+          ],
+          "examples": [
+            {
+              "id": "flickering-grid-demo-1",
+              "file": "registry/example/flickering-grid-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/flickering-grid-demo.tsx"
+            },
+            {
+              "id": "flickering-grid-rounded-demo-2",
+              "file": "registry/example/flickering-grid-rounded-demo.tsx",
+              "label": "Rounded",
+              "entry": "registry/example/flickering-grid-rounded-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/flickering-grid",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/flickering-grid.json"
+          ],
+          "docs": "content/docs/components/flickering-grid.mdx"
+        }
+      ]
+    },
+    {
+      "id": "floating-3d-particles",
+      "title": "Floating 3D Particles",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.",
+      "url": "https://magicui.design/docs/components/floating-3d-particles",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/floating-3d-particles.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/floating-3d-particles.tsx",
+            "content/docs/components/floating-3d-particles.mdx"
+          ],
+          "examples": [
+            {
+              "id": "floating-3d-particles-demo-1",
+              "file": "registry/example/floating-3d-particles-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/floating-3d-particles-demo.tsx"
+            },
+            {
+              "id": "floating-3d-particles-demo-2-2",
+              "file": "registry/example/floating-3d-particles-demo-2.tsx",
+              "label": "Plain Background",
+              "entry": "registry/example/floating-3d-particles-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/floating-3d-particles",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/floating-3d-particles.json"
+          ],
+          "docs": "content/docs/components/floating-3d-particles.mdx"
+        }
+      ]
+    },
+    {
+      "id": "glare-hover",
+      "title": "Glare Hover",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).",
+      "url": "https://magicui.design/docs/components/glare-hover",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/glare-hover.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/glare-hover.tsx",
+            "content/docs/components/glare-hover.mdx"
+          ],
+          "examples": [
+            {
+              "id": "glare-hover-demo-1",
+              "file": "registry/example/glare-hover-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/glare-hover-demo.tsx"
+            },
+            {
+              "id": "glare-hover-demo-cta-2",
+              "file": "registry/example/glare-hover-demo-cta.tsx",
+              "label": "CTA",
+              "entry": "registry/example/glare-hover-demo-cta.tsx"
+            },
+            {
+              "id": "glare-hover-demo-alert-3",
+              "file": "registry/example/glare-hover-demo-alert.tsx",
+              "label": "Alerts",
+              "entry": "registry/example/glare-hover-demo-alert.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/glare-hover",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/glare-hover.json"
+          ],
+          "docs": "content/docs/components/glare-hover.mdx"
+        }
+      ]
+    },
+    {
+      "id": "globe",
+      "title": "Globe",
+      "kind": "component",
+      "group": "Components",
+      "description": "An autorotating, interactive, and highly performant globe made using WebGL.",
+      "url": "https://magicui.design/docs/components/globe",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/globe.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/globe.tsx",
+            "content/docs/components/globe.mdx"
+          ],
+          "examples": [
+            {
+              "id": "globe-demo-1",
+              "file": "registry/example/globe-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/globe-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/globe",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/globe.json"
+          ],
+          "docs": "content/docs/components/globe.mdx"
+        }
+      ]
+    },
+    {
+      "id": "glyph-matrix",
+      "title": "Glyph Matrix",
+      "kind": "component",
+      "group": "Community",
+      "description": "An animated grid of subtly shifting glyphs with fade effect and theme support.",
+      "url": "https://magicui.design/docs/components/glyph-matrix",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/glyph-matrix.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/glyph-matrix.tsx",
+            "content/docs/components/glyph-matrix.mdx"
+          ],
+          "examples": [
+            {
+              "id": "glyph-matrix-demo-1",
+              "file": "registry/example/glyph-matrix-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/glyph-matrix-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/glyph-matrix",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/glyph-matrix.json"
+          ],
+          "docs": "content/docs/components/glyph-matrix.mdx"
+        }
+      ]
+    },
+    {
+      "id": "grid-pattern",
+      "title": "Grid Pattern",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/grid-pattern",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/grid-pattern.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/grid-pattern.tsx",
+            "content/docs/components/grid-pattern.mdx"
+          ],
+          "examples": [
+            {
+              "id": "grid-pattern-demo-1",
+              "file": "registry/example/grid-pattern-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/grid-pattern-demo.tsx"
+            },
+            {
+              "id": "grid-pattern-linear-gradient-2",
+              "file": "registry/example/grid-pattern-linear-gradient.tsx",
+              "label": "Linear Gradient",
+              "entry": "registry/example/grid-pattern-linear-gradient.tsx"
+            },
+            {
+              "id": "grid-pattern-dashed-3",
+              "file": "registry/example/grid-pattern-dashed.tsx",
+              "label": "Dashed Stroke",
+              "entry": "registry/example/grid-pattern-dashed.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/grid-pattern",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/grid-pattern.json"
+          ],
+          "docs": "content/docs/components/grid-pattern.mdx"
+        }
+      ]
+    },
+    {
+      "id": "hero-video-dialog",
+      "title": "Hero Video Dialog",
+      "kind": "component",
+      "group": "Components",
+      "description": "A hero video dialog component.",
+      "url": "https://magicui.design/docs/components/hero-video-dialog",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/hero-video-dialog.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/hero-video-dialog.tsx",
+            "content/docs/components/hero-video-dialog.mdx"
+          ],
+          "examples": [
+            {
+              "id": "hero-video-dialog-demo-1",
+              "file": "registry/example/hero-video-dialog-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/hero-video-dialog-demo.tsx"
+            },
+            {
+              "id": "hero-video-dialog-demo-top-in-bottom-out-2",
+              "file": "registry/example/hero-video-dialog-demo-top-in-bottom-out.tsx",
+              "label": "Top-in-bottom-out",
+              "entry": "registry/example/hero-video-dialog-demo-top-in-bottom-out.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/hero-video-dialog",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/hero-video-dialog.json"
+          ],
+          "docs": "content/docs/components/hero-video-dialog.mdx"
+        }
+      ]
+    },
+    {
+      "id": "hexagon-pattern",
+      "title": "Hexagon Pattern",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/hexagon-pattern",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/hexagon-pattern.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/hexagon-pattern.tsx",
+            "content/docs/components/hexagon-pattern.mdx"
+          ],
+          "examples": [
+            {
+              "id": "hexagon-pattern-demo-1",
+              "file": "registry/example/hexagon-pattern-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/hexagon-pattern-demo.tsx"
+            },
+            {
+              "id": "hexagon-pattern-linear-gradient-2",
+              "file": "registry/example/hexagon-pattern-linear-gradient.tsx",
+              "label": "Linear Gradient",
+              "entry": "registry/example/hexagon-pattern-linear-gradient.tsx"
+            },
+            {
+              "id": "hexagon-pattern-dashed-3",
+              "file": "registry/example/hexagon-pattern-dashed.tsx",
+              "label": "Dashed Stroke",
+              "entry": "registry/example/hexagon-pattern-dashed.tsx"
+            },
+            {
+              "id": "hexagon-pattern-spacing-4",
+              "file": "registry/example/hexagon-pattern-spacing.tsx",
+              "label": "Spacing",
+              "entry": "registry/example/hexagon-pattern-spacing.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/hexagon-pattern",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/hexagon-pattern.json"
+          ],
+          "docs": "content/docs/components/hexagon-pattern.mdx"
+        }
+      ]
+    },
+    {
+      "id": "highlighter",
+      "title": "Highlighter",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A text highlighter that mimics the effect of a human-drawn marker stroke.",
+      "url": "https://magicui.design/docs/components/highlighter",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/highlighter.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/highlighter.tsx",
+            "content/docs/components/highlighter.mdx"
+          ],
+          "examples": [
+            {
+              "id": "highlighter-demo-1",
+              "file": "registry/example/highlighter-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/highlighter-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/highlighter",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/highlighter.json"
+          ],
+          "docs": "content/docs/components/highlighter.mdx"
+        }
+      ]
+    },
+    {
+      "id": "hyper-text",
+      "title": "Hyper Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A text animation that scrambles letters before revealing the final text.",
+      "url": "https://magicui.design/docs/components/hyper-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/hyper-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/hyper-text.tsx",
+            "content/docs/components/hyper-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "hyper-text-demo-1",
+              "file": "registry/example/hyper-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/hyper-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/hyper-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/hyper-text.json"
+          ],
+          "docs": "content/docs/components/hyper-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "icon-cloud",
+      "title": "Icon Cloud",
+      "kind": "component",
+      "group": "Components",
+      "description": "An interactive 3D tag cloud component",
+      "url": "https://magicui.design/docs/components/icon-cloud",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/icon-cloud.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/icon-cloud.tsx",
+            "content/docs/components/icon-cloud.mdx"
+          ],
+          "examples": [
+            {
+              "id": "icon-cloud-demo-1",
+              "file": "registry/example/icon-cloud-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/icon-cloud-demo.tsx"
+            },
+            {
+              "id": "icon-cloud-demo-2-2",
+              "file": "registry/example/icon-cloud-demo-2.tsx",
+              "label": "With Images",
+              "entry": "registry/example/icon-cloud-demo-2.tsx"
+            },
+            {
+              "id": "icon-cloud-demo-3-3",
+              "file": "registry/example/icon-cloud-demo-3.tsx",
+              "label": "With SVG Icons",
+              "entry": "registry/example/icon-cloud-demo-3.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/icon-cloud",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/icon-cloud.json"
+          ],
+          "docs": "content/docs/components/icon-cloud.mdx"
+        }
+      ]
+    },
+    {
+      "id": "interactive-grid-pattern",
+      "title": "Interactive Grid Pattern",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/interactive-grid-pattern",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/interactive-grid-pattern.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/interactive-grid-pattern.tsx",
+            "content/docs/components/interactive-grid-pattern.mdx"
+          ],
+          "examples": [
+            {
+              "id": "interactive-grid-pattern-demo-1",
+              "file": "registry/example/interactive-grid-pattern-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/interactive-grid-pattern-demo.tsx"
+            },
+            {
+              "id": "interactive-grid-pattern-demo-2-2",
+              "file": "registry/example/interactive-grid-pattern-demo-2.tsx",
+              "label": "Colorful",
+              "entry": "registry/example/interactive-grid-pattern-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/interactive-grid-pattern",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/interactive-grid-pattern.json"
+          ],
+          "docs": "content/docs/components/interactive-grid-pattern.mdx"
+        }
+      ]
+    },
+    {
+      "id": "interactive-hover-button",
+      "title": "Interactive Hover Button",
+      "kind": "component",
+      "group": "Community",
+      "description": "",
+      "url": "https://magicui.design/docs/components/interactive-hover-button",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/interactive-hover-button.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/interactive-hover-button.tsx",
+            "content/docs/components/interactive-hover-button.mdx"
+          ],
+          "examples": [
+            {
+              "id": "interactive-hover-button-demo-1",
+              "file": "registry/example/interactive-hover-button-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/interactive-hover-button-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/interactive-hover-button",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/interactive-hover-button.json"
+          ],
+          "docs": "content/docs/components/interactive-hover-button.mdx"
+        }
+      ]
+    },
+    {
+      "id": "iphone",
+      "title": "iPhone",
+      "kind": "component",
+      "group": "Device Mocks",
+      "description": "A mockup of the iPhone",
+      "url": "https://magicui.design/docs/components/iphone",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/iphone.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/iphone.tsx",
+            "content/docs/components/iphone.mdx"
+          ],
+          "examples": [
+            {
+              "id": "iphone-demo-1",
+              "file": "registry/example/iphone-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/iphone-demo.tsx"
+            },
+            {
+              "id": "iphone-demo-2-2",
+              "file": "registry/example/iphone-demo-2.tsx",
+              "label": "With Image",
+              "entry": "registry/example/iphone-demo-2.tsx"
+            },
+            {
+              "id": "iphone-demo-3-3",
+              "file": "registry/example/iphone-demo-3.tsx",
+              "label": "With Video",
+              "entry": "registry/example/iphone-demo-3.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/iphone",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/iphone.json"
+          ],
+          "docs": "content/docs/components/iphone.mdx"
+        }
+      ]
+    },
+    {
+      "id": "kinetic-text",
+      "title": "Kinetic Text",
+      "kind": "component",
+      "group": "Community",
+      "description": "A text component that animates font weight of characters on hover.",
+      "url": "https://magicui.design/docs/components/kinetic-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/kinetic-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/kinetic-text.tsx",
+            "content/docs/components/kinetic-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "kinetic-text-demo-1",
+              "file": "registry/example/kinetic-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/kinetic-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/kinetic-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/kinetic-text.json"
+          ],
+          "docs": "content/docs/components/kinetic-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "lens",
+      "title": "Lens",
+      "kind": "component",
+      "group": "Components",
+      "description": "A interactive component that enables zooming into images, videos and other elements.",
+      "url": "https://magicui.design/docs/components/lens",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/lens.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/lens.tsx",
+            "content/docs/components/lens.mdx"
+          ],
+          "examples": [
+            {
+              "id": "lens-demo-1",
+              "file": "registry/example/lens-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/lens-demo.tsx"
+            },
+            {
+              "id": "lens-demo-2-2",
+              "file": "registry/example/lens-demo-2.tsx",
+              "label": "Static Lens",
+              "entry": "registry/example/lens-demo-2.tsx"
+            },
+            {
+              "id": "lens-demo-3-3",
+              "file": "registry/example/lens-demo-3.tsx",
+              "label": "Lens with a Default Position",
+              "entry": "registry/example/lens-demo-3.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/lens",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/lens.json"
+          ],
+          "docs": "content/docs/components/lens.mdx"
+        }
+      ]
+    },
+    {
+      "id": "light-rays",
+      "title": "Light Rays",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A component with animated light rays which shine down from above.",
+      "url": "https://magicui.design/docs/components/light-rays",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/light-rays.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/light-rays.tsx",
+            "content/docs/components/light-rays.mdx"
+          ],
+          "examples": [
+            {
+              "id": "light-rays-demo-1",
+              "file": "registry/example/light-rays-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/light-rays-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/light-rays",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/light-rays.json"
+          ],
+          "docs": "content/docs/components/light-rays.mdx"
+        }
+      ]
+    },
+    {
+      "id": "line-shadow-text",
+      "title": "Line Shadow Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A text component with a moving line shadow.",
+      "url": "https://magicui.design/docs/components/line-shadow-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/line-shadow-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/line-shadow-text.tsx",
+            "content/docs/components/line-shadow-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "line-shadow-text-demo-1",
+              "file": "registry/example/line-shadow-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/line-shadow-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/line-shadow-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/line-shadow-text.json"
+          ],
+          "docs": "content/docs/components/line-shadow-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "magic-card",
+      "title": "Magic Card",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
+      "url": "https://magicui.design/docs/components/magic-card",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/magic-card.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/magic-card.tsx",
+            "content/docs/components/magic-card.mdx"
+          ],
+          "examples": [
+            {
+              "id": "magic-card-demo-1",
+              "file": "registry/example/magic-card-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/magic-card-demo.tsx"
+            },
+            {
+              "id": "magic-card-demo-2-2",
+              "file": "registry/example/magic-card-demo2.tsx",
+              "label": "Orb",
+              "entry": "registry/example/magic-card-demo2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/magic-card",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/magic-card.json"
+          ],
+          "docs": "content/docs/components/magic-card.mdx"
+        }
+      ]
+    },
+    {
+      "id": "marquee",
+      "title": "Marquee",
+      "kind": "component",
+      "group": "Components",
+      "description": "An infinite scrolling component that can be used to display text, images, or videos.",
+      "url": "https://magicui.design/docs/components/marquee",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/marquee.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/marquee.tsx",
+            "content/docs/components/marquee.mdx"
+          ],
+          "examples": [
+            {
+              "id": "marquee-demo-1",
+              "file": "registry/example/marquee-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/marquee-demo.tsx"
+            },
+            {
+              "id": "marquee-demo-vertical-2",
+              "file": "registry/example/marquee-demo-vertical.tsx",
+              "label": "Vertical",
+              "entry": "registry/example/marquee-demo-vertical.tsx"
+            },
+            {
+              "id": "marquee-3d-3",
+              "file": "registry/example/marquee-3d.tsx",
+              "label": "3D",
+              "entry": "registry/example/marquee-3d.tsx"
+            },
+            {
+              "id": "marquee-logos",
+              "label": "Marquee logos",
+              "file": "registry/example/marquee-logos.tsx",
+              "entry": "registry/example/marquee-logos.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/marquee",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/marquee.json"
+          ],
+          "docs": "content/docs/components/marquee.mdx"
+        }
+      ]
+    },
+    {
+      "id": "meteors",
+      "title": "Meteors",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "A meteor shower effect.",
+      "url": "https://magicui.design/docs/components/meteors",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/meteors.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/meteors.tsx",
+            "content/docs/components/meteors.mdx"
+          ],
+          "examples": [
+            {
+              "id": "meteors-demo-1",
+              "file": "registry/example/meteors-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/meteors-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/meteors",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/meteors.json"
+          ],
+          "docs": "content/docs/components/meteors.mdx"
+        }
+      ]
+    },
+    {
+      "id": "morphing-text",
+      "title": "Morphing Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A dynamic text morphing component for Magic UI.",
+      "url": "https://magicui.design/docs/components/morphing-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/morphing-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/morphing-text.tsx",
+            "content/docs/components/morphing-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "morphing-text-demo-1",
+              "file": "registry/example/morphing-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/morphing-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/morphing-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/morphing-text.json"
+          ],
+          "docs": "content/docs/components/morphing-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "neon-gradient-card",
+      "title": "Neon Gradient Card",
+      "kind": "component",
+      "group": "Community",
+      "description": "A beautiful neon card effect",
+      "url": "https://magicui.design/docs/components/neon-gradient-card",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/neon-gradient-card.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/neon-gradient-card.tsx",
+            "content/docs/components/neon-gradient-card.mdx"
+          ],
+          "examples": [
+            {
+              "id": "neon-gradient-card-demo-1",
+              "file": "registry/example/neon-gradient-card-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/neon-gradient-card-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/neon-gradient-card",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/neon-gradient-card.json"
+          ],
+          "docs": "content/docs/components/neon-gradient-card.mdx"
+        }
+      ]
+    },
+    {
+      "id": "noise-texture",
+      "title": "Noise Texture",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.",
+      "url": "https://magicui.design/docs/components/noise-texture",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/noise-texture.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/noise-texture.tsx",
+            "content/docs/components/noise-texture.mdx"
+          ],
+          "examples": [
+            {
+              "id": "noise-texture-demo-1",
+              "file": "registry/example/noise-texture-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/noise-texture-demo.tsx"
+            },
+            {
+              "id": "noise-texture-demo-2-2",
+              "file": "registry/example/noise-texture-demo-2.tsx",
+              "label": "Newsletter digest",
+              "entry": "registry/example/noise-texture-demo-2.tsx"
+            },
+            {
+              "id": "noise-texture-demo-3-3",
+              "file": "registry/example/noise-texture-demo-3.tsx",
+              "label": "Button",
+              "entry": "registry/example/noise-texture-demo-3.tsx"
+            },
+            {
+              "id": "noise-texture-demo-4-4",
+              "file": "registry/example/noise-texture-demo-4.tsx",
+              "label": "Input field",
+              "entry": "registry/example/noise-texture-demo-4.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/noise-texture",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/noise-texture.json"
+          ],
+          "docs": "content/docs/components/noise-texture.mdx"
+        }
+      ]
+    },
+    {
+      "id": "number-ticker",
+      "title": "Number Ticker",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "Animate numbers to count up or down to a target number",
+      "url": "https://magicui.design/docs/components/number-ticker",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/number-ticker.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/number-ticker.tsx",
+            "content/docs/components/number-ticker.mdx"
+          ],
+          "examples": [
+            {
+              "id": "number-ticker-demo-1",
+              "file": "registry/example/number-ticker-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/number-ticker-demo.tsx"
+            },
+            {
+              "id": "number-ticker-decimal-demo-2",
+              "file": "registry/example/number-ticker-decimal-demo.tsx",
+              "label": "Decimal",
+              "entry": "registry/example/number-ticker-decimal-demo.tsx"
+            },
+            {
+              "id": "number-ticker-demo-2-3",
+              "file": "registry/example/number-ticker-demo-2.tsx",
+              "label": "Start Value",
+              "entry": "registry/example/number-ticker-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/number-ticker",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/number-ticker.json"
+          ],
+          "docs": "content/docs/components/number-ticker.mdx"
+        }
+      ]
+    },
+    {
+      "id": "orbiting-circles",
+      "title": "Orbiting Circles",
+      "kind": "component",
+      "group": "Components",
+      "description": "A collection of circles which move in orbit along a circular path",
+      "url": "https://magicui.design/docs/components/orbiting-circles",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/orbiting-circles.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/orbiting-circles.tsx",
+            "content/docs/components/orbiting-circles.mdx"
+          ],
+          "examples": [
+            {
+              "id": "orbiting-circles-demo-1",
+              "file": "registry/example/orbiting-circles-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/orbiting-circles-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/orbiting-circles",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/orbiting-circles.json"
+          ],
+          "docs": "content/docs/components/orbiting-circles.mdx"
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "title": "Particles",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.",
+      "url": "https://magicui.design/docs/components/particles",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/particles.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/particles.tsx",
+            "content/docs/components/particles.mdx"
+          ],
+          "examples": [
+            {
+              "id": "particles-demo-1",
+              "file": "registry/example/particles-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/particles-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/particles",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/particles.json"
+          ],
+          "docs": "content/docs/components/particles.mdx"
+        }
+      ]
+    },
+    {
+      "id": "pixel-image",
+      "title": "Pixel Image",
+      "kind": "component",
+      "group": "Community",
+      "description": "A component that displays an image with a pixelated effect, creating a retro aesthetic.",
+      "url": "https://magicui.design/docs/components/pixel-image",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/pixel-image.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/pixel-image.tsx",
+            "content/docs/components/pixel-image.mdx"
+          ],
+          "examples": [
+            {
+              "id": "pixel-image-demo-1",
+              "file": "registry/example/pixel-image-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/pixel-image-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/pixel-image",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/pixel-image.json"
+          ],
+          "docs": "content/docs/components/pixel-image.mdx"
+        }
+      ]
+    },
+    {
+      "id": "pointer",
+      "title": "Pointer",
+      "kind": "component",
+      "group": "Components",
+      "description": "A component that displays a pointer when hovering over an element",
+      "url": "https://magicui.design/docs/components/pointer",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/pointer.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/pointer.tsx",
+            "content/docs/components/pointer.mdx"
+          ],
+          "examples": [
+            {
+              "id": "pointer-demo-1-1",
+              "file": "registry/example/pointer-demo-1.tsx",
+              "label": "Preview",
+              "entry": "registry/example/pointer-demo-1.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/pointer",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/pointer.json"
+          ],
+          "docs": "content/docs/components/pointer.mdx"
+        }
+      ]
+    },
+    {
+      "id": "progressive-blur",
+      "title": "Progressive Blur",
+      "kind": "component",
+      "group": "Components",
+      "description": "The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.",
+      "url": "https://magicui.design/docs/components/progressive-blur",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/progressive-blur.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/progressive-blur.tsx",
+            "content/docs/components/progressive-blur.mdx"
+          ],
+          "examples": [
+            {
+              "id": "progressive-blur-demo-1",
+              "file": "registry/example/progressive-blur-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/progressive-blur-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/progressive-blur",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/progressive-blur.json"
+          ],
+          "docs": "content/docs/components/progressive-blur.mdx"
+        }
+      ]
+    },
+    {
+      "id": "pulsating-button",
+      "title": "Pulsating Button",
+      "kind": "component",
+      "group": "Community",
+      "description": "An animated pulsating button useful for capturing attention of users.",
+      "url": "https://magicui.design/docs/components/pulsating-button",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/pulsating-button.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/pulsating-button.tsx",
+            "content/docs/components/pulsating-button.mdx"
+          ],
+          "examples": [
+            {
+              "id": "pulsating-button-demo-1",
+              "file": "registry/example/pulsating-button-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/pulsating-button-demo.tsx"
+            },
+            {
+              "id": "pulsating-button-demo-2-2",
+              "file": "registry/example/pulsating-button-demo-2.tsx",
+              "label": "Ripple Variant",
+              "entry": "registry/example/pulsating-button-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/pulsating-button",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/pulsating-button.json"
+          ],
+          "docs": "content/docs/components/pulsating-button.mdx"
+        }
+      ]
+    },
+    {
+      "id": "rainbow-button",
+      "title": "Rainbow Button",
+      "kind": "component",
+      "group": "Buttons",
+      "description": "An animated button with a rainbow effect.",
+      "url": "https://magicui.design/docs/components/rainbow-button",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/rainbow-button.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/rainbow-button.tsx",
+            "content/docs/components/rainbow-button.mdx"
+          ],
+          "examples": [
+            {
+              "id": "rainbow-button-demo-1",
+              "file": "registry/example/rainbow-button-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/rainbow-button-demo.tsx"
+            },
+            {
+              "id": "rainbow-button-demo-2-2",
+              "file": "registry/example/rainbow-button-demo-2.tsx",
+              "label": "Outline Variant",
+              "entry": "registry/example/rainbow-button-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/rainbow-button",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/rainbow-button.json"
+          ],
+          "docs": "content/docs/components/rainbow-button.mdx"
+        }
+      ]
+    },
+    {
+      "id": "retro-grid",
+      "title": "Retro Grid",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "An animated scrolling retro grid effect",
+      "url": "https://magicui.design/docs/components/retro-grid",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/retro-grid.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/retro-grid.tsx",
+            "content/docs/components/retro-grid.mdx"
+          ],
+          "examples": [
+            {
+              "id": "retro-grid-demo-1",
+              "file": "registry/example/retro-grid-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/retro-grid-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/retro-grid",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/retro-grid.json"
+          ],
+          "docs": "content/docs/components/retro-grid.mdx"
+        }
+      ]
+    },
+    {
+      "id": "ripple-button",
+      "title": "Ripple Button",
+      "kind": "component",
+      "group": "Buttons",
+      "description": "An animated button with ripple useful for user engagement.",
+      "url": "https://magicui.design/docs/components/ripple-button",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/ripple-button.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/ripple-button.tsx",
+            "content/docs/components/ripple-button.mdx"
+          ],
+          "examples": [
+            {
+              "id": "ripple-button-demo-1",
+              "file": "registry/example/ripple-button-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/ripple-button-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/ripple-button",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/ripple-button.json"
+          ],
+          "docs": "content/docs/components/ripple-button.mdx"
+        }
+      ]
+    },
+    {
+      "id": "ripple",
+      "title": "Ripple",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "An animated ripple effect typically used behind elements to emphasize them.",
+      "url": "https://magicui.design/docs/components/ripple",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/ripple.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/ripple.tsx",
+            "content/docs/components/ripple.mdx"
+          ],
+          "examples": [
+            {
+              "id": "ripple-demo-1",
+              "file": "registry/example/ripple-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/ripple-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/ripple",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/ripple.json"
+          ],
+          "docs": "content/docs/components/ripple.mdx"
+        }
+      ]
+    },
+    {
+      "id": "safari",
+      "title": "Safari",
+      "kind": "component",
+      "group": "Device Mocks",
+      "description": "A safari browser mockup to showcase your website.",
+      "url": "https://magicui.design/docs/components/safari",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/safari.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/safari.tsx",
+            "content/docs/components/safari.mdx"
+          ],
+          "examples": [
+            {
+              "id": "safari-demo-1",
+              "file": "registry/example/safari-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/safari-demo.tsx"
+            },
+            {
+              "id": "safari-demo-2-2",
+              "file": "registry/example/safari-demo-2.tsx",
+              "label": "With Image",
+              "entry": "registry/example/safari-demo-2.tsx"
+            },
+            {
+              "id": "safari-demo-3-3",
+              "file": "registry/example/safari-demo-3.tsx",
+              "label": "With Video",
+              "entry": "registry/example/safari-demo-3.tsx"
+            },
+            {
+              "id": "safari-demo-4-4",
+              "file": "registry/example/safari-demo-4.tsx",
+              "label": "Simple Mode",
+              "entry": "registry/example/safari-demo-4.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/safari",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/safari.json"
+          ],
+          "docs": "content/docs/components/safari.mdx"
+        }
+      ]
+    },
+    {
+      "id": "scroll-based-velocity",
+      "title": "Scroll Based Velocity",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "Scrolling text whose speed changes based on scroll speed",
+      "url": "https://magicui.design/docs/components/scroll-based-velocity",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/scroll-based-velocity.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/scroll-based-velocity.tsx",
+            "content/docs/components/scroll-based-velocity.mdx"
+          ],
+          "examples": [
+            {
+              "id": "scroll-based-velocity-demo-1",
+              "file": "registry/example/scroll-based-velocity-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/scroll-based-velocity-demo.tsx"
+            },
+            {
+              "id": "scroll-based-velocity-images-demo-2",
+              "file": "registry/example/scroll-based-velocity-images-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/scroll-based-velocity-images-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/scroll-based-velocity",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/scroll-based-velocity.json"
+          ],
+          "docs": "content/docs/components/scroll-based-velocity.mdx"
+        }
+      ]
+    },
+    {
+      "id": "scroll-progress",
+      "title": "Scroll Progress",
+      "kind": "component",
+      "group": "Community",
+      "description": "Animated Scroll Progress for your pages",
+      "url": "https://magicui.design/docs/components/scroll-progress",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/scroll-progress.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/scroll-progress.tsx",
+            "content/docs/components/scroll-progress.mdx"
+          ],
+          "examples": [
+            {
+              "id": "scroll-progress-demo-1",
+              "file": "registry/example/scroll-progress-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/scroll-progress-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/scroll-progress",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/scroll-progress.json"
+          ],
+          "docs": "content/docs/components/scroll-progress.mdx"
+        }
+      ]
+    },
+    {
+      "id": "shimmer-button",
+      "title": "Shimmer Button",
+      "kind": "component",
+      "group": "Buttons",
+      "description": "A button with a shimmering light which travels around the perimeter.",
+      "url": "https://magicui.design/docs/components/shimmer-button",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/shimmer-button.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/shimmer-button.tsx",
+            "content/docs/components/shimmer-button.mdx"
+          ],
+          "examples": [
+            {
+              "id": "shimmer-button-demo-1",
+              "file": "registry/example/shimmer-button-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/shimmer-button-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/shimmer-button",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/shimmer-button.json"
+          ],
+          "docs": "content/docs/components/shimmer-button.mdx"
+        }
+      ]
+    },
+    {
+      "id": "shine-border",
+      "title": "Shine Border",
+      "kind": "component",
+      "group": "Special Effects",
+      "description": "Shine border is an animated background border effect.",
+      "url": "https://magicui.design/docs/components/shine-border",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/shine-border.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/shine-border.tsx",
+            "content/docs/components/shine-border.mdx"
+          ],
+          "examples": [
+            {
+              "id": "shine-border-demo-1",
+              "file": "registry/example/shine-border-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/shine-border-demo.tsx"
+            },
+            {
+              "id": "shine-border-demo-2-2",
+              "file": "registry/example/shine-border-demo-2.tsx",
+              "label": "Monotone",
+              "entry": "registry/example/shine-border-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/shine-border",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/shine-border.json"
+          ],
+          "docs": "content/docs/components/shine-border.mdx"
+        }
+      ]
+    },
+    {
+      "id": "shiny-button",
+      "title": "Shiny Button",
+      "kind": "component",
+      "group": "Community",
+      "description": "A shiny button component with dynamic styles in the dark mode or light mode.",
+      "url": "https://magicui.design/docs/components/shiny-button",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/shiny-button.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/shiny-button.tsx",
+            "content/docs/components/shiny-button.mdx"
+          ],
+          "examples": [
+            {
+              "id": "shiny-button-demo-1",
+              "file": "registry/example/shiny-button-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/shiny-button-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/shiny-button",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/shiny-button.json"
+          ],
+          "docs": "content/docs/components/shiny-button.mdx"
+        }
+      ]
+    },
+    {
+      "id": "smooth-cursor",
+      "title": "Smooth Cursor",
+      "kind": "component",
+      "group": "Components",
+      "description": "A customizable, physics-based smooth cursor animation component with spring animations and rotation effects",
+      "url": "https://magicui.design/docs/components/smooth-cursor",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/smooth-cursor.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/smooth-cursor.tsx",
+            "content/docs/components/smooth-cursor.mdx"
+          ],
+          "examples": [
+            {
+              "id": "smooth-cursor-demo-1",
+              "file": "registry/example/smooth-cursor-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/smooth-cursor-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/smooth-cursor",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/smooth-cursor.json"
+          ],
+          "docs": "content/docs/components/smooth-cursor.mdx"
+        }
+      ]
+    },
+    {
+      "id": "sparkles-text",
+      "title": "Sparkles Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.",
+      "url": "https://magicui.design/docs/components/sparkles-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/sparkles-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/sparkles-text.tsx",
+            "content/docs/components/sparkles-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "sparkles-text-demo-1",
+              "file": "registry/example/sparkles-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/sparkles-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/sparkles-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/sparkles-text.json"
+          ],
+          "docs": "content/docs/components/sparkles-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "spinning-text",
+      "title": "Spinning Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.",
+      "url": "https://magicui.design/docs/components/spinning-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/spinning-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/spinning-text.tsx",
+            "content/docs/components/spinning-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "spinning-text-demo-1",
+              "file": "registry/example/spinning-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/spinning-text-demo.tsx"
+            },
+            {
+              "id": "spinning-text-demo-2-2",
+              "file": "registry/example/spinning-text-demo-2.tsx",
+              "label": "Reverse",
+              "entry": "registry/example/spinning-text-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/spinning-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/spinning-text.json"
+          ],
+          "docs": "content/docs/components/spinning-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "striped-pattern",
+      "title": "Striped Pattern",
+      "kind": "component",
+      "group": "Backgrounds",
+      "description": "A background striped pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "url": "https://magicui.design/docs/components/striped-pattern",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/striped-pattern.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/striped-pattern.tsx",
+            "content/docs/components/striped-pattern.mdx"
+          ],
+          "examples": [
+            {
+              "id": "striped-pattern-demo-1",
+              "file": "registry/example/striped-pattern-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/striped-pattern-demo.tsx"
+            },
+            {
+              "id": "striped-pattern-dashed-2",
+              "file": "registry/example/striped-pattern-dashed.tsx",
+              "label": "Striped Pattern with a dashed stroke",
+              "entry": "registry/example/striped-pattern-dashed.tsx"
+            },
+            {
+              "id": "striped-pattern-right-3",
+              "file": "registry/example/striped-pattern-right.tsx",
+              "label": "Striped Pattern To Right",
+              "entry": "registry/example/striped-pattern-right.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/striped-pattern",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/striped-pattern.json"
+          ],
+          "docs": "content/docs/components/striped-pattern.mdx"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "kind": "component",
+      "group": "Components",
+      "description": "A terminal component",
+      "url": "https://magicui.design/docs/components/terminal",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/terminal.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/terminal.tsx",
+            "content/docs/components/terminal.mdx"
+          ],
+          "examples": [
+            {
+              "id": "terminal-demo-1",
+              "file": "registry/example/terminal-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/terminal-demo.tsx"
+            },
+            {
+              "id": "terminal-demo-2-2",
+              "file": "registry/example/terminal-demo-2.tsx",
+              "label": "Custom Delays",
+              "entry": "registry/example/terminal-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/terminal",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/terminal.json"
+          ],
+          "docs": "content/docs/components/terminal.mdx"
+        }
+      ]
+    },
+    {
+      "id": "text-3d-flip",
+      "title": "Text 3D Flip",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A text effect that flips each letter in 3D with a staggered animation on hover.",
+      "url": "https://magicui.design/docs/components/text-3d-flip",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/text-3d-flip.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/text-3d-flip.tsx",
+            "content/docs/components/text-3d-flip.mdx"
+          ],
+          "examples": [
+            {
+              "id": "text-3d-flip-demo-1",
+              "file": "registry/example/text-3d-flip-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/text-3d-flip-demo.tsx"
+            },
+            {
+              "id": "text-3d-flip-demo-2-2",
+              "file": "registry/example/text-3d-flip-demo-2.tsx",
+              "label": "Stagger from center",
+              "entry": "registry/example/text-3d-flip-demo-2.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/text-3d-flip",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/text-3d-flip.json"
+          ],
+          "docs": "content/docs/components/text-3d-flip.mdx"
+        }
+      ]
+    },
+    {
+      "id": "text-animate",
+      "title": "Text Animate",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A text animation component that animates text using a variety of different animations.",
+      "url": "https://magicui.design/docs/components/text-animate",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/text-animate.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/text-animate.tsx",
+            "content/docs/components/text-animate.mdx"
+          ],
+          "examples": [
+            {
+              "id": "text-animate-demo-1",
+              "file": "registry/example/text-animate-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/text-animate-demo.tsx"
+            },
+            {
+              "id": "text-animate-demo-2-2",
+              "file": "registry/example/text-animate-demo-2.tsx",
+              "label": "Blur In by Text",
+              "entry": "registry/example/text-animate-demo-2.tsx"
+            },
+            {
+              "id": "text-animate-demo-3-3",
+              "file": "registry/example/text-animate-demo-3.tsx",
+              "label": "Slide Up by Word",
+              "entry": "registry/example/text-animate-demo-3.tsx"
+            },
+            {
+              "id": "text-animate-demo-4-4",
+              "file": "registry/example/text-animate-demo-4.tsx",
+              "label": "Scale Up by Text",
+              "entry": "registry/example/text-animate-demo-4.tsx"
+            },
+            {
+              "id": "text-animate-demo-5-5",
+              "file": "registry/example/text-animate-demo-5.tsx",
+              "label": "Fade In by Line",
+              "entry": "registry/example/text-animate-demo-5.tsx"
+            },
+            {
+              "id": "text-animate-demo-6-6",
+              "file": "registry/example/text-animate-demo-6.tsx",
+              "label": "Slide Left by Character",
+              "entry": "registry/example/text-animate-demo-6.tsx"
+            },
+            {
+              "id": "text-animate-demo-7-7",
+              "file": "registry/example/text-animate-demo-7.tsx",
+              "label": "With Delay",
+              "entry": "registry/example/text-animate-demo-7.tsx"
+            },
+            {
+              "id": "text-animate-demo-8-8",
+              "file": "registry/example/text-animate-demo-8.tsx",
+              "label": "With Duration",
+              "entry": "registry/example/text-animate-demo-8.tsx"
+            },
+            {
+              "id": "text-animate-demo-9-9",
+              "file": "registry/example/text-animate-demo-9.tsx",
+              "label": "With Custom Motion Variants",
+              "entry": "registry/example/text-animate-demo-9.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/text-animate",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/text-animate.json"
+          ],
+          "docs": "content/docs/components/text-animate.mdx"
+        }
+      ]
+    },
+    {
+      "id": "text-reveal",
+      "title": "Text Reveal",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "Fade in text as you scroll down the page.",
+      "url": "https://magicui.design/docs/components/text-reveal",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/text-reveal.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/text-reveal.tsx",
+            "content/docs/components/text-reveal.mdx"
+          ],
+          "examples": [
+            {
+              "id": "text-reveal-demo-1",
+              "file": "registry/example/text-reveal-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/text-reveal-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/text-reveal",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/text-reveal.json"
+          ],
+          "docs": "content/docs/components/text-reveal.mdx"
+        }
+      ]
+    },
+    {
+      "id": "tweet-card",
+      "title": "Tweet Card",
+      "kind": "component",
+      "group": "Components",
+      "description": "A card that displays a tweet with the author's name, handle, and profile picture.",
+      "url": "https://magicui.design/docs/components/tweet-card",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/tweet-card.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/tweet-card.tsx",
+            "content/docs/components/tweet-card.mdx"
+          ],
+          "examples": [
+            {
+              "id": "tweet-card-demo-1",
+              "file": "registry/example/tweet-card-demo.tsx",
+              "label": "Preview"
+            },
+            {
+              "id": "tweet-card-images-2",
+              "file": "registry/example/tweet-card-images.tsx",
+              "label": "Tweet Card With Image Carousel"
+            },
+            {
+              "id": "tweet-card-meta-preview-3",
+              "file": "registry/example/tweet-card-meta-preview.tsx",
+              "label": "Tweet Card With Meta URL Preview"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/tweet-card",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/tweet-card.json"
+          ],
+          "docs": "content/docs/components/tweet-card.mdx"
+        }
+      ]
+    },
+    {
+      "id": "typing-animation",
+      "title": "Typing Animation",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "Characters appearing in typed animation",
+      "url": "https://magicui.design/docs/components/typing-animation",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/typing-animation.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/typing-animation.tsx",
+            "content/docs/components/typing-animation.mdx"
+          ],
+          "examples": [
+            {
+              "id": "typing-animation-demo-1",
+              "file": "registry/example/typing-animation-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/typing-animation-demo.tsx"
+            },
+            {
+              "id": "typing-animation-demo-2",
+              "file": "registry/example/typing-animation-demo.tsx",
+              "label": "Basic Usage",
+              "entry": "registry/example/typing-animation-demo.tsx"
+            },
+            {
+              "id": "typing-animation-demo-2-3",
+              "file": "registry/example/typing-animation-demo-2.tsx",
+              "label": "Multiple Words with Loop",
+              "entry": "registry/example/typing-animation-demo-2.tsx"
+            },
+            {
+              "id": "typing-animation-demo-3-4",
+              "file": "registry/example/typing-animation-demo-3.tsx",
+              "label": "Custom Speed",
+              "entry": "registry/example/typing-animation-demo-3.tsx"
+            },
+            {
+              "id": "typing-animation-demo-4-5",
+              "file": "registry/example/typing-animation-demo-4.tsx",
+              "label": "Start on View",
+              "entry": "registry/example/typing-animation-demo-4.tsx"
+            },
+            {
+              "id": "typing-animation-demo-5-6",
+              "file": "registry/example/typing-animation-demo-5.tsx",
+              "label": "Without Cursor",
+              "entry": "registry/example/typing-animation-demo-5.tsx"
+            },
+            {
+              "id": "typing-animation-demo-6-7",
+              "file": "registry/example/typing-animation-demo-6.tsx",
+              "label": "Single Play (No Loop)",
+              "entry": "registry/example/typing-animation-demo-6.tsx"
+            },
+            {
+              "id": "typing-animation-demo-7-8",
+              "file": "registry/example/typing-animation-demo-7.tsx",
+              "label": "Cursor Blinking",
+              "entry": "registry/example/typing-animation-demo-7.tsx"
+            },
+            {
+              "id": "typing-animation-demo-8-9",
+              "file": "registry/example/typing-animation-demo-8.tsx",
+              "label": "Cursor Styles",
+              "entry": "registry/example/typing-animation-demo-8.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/typing-animation",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/typing-animation.json"
+          ],
+          "docs": "content/docs/components/typing-animation.mdx"
+        }
+      ]
+    },
+    {
+      "id": "video-text",
+      "title": "Video Text",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A component that displays text with a video playing in the background.",
+      "url": "https://magicui.design/docs/components/video-text",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/video-text.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/video-text.tsx",
+            "content/docs/components/video-text.mdx"
+          ],
+          "examples": [
+            {
+              "id": "video-text-demo-1",
+              "file": "registry/example/video-text-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/video-text-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/video-text",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/video-text.json"
+          ],
+          "docs": "content/docs/components/video-text.mdx"
+        }
+      ]
+    },
+    {
+      "id": "warp-background",
+      "title": "Warp Background",
+      "kind": "component",
+      "group": "Community",
+      "description": "A card with a time warping background effect.",
+      "url": "https://magicui.design/docs/components/warp-background",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/warp-background.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/warp-background.tsx",
+            "content/docs/components/warp-background.mdx"
+          ],
+          "examples": [
+            {
+              "id": "warp-background-demo-1",
+              "file": "registry/example/warp-background-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/warp-background-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/warp-background",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/warp-background.json"
+          ],
+          "docs": "content/docs/components/warp-background.mdx"
+        }
+      ]
+    },
+    {
+      "id": "word-rotate",
+      "title": "Word Rotate",
+      "kind": "component",
+      "group": "Text Animations",
+      "description": "A vertical rotation of words",
+      "url": "https://magicui.design/docs/components/word-rotate",
+      "access": "public",
+      "fields": {
+        "원본 분류": "component",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/word-rotate.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/word-rotate.tsx",
+            "content/docs/components/word-rotate.mdx"
+          ],
+          "examples": [
+            {
+              "id": "word-rotate-demo-1",
+              "file": "registry/example/word-rotate-demo.tsx",
+              "label": "Preview",
+              "entry": "registry/example/word-rotate-demo.tsx"
+            }
+          ],
+          "url": "https://magicui.design/docs/components/word-rotate",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/word-rotate.json"
+          ],
+          "docs": "content/docs/components/word-rotate.mdx"
+        }
+      ]
+    },
+    {
+      "id": "client-tweet-card",
+      "title": "Client Tweet Card",
+      "kind": "reference",
+      "group": "Install support",
+      "description": "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
+      "url": "https://magicui.design/r/client-tweet-card.json",
+      "access": "public",
+      "fields": {
+        "원본 분류": "registry-helper",
+        "이용 범위": "public",
+        "레지스트리": "https://magicui.design/r/client-tweet-card.json"
+      },
+      "implementations": [
+        {
+          "id": "original",
+          "label": "React",
+          "files": [
+            "registry/magicui/client-tweet-card.tsx"
+          ],
+          "examples": [],
+          "url": "https://magicui.design/r/client-tweet-card.json",
+          "install": [
+            "npx shadcn@latest add https://magicui.design/r/client-tweet-card.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "title": "AI Agent",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/agent",
+      "access": "paid",
+      "fields": {
+        "원본 분류": "template",
+        "이용 범위": "paid"
+      }
+    },
+    {
+      "id": "blog",
+      "title": "Blog",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/blog",
+      "access": "link",
+      "fields": {
+        "원본": "공개 템플릿 저장소",
+        "리비전": "bc0cb817afa63516c73476145e0b1a9e5b9466a9",
+        "배포 라이선스": "독립 저장소에서 미확인"
+      },
+      "external": "https://github.com/magicuidesign/blog-template/tree/bc0cb817afa63516c73476145e0b1a9e5b9466a9",
+      "externalLabel": "제작자 템플릿 저장소"
+    },
+    {
+      "id": "changelog",
+      "title": "Changelog",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/changelog",
+      "access": "link",
+      "fields": {
+        "원본": "공개 템플릿 저장소",
+        "리비전": "2ad04a07f7824bb7c5dafa964e84a6e7d576c138",
+        "배포 라이선스": "독립 저장소에서 미확인"
+      },
+      "external": "https://github.com/magicuidesign/changelog-template/tree/2ad04a07f7824bb7c5dafa964e84a6e7d576c138",
+      "externalLabel": "제작자 템플릿 저장소"
+    },
+    {
+      "id": "codeforge",
+      "title": "CodeForge",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/codeforge",
+      "access": "paid",
+      "fields": {
+        "원본 분류": "template",
+        "이용 범위": "paid"
+      }
+    },
+    {
+      "id": "devtool",
+      "title": "Dev Tool",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/devtool",
+      "access": "paid",
+      "fields": {
+        "원본 분류": "template",
+        "이용 범위": "paid"
+      }
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/mobile",
+      "access": "paid",
+      "fields": {
+        "원본 분류": "template",
+        "이용 범위": "paid"
+      }
+    },
+    {
+      "id": "portfolio",
+      "title": "Portfolio",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/portfolio",
+      "fields": {
+        "원본": "공개 템플릿 저장소",
+        "리비전": "5ef12e4c8bd0de3e22e89c2181ee77a35925ec8b",
+        "배포 라이선스": "MIT"
+      },
+      "external": "https://github.com/magicuidesign/portfolio/tree/5ef12e4c8bd0de3e22e89c2181ee77a35925ec8b",
+      "externalLabel": "제작자 템플릿 저장소",
+      "implementations": [
+        {
+          "id": "template",
+          "label": "Next.js 템플릿 소스",
+          "url": "https://github.com/magicuidesign/portfolio/tree/5ef12e4c8bd0de3e22e89c2181ee77a35925ec8b",
+          "files": [
+            "portfolio/src/app/page.tsx",
+            "portfolio/LICENSE",
+            "portfolio/README.md",
+            "portfolio/package.json",
+            "portfolio/src/app/blog/[slug]/opengraph-image.tsx",
+            "portfolio/src/app/blog/[slug]/page.tsx",
+            "portfolio/src/app/blog/opengraph-image.tsx",
+            "portfolio/src/app/blog/page.tsx",
+            "portfolio/src/app/globals.css",
+            "portfolio/src/app/layout.tsx",
+            "portfolio/src/app/not-found.tsx",
+            "portfolio/src/app/opengraph-image.tsx",
+            "portfolio/src/components/icons.tsx",
+            "portfolio/src/components/magicui/blur-fade-text.tsx",
+            "portfolio/src/components/magicui/blur-fade.tsx",
+            "portfolio/src/components/magicui/dock.tsx",
+            "portfolio/src/components/magicui/flickering-grid.tsx",
+            "portfolio/src/components/mdx/code-block.tsx",
+            "portfolio/src/components/mdx/media-container.tsx",
+            "portfolio/src/components/mode-toggle.tsx",
+            "portfolio/src/components/navbar.tsx",
+            "portfolio/src/components/project-card.tsx",
+            "portfolio/src/components/section/contact-section.tsx",
+            "portfolio/src/components/section/hackathons-section.tsx",
+            "portfolio/src/components/section/projects-section.tsx",
+            "portfolio/src/components/section/work-section.tsx",
+            "portfolio/src/components/theme-provider.tsx",
+            "portfolio/src/components/timeline.tsx",
+            "portfolio/src/components/ui/accordion.tsx",
+            "portfolio/src/components/ui/avatar.tsx",
+            "portfolio/src/components/ui/badge.tsx",
+            "portfolio/src/components/ui/button.tsx",
+            "portfolio/src/components/ui/card.tsx",
+            "portfolio/src/components/ui/separator.tsx",
+            "portfolio/src/components/ui/svgs/csharp.tsx",
+            "portfolio/src/components/ui/svgs/docker.tsx",
+            "portfolio/src/components/ui/svgs/golang.tsx",
+            "portfolio/src/components/ui/svgs/golangDark.tsx",
+            "portfolio/src/components/ui/svgs/java.tsx",
+            "portfolio/src/components/ui/svgs/kubernetes.tsx",
+            "portfolio/src/components/ui/svgs/nextjsIconDark.tsx",
+            "portfolio/src/components/ui/svgs/nextjsLogoDark.tsx",
+            "portfolio/src/components/ui/svgs/nextjsLogoLight.tsx",
+            "portfolio/src/components/ui/svgs/nodejs.tsx",
+            "portfolio/src/components/ui/svgs/postgresql.tsx",
+            "portfolio/src/components/ui/svgs/postgresqlWordmarkDark.tsx",
+            "portfolio/src/components/ui/svgs/postgresqlWordmarkLight.tsx",
+            "portfolio/src/components/ui/svgs/python.tsx",
+            "portfolio/src/components/ui/svgs/reactDark.tsx",
+            "portfolio/src/components/ui/svgs/reactLight.tsx",
+            "portfolio/src/components/ui/svgs/reactWordmarkDark.tsx",
+            "portfolio/src/components/ui/svgs/reactWordmarkLight.tsx",
+            "portfolio/src/components/ui/svgs/typescript.tsx",
+            "portfolio/src/components/ui/tooltip.tsx",
+            "portfolio/src/data/resume.tsx",
+            "portfolio/src/lib/pagination.ts",
+            "portfolio/src/lib/remark-code-meta.ts",
+            "portfolio/src/lib/utils.ts",
+            "portfolio/src/mdx-components.tsx",
+            "portfolio/tsconfig.json"
+          ],
+          "examples": []
+        }
+      ]
+    },
+    {
+      "id": "saas",
+      "title": "SaaS",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/saas",
+      "access": "paid",
+      "fields": {
+        "원본 분류": "template",
+        "이용 범위": "paid"
+      }
+    },
+    {
+      "id": "startup",
+      "title": "Startup",
+      "kind": "template",
+      "group": "Templates",
+      "description": "",
+      "url": "https://magicui.design/docs/templates/startup",
+      "access": "paid",
+      "fields": {
+        "원본 분류": "template",
+        "이용 범위": "paid"
+      }
+    },
+    {
+      "id": "pro-section-header-1",
+      "title": "Header 1",
+      "group": "Pro · Header",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/header#header-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-header-2",
+      "title": "Header 2",
+      "group": "Pro · Header",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/header#header-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-header-3",
+      "title": "Header 3",
+      "group": "Pro · Header",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/header#header-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-header-4",
+      "title": "Header 4",
+      "group": "Pro · Header",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/header#header-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-1",
+      "title": "Hero 1",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-2",
+      "title": "Hero 2",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-3",
+      "title": "Hero 3",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-companies-1",
+      "title": "Social Proof Companies 1",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-companies-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-companies-2",
+      "title": "Social Proof Companies 2",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-companies-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-companies-3",
+      "title": "Social Proof Companies 3",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-companies-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-companies-4",
+      "title": "Social Proof Companies 4",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-companies-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-press-1",
+      "title": "Social Proof Press 1",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-press-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-press-2",
+      "title": "Social Proof Press 2",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-press-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-press-3",
+      "title": "Social Proof Press 3",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-press-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-testimonials-1",
+      "title": "Social Proof Testimonials 1",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-testimonials-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-testimonials-2",
+      "title": "Social Proof Testimonials 2",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-testimonials-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-social-proof-testimonials-3",
+      "title": "Social Proof Testimonials 3",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#social-proof-testimonials-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-feature-1",
+      "title": "Feature 1",
+      "group": "Pro · Feature Slideshow",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-slideshow#feature-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-feature-2",
+      "title": "Feature 2",
+      "group": "Pro · Feature Slideshow",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-slideshow#feature-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-stats-1",
+      "title": "Stats 1",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#stats-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-stats-2",
+      "title": "Stats 2",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#stats-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-stats-3",
+      "title": "Stats 3",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/social-proof#stats-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-stats-4",
+      "title": "Stats 4",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections#stats-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-stats-5",
+      "title": "Stats 5",
+      "group": "Pro · Social Proof",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections#stats-5",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-1",
+      "title": "Pricing 1",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-2",
+      "title": "Pricing 2",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-3",
+      "title": "Pricing 3",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-4",
+      "title": "Pricing 4",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-5",
+      "title": "Pricing 5",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-5",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-6",
+      "title": "Pricing 6",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-6",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-7",
+      "title": "Pricing 7",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-7",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-8",
+      "title": "Pricing 8",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-8",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-pricing-9",
+      "title": "Pricing 9",
+      "group": "Pro · Pricing",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/pricing#pricing-9",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-faq-1",
+      "title": "FAQ 1",
+      "group": "Pro · FAQ",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/faq#faq-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-faq-2",
+      "title": "FAQ 2",
+      "group": "Pro · FAQ",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections#faq-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-faq-3",
+      "title": "FAQ 3",
+      "group": "Pro · FAQ",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/faq#faq-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-faq-4",
+      "title": "FAQ 4",
+      "group": "Pro · FAQ",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/faq#faq-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-1",
+      "title": "Call To Action 1",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-2",
+      "title": "Call To Action 2",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-3",
+      "title": "Call To Action 3",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-4",
+      "title": "Call To Action 4",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-5",
+      "title": "Call To Action 5",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-5",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-6",
+      "title": "Call To Action 6",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-6",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-7",
+      "title": "Call To Action 7",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-7",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-8",
+      "title": "Call To Action 8",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-8",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-9",
+      "title": "Call To Action 9",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-9",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-10",
+      "title": "Call To Action 10",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-10",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-11",
+      "title": "Call To Action 11",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-11",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-1",
+      "title": "Footer 1",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-2",
+      "title": "Footer 2",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-3",
+      "title": "Footer 3",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-4",
+      "title": "Footer 4",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-5",
+      "title": "Footer 5",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-5",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-6",
+      "title": "Footer 6",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-6",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-7",
+      "title": "Footer 7",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-7",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-8",
+      "title": "Footer 8",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-8",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-9",
+      "title": "Footer 9",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-9",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-10",
+      "title": "Footer 10",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-10",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-footer-11",
+      "title": "Footer 11",
+      "group": "Pro · Footer",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/footer#footer-11",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-4",
+      "title": "Hero 4",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-5",
+      "title": "Hero 5",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-5",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-6",
+      "title": "Hero 6",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-6",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-7",
+      "title": "Hero 7",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-7",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-8",
+      "title": "Hero 8",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-8",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-9",
+      "title": "Hero 9",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-9",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-10",
+      "title": "Hero 10",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-10",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-11",
+      "title": "Hero 11",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-11",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-12",
+      "title": "Hero 12",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-12",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-13",
+      "title": "Hero 13",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-13",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-14",
+      "title": "Hero 14",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-14",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-15",
+      "title": "Hero 15",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-15",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-16",
+      "title": "Hero 16",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-16",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-17",
+      "title": "Hero 17",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-17",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-18",
+      "title": "Hero 18",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-18",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-19",
+      "title": "Hero 19",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-19",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-20",
+      "title": "Hero 20",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-20",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-21",
+      "title": "Hero 21",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-21",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-22",
+      "title": "Hero 22",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-22",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-23",
+      "title": "Hero 23",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-23",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-24",
+      "title": "Hero 24",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-24",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-25",
+      "title": "Hero 25",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-25",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-hero-26",
+      "title": "Hero 26",
+      "group": "Pro · Hero",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/hero#hero-26",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-feature-6",
+      "title": "Feature 6",
+      "group": "Pro · Feature",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature#feature-6",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-feature-scroll-1",
+      "title": "Feature Scroll 1",
+      "group": "Pro · Feature Scroll",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-scroll#feature-scroll-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-1",
+      "title": "Animated Feature Card 1",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-2",
+      "title": "Animated Feature Card 2",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-3",
+      "title": "Animated Feature Card 3",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-3",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-4",
+      "title": "Animated Feature Card 4",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-4",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-5",
+      "title": "Animated Feature Card 5",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-5",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-6",
+      "title": "Animated Feature Card 6",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-6",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-7",
+      "title": "Animated Feature Card 7",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-7",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-8",
+      "title": "Animated Feature Card 8",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-8",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-9",
+      "title": "Animated Feature Card 9",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-9",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-animated-feature-card-10",
+      "title": "Animated Feature Card 10",
+      "group": "Pro · Animated Feature Cards",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/feature-cards#animated-feature-card-10",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-carousel-1",
+      "title": "Carousel 1",
+      "group": "Pro · Carousel",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/carousel#carousel-1",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-carousel-2",
+      "title": "Carousel 2",
+      "group": "Pro · Carousel",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/carousel#carousel-2",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-12",
+      "title": "Call To Action 12",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-12",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "pro-section-call-to-action-13",
+      "title": "Call To Action 13",
+      "group": "Pro · Call To Action",
+      "kind": "block",
+      "url": "https://pro.magicui.design/docs/sections/call-to-action#call-to-action-13",
+      "description": "공식 Pro 섹션 미리보기입니다. 설치 코드는 제작자의 유료 문서에서 제공합니다.",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    }
+  ]
+}

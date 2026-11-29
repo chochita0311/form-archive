@@ -1,0 +1,1907 @@
+{
+  "title": "Jakub Krehel",
+  "url": "https://jakub.kr/",
+  "version": "2026-11-29",
+  "license": null,
+  "source": "https://jakub.kr/",
+  "coverage": {
+    "basis": "공개 작업과 직접 열린 구성요소 경로, 글의 예제, 날짜가 있는 Notes, 스킬과 Outtrue 규칙을 교차 확인했다. 관찰한 식별자 기준이며 비공개·미색인 경로 전체를 보장하지 않는다.",
+    "sitemapUrl": "https://jakub.kr/sitemap.xml",
+    "machineReadableIndexUrl": "https://jakub.kr/llms.txt",
+    "legacyComponentsDirectory": "https://jakub.kr/components redirects to the home page.",
+    "sitemapPublicArticleDetailsChecked": 16,
+    "hiddenStandaloneWorkPages": [
+      "https://jakub.kr/work/infinite-card-stack",
+      "https://jakub.kr/work/clip-path-buttons",
+      "https://jakub.kr/work/shader-playground",
+      "https://jakub.kr/work/shadows",
+      "https://jakub.kr/work/interfere-logo"
+    ],
+    "sourceLicenseStatus": "No general license or public implementation repository for jakub.kr demos was found in the inspected sources. Linked Markdown documents include examples on some articles.",
+    "scopeStatus": "Bounded to the observed first-party sitemap and visible demo sections. No standalone component registry was identified.",
+    "addedSources": {
+      "articleDetails": 59,
+      "skillsRepositoryAndStandalone": 17,
+      "outtrueRules": 24,
+      "legacyDemoRoutes": 4
+    },
+    "baseline": {
+      "recordCount": 12,
+      "successfulDetailChecks": 12,
+      "previewsLinked": 12,
+      "groups": {
+        "Design tutorials": 4,
+        "Standalone demos": 5,
+        "Writing demonstrations": 3
+      },
+      "excludedContextArticles": [
+        "https://jakub.kr/writing/the-era-of-personal-software",
+        "https://jakub.kr/writing/the-invisible-side-of-design-engineering",
+        "https://jakub.kr/work/using-ai-as-a-design-engineer",
+        "https://jakub.kr/components/oklch-colors"
+      ]
+    },
+    "recordCount": 120
+  },
+  "records": [
+    {
+      "id": "drag-gesture",
+      "title": "Drag gestures on the web",
+      "kind": "reference",
+      "group": "Design tutorials",
+      "description": "A swipeable row with snap points, progressive action reveal, and animated unread and reminder indicators.",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/drag-gesture",
+      "fields": {
+        "원본 분류": "tutorial",
+        "원본 코드": "https://jakub.kr/work/drag-gesture.md",
+        "공식 미리보기": "https://jakub.kr/work/drag-gesture"
+      }
+    },
+    {
+      "id": "infinite-card-stack",
+      "title": "Infinite card stack",
+      "kind": "reference",
+      "group": "Standalone demos",
+      "description": "Cycles through a stack of cards with an animated transition.",
+      "url": "https://jakub.kr/work/infinite-card-stack",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/infinite-card-stack",
+      "fields": {
+        "원본 분류": "demo",
+        "공식 미리보기": "https://jakub.kr/work/infinite-card-stack"
+      }
+    },
+    {
+      "id": "clip-path-buttons",
+      "title": "Clip path buttons",
+      "kind": "reference",
+      "group": "Standalone demos",
+      "description": "Uses clipping to show progress during a press-and-hold interaction.",
+      "url": "https://jakub.kr/work/clip-path-buttons",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/clip-path-buttons",
+      "fields": {
+        "원본 분류": "demo",
+        "공식 미리보기": "https://jakub.kr/work/clip-path-buttons"
+      }
+    },
+    {
+      "id": "shader-playground",
+      "title": "Dithering shader playground",
+      "kind": "reference",
+      "group": "Standalone demos",
+      "description": "A browser canvas for exploring dithering shader settings.",
+      "url": "https://jakub.kr/work/shader-playground",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/shader-playground",
+      "fields": {
+        "원본 분류": "demo",
+        "공식 미리보기": "https://jakub.kr/work/shader-playground"
+      }
+    },
+    {
+      "id": "shared-layout-animations",
+      "title": "How I use shared layout animations",
+      "kind": "reference",
+      "group": "Design tutorials",
+      "description": "Shows how shared layout transitions connect moving elements, tabs, and cards.",
+      "url": "https://jakub.kr/work/shared-layout-animations",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/shared-layout-animations",
+      "fields": {
+        "원본 분류": "tutorial",
+        "원본 코드": "https://jakub.kr/work/shared-layout-animations.md",
+        "공식 미리보기": "https://jakub.kr/work/shared-layout-animations"
+      }
+    },
+    {
+      "id": "motion-gestures",
+      "title": "Using gestures in Motion",
+      "kind": "reference",
+      "group": "Design tutorials",
+      "description": "Demonstrates hover, tap, drag, pan, focus, and in-view animations in Motion.",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/motion-gestures",
+      "fields": {
+        "원본 분류": "tutorial",
+        "원본 코드": "https://jakub.kr/work/motion-gestures.md",
+        "공식 미리보기": "https://jakub.kr/work/motion-gestures"
+      }
+    },
+    {
+      "id": "gradients",
+      "title": "Understanding gradients",
+      "kind": "reference",
+      "group": "Design tutorials",
+      "description": "Shows gradient geometry, stop placement, interpolation, and layering through CSS demonstrations.",
+      "url": "https://jakub.kr/work/gradients",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/gradients",
+      "fields": {
+        "원본 분류": "tutorial",
+        "원본 코드": "https://jakub.kr/work/gradients.md",
+        "공식 미리보기": "https://jakub.kr/work/gradients"
+      }
+    },
+    {
+      "id": "shadows",
+      "title": "Using shadows instead of borders",
+      "kind": "reference",
+      "group": "Standalone demos",
+      "description": "Compares using shadows and borders to outline surfaces in light mode.",
+      "url": "https://jakub.kr/work/shadows",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/shadows",
+      "fields": {
+        "원본 분류": "demo",
+        "원본 코드": "https://jakub.kr/work/shadows.md",
+        "공식 미리보기": "https://jakub.kr/work/shadows"
+      }
+    },
+    {
+      "id": "interfere-logo",
+      "title": "Interfere logo",
+      "kind": "reference",
+      "group": "Standalone demos",
+      "description": "Presents the Interfere logo as an animation.",
+      "url": "https://jakub.kr/work/interfere-logo",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/work/interfere-logo",
+      "fields": {
+        "원본 분류": "demo",
+        "공식 미리보기": "https://jakub.kr/work/interfere-logo"
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better",
+      "title": "Details that make interfaces feel better",
+      "kind": "reference",
+      "group": "Writing demonstrations",
+      "description": "Compares concrete refinements to typography, radii, icons, transitions, alignment, shadows, and image outlines.",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "fields": {
+        "원본 분류": "tutorial",
+        "원본 코드": "https://jakub.kr/writing/details-that-make-interfaces-feel-better.md",
+        "공식 미리보기": "https://jakub.kr/writing/details-that-make-interfaces-feel-better"
+      }
+    },
+    {
+      "id": "less-is-more",
+      "title": "Less is more, more or less",
+      "kind": "reference",
+      "group": "Writing demonstrations",
+      "description": "Compares subtle, amplified, and absent motion within an essay about interface simplicity.",
+      "url": "https://jakub.kr/writing/less-is-more",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/writing/less-is-more",
+      "fields": {
+        "원본 분류": "demo",
+        "공식 미리보기": "https://jakub.kr/writing/less-is-more"
+      }
+    },
+    {
+      "id": "notes-oct-11-2026",
+      "title": "Drag axis comparison",
+      "kind": "reference",
+      "group": "Writing demonstrations",
+      "description": "Shows how selecting the X axis, Y axis, or both axes changes a drag interaction.",
+      "url": "https://jakub.kr/writing/notes#oct-11-2026",
+      "access": "원본 문서",
+      "external": "https://jakub.kr/writing/notes#oct-11-2026",
+      "fields": {
+        "원본 분류": "demo",
+        "원본 코드": "https://jakub.kr/writing/notes.md",
+        "공식 미리보기": "https://jakub.kr/writing/notes#oct-11-2026"
+      }
+    },
+    {
+      "id": "multi-action-button",
+      "title": "Multi action button",
+      "group": "제작자 페이지",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/multi-action-button",
+      "description": "Send and Swap actions in a Trade Republic-inspired control",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "card-stack",
+      "title": "Card stack",
+      "group": "제작자 페이지",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/card-stack",
+      "description": "Looping stack with animated assets; its sample uses Organic Shapes in Visual Design, distinct from the Infinite card stack’s color articles",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "input-field",
+      "title": "Input field",
+      "group": "제작자 페이지",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/input-field",
+      "description": "CSS and Motion animated Ask anything input",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "using-ai-as-a-design-engineer",
+      "title": "Using AI as a design engineer",
+      "group": "제작자 페이지",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/using-ai-as-a-design-engineer",
+      "description": "Eight generated images in a presented component under Other, plus design-engineering workflow; parent prose previously excluded",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "oklch-colors",
+      "title": "What are OKLCH colors?",
+      "group": "제작자 페이지",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/oklch-colors",
+      "description": "Color model explanations including interactive fixed-lightness OKLCH vs HSL hue comparison; related to separately cataloged oklch.fyi",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "the-era-of-personal-software",
+      "title": "The era of personal software",
+      "group": "제작자 페이지",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/the-era-of-personal-software",
+      "description": "Personal health app case study with a public sleep timing control and selected UI screenshots; complete app source is private per author’s screenshot",
+      "access": "link",
+      "linkLabel": "원본 열기"
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-text-wrapping",
+      "title": "Text wrapping",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "width · guides · wrap vs balance · wrap vs pretty · balance title plus pretty description",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Text wrapping",
+        "조작·구성": "width, guides, wrap vs balance, wrap vs pretty, balance title plus pretty description",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-concentric-border-radius",
+      "title": "Concentric border radius",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "outer and inner corners · padding · show values",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Concentric border radius",
+        "조작·구성": "outer and inner corners, padding, show values",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-animate-icons-contextually",
+      "title": "Animate icons contextually",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "Motion · CSS · no animation · opacity · all",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Animate icons contextually",
+        "조작·구성": "Motion, CSS, no animation, opacity, all",
+        "코드 예": "no-animation.tsx"
+      },
+      "external": "https://jakub.kr/components/animating-icons",
+      "externalLabel": "아이콘 전용 데모"
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-make-text-crispy",
+      "title": "Make text crispy",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "antialiasing comparison",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Make text crispy",
+        "조작·구성": "antialiasing comparison",
+        "코드 예": "layout.tsx"
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-tabular-numbers",
+      "title": "Use tabular numbers",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "aligned/tabular numerals versus proportional",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Use tabular numbers",
+        "조작·구성": "aligned/tabular numerals versus proportional",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-interruptible-rotation",
+      "title": "Interruptible rotation",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "rotate repeatedly · CSS keyframe · CSS transition",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Interruptible rotation",
+        "조작·구성": "rotate repeatedly, CSS keyframe, CSS transition",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-interruptible-dropdown",
+      "title": "Interruptible dropdown",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "two menus · fast setting · interrupt before completion",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Interruptible dropdown",
+        "조작·구성": "two menus, fast setting, interrupt before completion",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-interruptible-ios",
+      "title": "iOS-style interruptible animation",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "replay while animation is running",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "iOS-style interruptible animation",
+        "조작·구성": "replay while animation is running",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-interruptible-toggle",
+      "title": "CSS transition vs keyframe toggle",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "toggle mid-animation",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "CSS transition vs keyframe toggle",
+        "조작·구성": "toggle mid-animation",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-staggered-enter",
+      "title": "Split and stagger entering elements",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "block · sections · individual title words",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Split and stagger entering elements",
+        "조작·구성": "block, sections, individual title words",
+        "코드 예": "staggered-enter.tsx, enter-animation.css"
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-subtle-exit",
+      "title": "Make exit animations subtle",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "animate · standard vs subtle exit",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Make exit animations subtle",
+        "조작·구성": "animate, standard vs subtle exit",
+        "코드 예": "exit-animation.tsx, subtle-exit-animation.tsx"
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-optical-alignment",
+      "title": "Align optically, not geometrically",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "button padding · play icon margin · SVG optical margin",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Align optically, not geometrically",
+        "조작·구성": "button padding, play icon margin, SVG optical margin",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-surface-shadows",
+      "title": "Use shadows instead of borders",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "shadow vs border · light and dark surfaces",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Use shadows instead of borders",
+        "조작·구성": "shadow vs border, light and dark surfaces",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "details-that-make-interfaces-feel-better-image-outline",
+      "title": "Add an outline to images",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      "description": "show border · light or dark mode",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "details-that-make-interfaces-feel-better",
+        "발행일": "2026-03-10",
+        "찾을 위치": "Add an outline to images",
+        "조작·구성": "show border, light or dark mode",
+        "코드 예": "image-outline.css"
+      }
+    },
+    {
+      "id": "less-is-more-tab-animation",
+      "title": "Animated vs unanimated tab switch",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/less-is-more",
+      "description": "Users · Visitors · Animated · Not animated",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "less-is-more",
+        "발행일": "2026-06-23",
+        "찾을 위치": "Animated vs unanimated tab switch",
+        "조작·구성": "Users, Visitors, Animated, Not animated",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "less-is-more-search-animation",
+      "title": "Subtle vs over-animated search fields",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/less-is-more",
+      "description": "two search inputs",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "less-is-more",
+        "발행일": "2026-06-23",
+        "찾을 위치": "Subtle vs over-animated search fields",
+        "조작·구성": "two search inputs",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "less-is-more-context-menu-animation",
+      "title": "Intentional vs all-animation context menus",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/less-is-more",
+      "description": "right-click · open vs close motion · hover transition",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "less-is-more",
+        "발행일": "2026-06-23",
+        "찾을 위치": "Intentional vs all-animation context menus",
+        "조작·구성": "right-click, open vs close motion, hover transition",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "drag-gesture-swipe-row",
+      "title": "iOS-inspired mail swipe actions",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "drag mail rows left or right",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "iOS-inspired mail swipe actions",
+        "조작·구성": "drag mail rows left or right",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "drag-gesture-axis",
+      "title": "Drag axis comparison",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "X axis · Y axis · both",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Drag axis comparison",
+        "조작·구성": "X axis, Y axis, both",
+        "코드 예": "drag-item.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-constraints",
+      "title": "Drag constraints",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "constraints on/off",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Drag constraints",
+        "조작·구성": "constraints on/off",
+        "코드 예": "drag-item.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-elasticity",
+      "title": "Drag elasticity",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "resistance slider",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Drag elasticity",
+        "조작·구성": "resistance slider",
+        "코드 예": "drag-item.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-momentum",
+      "title": "Drag momentum",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "momentum on/off",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Drag momentum",
+        "조작·구성": "momentum on/off",
+        "코드 예": "drag-item.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-snap-points",
+      "title": "Snap points",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "left/right return thresholds",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Snap points",
+        "조작·구성": "left/right return thresholds",
+        "코드 예": "drag-item.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-progressive-reveal",
+      "title": "Progressive reveal",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "44px and 88px thresholds",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Progressive reveal",
+        "조작·구성": "44px and 88px thresholds",
+        "코드 예": "drag-item.tsx, action-button.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-indicators",
+      "title": "Unread and reminder indicators",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "Unread · Reminder",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Unread and reminder indicators",
+        "조작·구성": "Unread, Reminder",
+        "코드 예": "drag-item.tsx"
+      }
+    },
+    {
+      "id": "drag-gesture-trash-button",
+      "title": "Clip-path trash button",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/drag-gesture",
+      "description": "changing icon and background by state",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "drag-gesture",
+        "발행일": "2026-01-27",
+        "찾을 위치": "Clip-path trash button",
+        "조작·구성": "changing icon and background by state",
+        "코드 예": "trash-button.tsx"
+      }
+    },
+    {
+      "id": "shared-layout-animations-single-element",
+      "title": "Single element",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/shared-layout-animations",
+      "description": "five tabs select circle position",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "shared-layout-animations",
+        "발행일": "2025-11-25",
+        "찾을 위치": "Single element",
+        "조작·구성": "five tabs select circle position",
+        "코드 예": "shared-layout-tabs.tsx, shared-layout-circle.tsx"
+      }
+    },
+    {
+      "id": "shared-layout-animations-multiple-elements",
+      "title": "Multiple elements",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/shared-layout-animations",
+      "description": "shared layout IDs · arrow enter/exit",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "shared-layout-animations",
+        "발행일": "2025-11-25",
+        "찾을 위치": "Multiple elements",
+        "조작·구성": "shared layout IDs, arrow enter/exit",
+        "코드 예": "multiple-layout-ids.tsx, arrow-presence.tsx"
+      }
+    },
+    {
+      "id": "shared-layout-animations-changing-values",
+      "title": "Changing values between states",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/shared-layout-animations",
+      "description": "tabs · position, size and radius",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "shared-layout-animations",
+        "발행일": "2025-11-25",
+        "찾을 위치": "Changing values between states",
+        "조작·구성": "tabs, position, size and radius",
+        "코드 예": "card-layout.tsx"
+      }
+    },
+    {
+      "id": "shared-layout-animations-card-lightbox",
+      "title": "Card-to-lightbox shared-layout demo",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/shared-layout-animations",
+      "description": "hover the card · fullscreen",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "shared-layout-animations",
+        "발행일": "2025-11-25",
+        "찾을 위치": "Card-to-lightbox shared-layout demo",
+        "조작·구성": "hover the card, fullscreen",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "motion-gestures-hover",
+      "title": "Hover",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "description": "hover-driven scale and animation",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "motion-gestures",
+        "발행일": "2025-10-20",
+        "찾을 위치": "Hover",
+        "조작·구성": "hover-driven scale and animation",
+        "코드 예": "hover.tsx"
+      }
+    },
+    {
+      "id": "motion-gestures-tap",
+      "title": "Tap",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "description": "press animation",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "motion-gestures",
+        "발행일": "2025-10-20",
+        "찾을 위치": "Tap",
+        "조작·구성": "press animation",
+        "코드 예": "tap.tsx"
+      }
+    },
+    {
+      "id": "motion-gestures-drag",
+      "title": "Drag",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "description": "draggable element",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "motion-gestures",
+        "발행일": "2025-10-20",
+        "찾을 위치": "Drag",
+        "조작·구성": "draggable element",
+        "코드 예": "drag.tsx"
+      }
+    },
+    {
+      "id": "motion-gestures-pan",
+      "title": "Pan",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "description": "Spring/Easing comparison",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "motion-gestures",
+        "발행일": "2025-10-20",
+        "찾을 위치": "Pan",
+        "조작·구성": "Spring/Easing comparison",
+        "코드 예": "pan.tsx"
+      }
+    },
+    {
+      "id": "motion-gestures-focus",
+      "title": "Focus",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "description": "Search input focus",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "motion-gestures",
+        "발행일": "2025-10-20",
+        "찾을 위치": "Focus",
+        "조작·구성": "Search input focus",
+        "코드 예": "focus.tsx"
+      }
+    },
+    {
+      "id": "motion-gestures-in-view",
+      "title": "In view",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/motion-gestures",
+      "description": "scroll or Up/Down controls",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "motion-gestures",
+        "발행일": "2025-10-20",
+        "찾을 위치": "In view",
+        "조작·구성": "scroll or Up/Down controls",
+        "코드 예": "in-view.tsx"
+      }
+    },
+    {
+      "id": "gradients-linear",
+      "title": "Linear gradients",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Linear gradients",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Linear gradients",
+        "조작·구성": "",
+        "코드 예": "linear-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-linear-direction",
+      "title": "Direction and angle",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Direction and angle",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Direction and angle",
+        "조작·구성": "",
+        "코드 예": "linear-gradient-angle.css"
+      }
+    },
+    {
+      "id": "gradients-linear-color-stops",
+      "title": "Color stops and hard stops",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Color stops and hard stops",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Color stops and hard stops",
+        "조작·구성": "",
+        "코드 예": "color-stops.css, hard-stop-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-linear-repeating",
+      "title": "Repeating linear gradients",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Repeating linear gradients",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Repeating linear gradients",
+        "조작·구성": "",
+        "코드 예": "repeating-linear-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-diamond",
+      "title": "Diamond gradient",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Diamond gradient",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Diamond gradient",
+        "조작·구성": "",
+        "코드 예": "diamond-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-radial",
+      "title": "Radial gradients",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Radial gradients",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Radial gradients",
+        "조작·구성": "",
+        "코드 예": "radial-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-radial-shapes",
+      "title": "Shapes",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Shapes",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Shapes",
+        "조작·구성": "",
+        "코드 예": "radial-shape.css"
+      }
+    },
+    {
+      "id": "gradients-radial-size",
+      "title": "Size keywords",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Size keywords",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Size keywords",
+        "조작·구성": "",
+        "코드 예": "radial-size.css"
+      }
+    },
+    {
+      "id": "gradients-radial-position",
+      "title": "Position",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Position",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Position",
+        "조작·구성": "",
+        "코드 예": "radial-position.css"
+      }
+    },
+    {
+      "id": "gradients-conic",
+      "title": "Conic gradients",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Conic gradients",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Conic gradients",
+        "조작·구성": "",
+        "코드 예": "conic-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-conic-angle",
+      "title": "Starting angle",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Starting angle",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Starting angle",
+        "조작·구성": "",
+        "코드 예": "conic-start-angle.css"
+      }
+    },
+    {
+      "id": "gradients-conic-position",
+      "title": "Center position",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Center position",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Center position",
+        "조작·구성": "",
+        "코드 예": "conic-position.css"
+      }
+    },
+    {
+      "id": "gradients-conic-hard-edges",
+      "title": "Hard edges",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Hard edges",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Hard edges",
+        "조작·구성": "",
+        "코드 예": "conic-hard-edges.css"
+      }
+    },
+    {
+      "id": "gradients-conic-repeating",
+      "title": "Repeating conic gradients",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "Repeating conic gradients",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Repeating conic gradients",
+        "조작·구성": "",
+        "코드 예": "repeating-conic-gradient.css"
+      }
+    },
+    {
+      "id": "gradients-color-interpolation",
+      "title": "Gradients and color spaces",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "linear · radial · conic · sRGB and OKLCH · angle and stops",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Gradients and color spaces",
+        "조작·구성": "linear, radial, conic, sRGB and OKLCH, angle and stops",
+        "코드 예": "oklch-gradient.css, tailwind-color-space.tsx"
+      }
+    },
+    {
+      "id": "gradients-color-hints",
+      "title": "Color hints",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "30% hint · 70% hint · multiple hints",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Color hints",
+        "조작·구성": "30% hint, 70% hint, multiple hints",
+        "코드 예": "color-stops-with-hint.css, color-stop-midpoint.css, color-hint.css"
+      }
+    },
+    {
+      "id": "gradients-layering",
+      "title": "Gradient layering",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/gradients",
+      "description": "CSS blend modes",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "gradients",
+        "발행일": "2025-10-16",
+        "찾을 위치": "Gradient layering",
+        "조작·구성": "CSS blend modes",
+        "코드 예": "layered-gradient.css"
+      }
+    },
+    {
+      "id": "oklch-colors-consistent-brightness",
+      "title": "Consistent brightness",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/oklch-colors",
+      "description": "lightness slider · four equal-lightness hue pairs · OKLCH vs HSL",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "oklch-colors",
+        "발행일": "2025-08-21",
+        "찾을 위치": "Consistent brightness",
+        "조작·구성": "lightness slider, four equal-lightness hue pairs, OKLCH vs HSL",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "oklch-colors-predictable-shades",
+      "title": "Predictable shades",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/oklch-colors",
+      "description": "OKLCH vs HSL blue shades",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "oklch-colors",
+        "발행일": "2025-08-21",
+        "찾을 위치": "Predictable shades",
+        "조작·구성": "OKLCH vs HSL blue shades",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "oklch-colors-gradient-interpolation",
+      "title": "Gradients",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/oklch-colors",
+      "description": "sRGB · OKLAB · OKLCH · circular hue interpolation",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "oklch-colors",
+        "발행일": "2025-08-21",
+        "찾을 위치": "Gradients",
+        "조작·구성": "sRGB, OKLAB, OKLCH, circular hue interpolation",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "oklch-colors-display-p3",
+      "title": "Color space support",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/components/oklch-colors",
+      "description": "sRGB vs Display-P3 swatches",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "oklch-colors",
+        "발행일": "2025-08-21",
+        "찾을 위치": "Color space support",
+        "조작·구성": "sRGB vs Display-P3 swatches",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "using-ai-as-a-design-engineer-generated-scenes",
+      "title": "ChatGPT-generated scenic image component",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/work/using-ai-as-a-design-engineer",
+      "description": "eight images · 1x label",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "using-ai-as-a-design-engineer",
+        "발행일": "2026-01-15",
+        "찾을 위치": "ChatGPT-generated scenic image component",
+        "조작·구성": "eight images, 1x label",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "the-era-of-personal-software-sleep-time-control",
+      "title": "Health app sleep-time control",
+      "group": "글 속 예제",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/the-era-of-personal-software",
+      "description": "timestamps · slider · select",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "글": "the-era-of-personal-software",
+        "발행일": "2026-11-02",
+        "찾을 위치": "Health app sleep-time control",
+        "조작·구성": "timestamps, slider, select",
+        "코드 예": ""
+      }
+    },
+    {
+      "id": "notes-nov-7-2026-command-menu",
+      "title": "Search posts and projects command menu",
+      "group": "Notes",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/notes",
+      "description": "Nov 7, 2026",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "발행일": "2026-11-07",
+        "찾을 위치": "Nov 7, 2026"
+      }
+    },
+    {
+      "id": "notes-may-27-2026-syntax-themes",
+      "title": "Code block syntax highlighting themes",
+      "group": "Notes",
+      "kind": "reference",
+      "url": "https://jakub.kr/writing/notes",
+      "description": "May 27, 2026",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "발행일": "2026-05-27",
+        "찾을 위치": "May 27, 2026"
+      }
+    },
+    {
+      "id": "skill-upskill",
+      "title": "/upskill",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/upskill/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/upskill"
+      }
+    },
+    {
+      "id": "skill-afk",
+      "title": "/afk",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/afk/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/afk"
+      }
+    },
+    {
+      "id": "skill-state-machine",
+      "title": "/state-machine",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/state-machine/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/state-machine"
+      }
+    },
+    {
+      "id": "skill-break",
+      "title": "/break",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/break/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/break"
+      }
+    },
+    {
+      "id": "skill-explain-interface",
+      "title": "/explain-interface",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/explain-interface/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/explain-interface"
+      }
+    },
+    {
+      "id": "skill-variant",
+      "title": "/variant",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/variant/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/variant"
+      }
+    },
+    {
+      "id": "skill-better-interface",
+      "title": "/better-interface",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-interface/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-interface"
+      }
+    },
+    {
+      "id": "skill-better-ui",
+      "title": "/better-ui",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-ui/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-ui"
+      }
+    },
+    {
+      "id": "skill-better-typography",
+      "title": "/better-typography",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-typography/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-typography"
+      }
+    },
+    {
+      "id": "skill-better-colors",
+      "title": "/better-colors",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-colors/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-colors"
+      }
+    },
+    {
+      "id": "skill-better-accessibility",
+      "title": "/better-accessibility",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-accessibility/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-accessibility"
+      }
+    },
+    {
+      "id": "skill-better-layout",
+      "title": "/better-layout",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-layout/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-layout"
+      }
+    },
+    {
+      "id": "skill-better-writing",
+      "title": "/better-writing",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-writing/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-writing"
+      }
+    },
+    {
+      "id": "skill-interface-review",
+      "title": "/interface-review",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/interface-review/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/interface-review"
+      }
+    },
+    {
+      "id": "skill-better-motion",
+      "title": "/better-motion",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/skills/blob/main/skills/better-motion/SKILL.md",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/better-motion/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/better-motion"
+      }
+    },
+    {
+      "id": "skill-build-design",
+      "title": "/build-design",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/skills/blob/main/skills/build-design/SKILL.md",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/skills/blob/main/skills/build-design/SKILL.md",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/build-design"
+      }
+    },
+    {
+      "id": "skill-make-interfaces-feel-better",
+      "title": "/make-interfaces-feel-better",
+      "group": "Skills",
+      "kind": "guide",
+      "url": "https://jakub.kr/skills",
+      "description": "제작자의 스킬과 시연 위치입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "external": "https://github.com/jakubkrehel/make-interfaces-feel-better",
+      "externalLabel": "스킬 원본",
+      "fields": {
+        "찾을 위치": "/make-interfaces-feel-better"
+      }
+    },
+    {
+      "id": "outtrue-no-raw-values",
+      "title": "no-raw-values",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-raw-values",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-layout-only-classname",
+      "title": "layout-only-classname",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "layout-only-classname",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-one-way-imports",
+      "title": "one-way-imports",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "one-way-imports",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-rebuilt-primitives",
+      "title": "no-rebuilt-primitives",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-rebuilt-primitives",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-duplicate-primitives",
+      "title": "no-duplicate-primitives",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-duplicate-primitives",
+        "표시 위치": "저장소 규칙"
+      }
+    },
+    {
+      "id": "outtrue-wrapped-libraries",
+      "title": "wrapped-libraries",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "wrapped-libraries",
+        "표시 위치": "저장소 규칙"
+      }
+    },
+    {
+      "id": "outtrue-index-in-sync",
+      "title": "index-in-sync",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "index-in-sync",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-complete-composition",
+      "title": "complete-composition",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "complete-composition",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-closed-variants",
+      "title": "closed-variants",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "closed-variants",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-semantic-tokens-only",
+      "title": "semantic-tokens-only",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "semantic-tokens-only",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-deprecated",
+      "title": "no-deprecated",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-deprecated",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-primitive-naming",
+      "title": "primitive-naming",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "primitive-naming",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-boolean-variants",
+      "title": "no-boolean-variants",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-boolean-variants",
+        "표시 위치": "저장소 규칙"
+      }
+    },
+    {
+      "id": "outtrue-no-theme-overrides",
+      "title": "no-theme-overrides",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-theme-overrides",
+        "표시 위치": "저장소 규칙"
+      }
+    },
+    {
+      "id": "outtrue-prefer-shorthand",
+      "title": "prefer-shorthand",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "prefer-shorthand",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-template-classname",
+      "title": "no-template-classname",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://github.com/jakubkrehel/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-template-classname",
+        "표시 위치": "저장소 규칙"
+      }
+    },
+    {
+      "id": "outtrue-icon-button-label",
+      "title": "icon-button-label",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "icon-button-label",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-cross-surface-imports",
+      "title": "no-cross-surface-imports",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-cross-surface-imports",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-reach-in-selectors",
+      "title": "no-reach-in-selectors",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-reach-in-selectors",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-known-tokens",
+      "title": "known-tokens",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "known-tokens",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-classname-passthrough",
+      "title": "classname-passthrough",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "classname-passthrough",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-important",
+      "title": "no-important",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-important",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-no-inline-style",
+      "title": "no-inline-style",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "no-inline-style",
+        "표시 위치": "공개 시연"
+      }
+    },
+    {
+      "id": "outtrue-single-export-default",
+      "title": "single-export-default",
+      "group": "Outtrue",
+      "kind": "guide",
+      "url": "https://jakub.kr/outtrue",
+      "description": "디자인 시스템 린트 규칙과 제작자 예제입니다.",
+      "access": "link",
+      "linkLabel": "원본 열기",
+      "fields": {
+        "찾을 위치": "single-export-default",
+        "표시 위치": "공개 시연"
+      }
+    }
+  ]
+}

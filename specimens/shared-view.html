@@ -1,0 +1,26 @@
+<style>
+  :root { --paper: #eae2d6; --ink: #47382e; }
+  .view { width: min(100%, 245px); display: flex; align-items: center; gap: 12px; padding: 9px; background: #f8f5ef; border: 1px solid #c4b9a5; border-radius: 5px; }
+  .cover { flex: none; width: 38px; height: 47px; background: repeating-linear-gradient(-30deg,#a85139 0 7px,#e4aa69 8px 15px); border: 1px solid #704a32; }
+  .view.expanded .cover { width: 75px; height: 70px; }
+  .view strong { font: 18px Georgia, serif; } .view small { display: block; margin-top: 4px; }
+  ::view-transition-group(*) { animation-duration: 380ms; }
+</style>
+<div class="study"><div class="view" data-part="view"><i class="cover" data-part="cover"></i><div><strong>Field guide</strong><small>List</small></div></div>
+  <div class="controls"><select data-preset="" aria-label="Transition"><option value="shared">Shared element</option><option value="page">Page transition</option></select><button>Open details</button></div>
+</div>
+<script>
+  const view = document.querySelector(".view"), cover = document.querySelector(".cover"), trigger = document.querySelector("button");
+  trigger.onclick = async () => {
+    if (trigger.getAttribute("aria-disabled") === "true") return;
+    function swap() {
+      const expanded = view.classList.toggle("expanded");
+      view.querySelector("small").textContent = expanded ? "Hardcover · 128 pages" : "List";
+      trigger.textContent = expanded ? "Back to list" : "Open details";
+    }
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { swap(); return; }
+    cover.style.viewTransitionName = document.querySelector("select").value === "shared" ? "book-cover" : "none";
+    trigger.setAttribute("aria-disabled", "true");
+    try { await document.startViewTransition(swap).finished; } finally { trigger.removeAttribute("aria-disabled"); }
+  };
+</script>

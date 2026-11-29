@@ -1,0 +1,185 @@
+[
+  {
+    "id": "bento-grid",
+    "name": "Bento grid",
+    "ko": "반응형 벤토 그리드",
+    "intent": "같은 네 칸을 균등 카드와 강조 그리드로 바꿔 본다.",
+    "parts": [
+      [
+        "container",
+        "컨테이너",
+        "가용 폭을 정해 같은 예제를 다른 너비로 시험한다."
+      ],
+      [
+        "grid",
+        "그리드",
+        "열 수와 강조 칸의 span을 소유한다."
+      ]
+    ],
+    "states": [
+      "Bento → 첫 칸 강조",
+      "Card layout → 균등 칸",
+      "폭 축소 → 190px 이하에서 2열"
+    ],
+    "check": "콘텐츠를 읽는 DOM 순서는 유지한다. 열 배치가 바뀌어도 중요한 항목은 첫 번째로 남는다.",
+    "use": "CSS 컨테이너 쿼리를 카드 묶음의 실제 가용 폭에 맞춘다. 콘텐츠 길이로 최소 높이를 확인한다.",
+    "tags": [
+      "bento",
+      "grid",
+      "card",
+      "layout",
+      "responsive",
+      "벤토",
+      "반응형",
+      "카드",
+      "그리드",
+      "컨테이너"
+    ],
+    "sources": [
+      "video-ui",
+      "astryx"
+    ],
+    "related": [
+      "page-shell",
+      "spacing-rhythm"
+    ]
+  },
+  {
+    "id": "page-shell",
+    "name": "Page shell",
+    "ko": "페이지 골격",
+    "intent": "같은 내용 블록을 나란히 놓거나, 탐색과 본문 또는 첫 화면으로 구성한다.",
+    "parts": [
+      [
+        "viewport",
+        "스크롤 영역",
+        "작은 스크롤 뷰 안에서 페이지 구조를 시험한다."
+      ],
+      [
+        "header",
+        "머리글",
+        "Sticky 모드에서 영역 상단에 붙는다."
+      ],
+      [
+        "layout",
+        "본문 배치",
+        "선택한 방식에 따라 블록의 너비와 순서를 표현한다."
+      ]
+    ],
+    "states": [
+      "Split → 두 열",
+      "Sidebar → 탐색 열과 본문",
+      "Hero → 앞쪽 강조",
+      "Sticky → 내부 스크롤에도 머리글 유지"
+    ],
+    "check": "스크롤 영역에 포커스를 두고 방향키로 움직인다. Sticky 기준은 이 예제의 내부 스크롤 컨테이너다.",
+    "use": "작은 화면 모델에서 구조를 고른 뒤 실제 내비게이션과 헤딩을 제품 문서의 의미에 맞게 연결한다.",
+    "tags": [
+      "split",
+      "sidebar",
+      "hero",
+      "section",
+      "sticky",
+      "header",
+      "layout",
+      "분할",
+      "사이드바",
+      "히어로",
+      "고정헤더",
+      "레이아웃"
+    ],
+    "sources": [
+      "video-ui",
+      "beautiful"
+    ],
+    "related": [
+      "bento-grid",
+      "pinned-scene"
+    ]
+  },
+  {
+    "id": "snap-rail",
+    "name": "Snap carousel",
+    "ko": "스크롤 스냅 캐러셀",
+    "intent": "가로로 넘긴 뒤 카드 시작점에 맞춰 정지한다.",
+    "parts": [
+      [
+        "rail",
+        "가로 레일",
+        "넘침과 스냅 축을 소유한다."
+      ],
+      [
+        "slide",
+        "카드",
+        "각 카드의 시작점을 정착 위치로 제공한다."
+      ]
+    ],
+    "states": [
+      "첫 칸 → 다음·이전 또는 직접 스크롤",
+      "마지막 칸 → 다음 버튼 비활성"
+    ],
+    "check": "버튼과 터치 스크롤을 함께 지원한다. 모션 감소 설정에서는 버튼 이동이 즉시 적용된다.",
+    "use": "간격과 카드 폭을 함께 조절하고 이동 계산에 같은 간격을 사용한다. 수직 입력과 연동할 때는 고정 장면 표본을 비교한다.",
+    "tags": [
+      "carousel",
+      "scroll",
+      "snap",
+      "horizontal",
+      "가로",
+      "스크롤",
+      "스냅",
+      "캐러셀"
+    ],
+    "sources": [
+      "video-ui",
+      "video-motion"
+    ],
+    "related": [
+      "pinned-scene",
+      "bento-grid"
+    ]
+  },
+  {
+    "id": "spacing-rhythm",
+    "name": "Spacing rhythm",
+    "ko": "간격 스케일",
+    "intent": "하나의 기본 단위로 목록의 안쪽과 바깥쪽 간격을 맞춘다.",
+    "parts": [
+      [
+        "stack",
+        "세 줄 묶음",
+        "같은 두 단위 값을 줄 간격과 안쪽 여백에 적용한다."
+      ],
+      [
+        "unit",
+        "기본 단위",
+        "2…12px에서 스케일 전체를 변경한다."
+      ]
+    ],
+    "states": [
+      "단위 조절 → 간격 변경",
+      "1·2·3·4·6·8배 → CSS 변수"
+    ],
+    "check": "조밀한 레이아웃에서는 줄 사이 간격과 실제 입력 타깃 크기를 각각 확인한다.",
+    "use": "CSS 스케일을 가져와 컴포넌트의 padding과 gap 용도에 배정한다.",
+    "tags": [
+      "spacing",
+      "space",
+      "gap",
+      "padding",
+      "rhythm",
+      "여백",
+      "간격",
+      "리듬",
+      "토큰"
+    ],
+    "sources": [
+      "tokens",
+      "astryx"
+    ],
+    "related": [
+      "type-scale",
+      "bento-grid"
+    ]
+  }
+]

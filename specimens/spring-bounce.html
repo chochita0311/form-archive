@@ -1,0 +1,29 @@
+<style>
+  :root { --paper: #dee5c5; --ink: #384331; }
+  .track { width: min(100%, 250px); height: 75px; border-bottom: 1px solid #899674; position: relative; }
+  .ball { position: absolute; left: calc(50% - 14px); bottom: 0; width: 28px; height: 28px; border-radius: 50%; background: #53603b; }
+</style>
+<div class="study"><div class="track" data-part="track"><i class="ball" data-part="mass"></i></div><div class="controls"><select data-preset="" aria-label="Motion model"><option>Spring</option><option>Bounce</option></select><button>Play</button></div></div>
+<script>
+  const ball = document.querySelector(".ball");
+  function play() {
+    for (const animation of ball.getAnimations()) animation.cancel();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const spring = document.querySelector("select").value === "Spring";
+    let y = 43, velocity = 0;
+    const frames = [];
+    const dt = 1/120;
+    for (let n = 0; n <= 200; n++) {
+      const t = n * dt;
+      // Unit-mass damped oscillator; bounce instead integrates gravity and loses energy at the floor.
+      if (spring) frames.push({ transform: "translateX(" + (-80*Math.exp(-4.5*t)*Math.cos(13*t)) + "px)" });
+      else {
+        frames.push({ transform: "translateY(" + -y + "px)" });
+        velocity -= 500 * dt; y += velocity * dt;
+        if (y < 0) { y = 0; velocity = -velocity * .54; }
+      }
+    }
+    ball.animate(frames, {duration:200*dt*1000, easing:"linear"});
+  }
+  document.querySelector("button").onclick = play; document.querySelector("select").onchange = play;
+</script>

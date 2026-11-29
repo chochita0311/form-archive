@@ -1,0 +1,743 @@
+{
+  "title": "Framer",
+  "source": "https://www.framer.com/",
+  "url": "https://www.framer.com/",
+  "license": null,
+  "version": "2026-11-29",
+  "coverage": {
+    "scope": "공개 탐색 분류와 확인한 개별 예시",
+    "access": "개별 화면·판매 자산은 원본에서 열립니다."
+  },
+  "records": [
+    {
+      "id": "framer-templates",
+      "title": "Templates",
+      "kind": "reference",
+      "group": "마켓플레이스",
+      "url": "https://www.framer.com/marketplace/templates/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-components",
+      "title": "Components",
+      "kind": "reference",
+      "group": "마켓플레이스",
+      "url": "https://www.framer.com/marketplace/components/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-plugins",
+      "title": "Plugins",
+      "kind": "reference",
+      "group": "마켓플레이스",
+      "url": "https://www.framer.com/marketplace/plugins/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-vectors",
+      "title": "Vectors",
+      "kind": "reference",
+      "group": "마켓플레이스",
+      "url": "https://www.framer.com/marketplace/vectors/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-portfolio",
+      "title": "Portfolio",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/portfolio/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-software",
+      "title": "Software",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/software/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-agency",
+      "title": "Agency",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/agency/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-ecommerce",
+      "title": "Ecommerce",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/ecommerce/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-professional-services",
+      "title": "Services",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/professional-services/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-health",
+      "title": "Health",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/health/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-publishing",
+      "title": "Publishing",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/publishing/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-real-estate",
+      "title": "Real Estate",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/real-estate/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-hospitality",
+      "title": "Hospitality",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/hospitality/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-events",
+      "title": "Events",
+      "kind": "reference",
+      "group": "템플릿 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/events/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-agents",
+      "title": "Agents",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/agents/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-ai",
+      "title": "AI",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/ai/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-apps",
+      "title": "Apps",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/apps/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-architecture",
+      "title": "Architecture",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/architecture/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-artists",
+      "title": "Artists",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/artists/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-beauty",
+      "title": "Beauty",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/beauty/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-blogs",
+      "title": "Blogs",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/blogs/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-conferences",
+      "title": "Conferences",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/conferences/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-construction",
+      "title": "Construction",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/construction/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-consulting",
+      "title": "Consulting",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/consulting/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-design",
+      "title": "Design",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/design/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-designers",
+      "title": "Designers",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/designers/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-digital",
+      "title": "Digital",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/digital/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-education",
+      "title": "Education",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/education/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-entertainment",
+      "title": "Entertainment",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/entertainment/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-fashion",
+      "title": "Fashion",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/fashion/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-fintech",
+      "title": "Fintech",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/fintech/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-fitness",
+      "title": "Fitness",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/fitness/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-food",
+      "title": "Food",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/food/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-furniture",
+      "title": "Furniture",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/furniture/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-home-services",
+      "title": "Home",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/home-services/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-hotels",
+      "title": "Hotels",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/hotels/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-legal",
+      "title": "Legal",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/legal/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-listings",
+      "title": "Listings",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/listings/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-magazines",
+      "title": "Magazines",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/magazines/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-management",
+      "title": "Management",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/management/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-marketing",
+      "title": "Marketing",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/marketing/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-medical",
+      "title": "Medical",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/medical/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-music",
+      "title": "Music",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/music/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-news",
+      "title": "News",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/news/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-photography",
+      "title": "Photography",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/photography/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-restaurants",
+      "title": "Restaurants",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/restaurants/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-resume",
+      "title": "Resume",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/resume/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-saas",
+      "title": "SaaS",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/saas/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-sports",
+      "title": "Sports",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/sports/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-therapy",
+      "title": "Therapy",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/therapy/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-travel",
+      "title": "Travel",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/travel/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-web-design",
+      "title": "Web",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/web-design/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-weddings",
+      "title": "Weddings",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/weddings/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-template-wellness",
+      "title": "Wellness",
+      "kind": "reference",
+      "group": "템플릿 세부 분류",
+      "url": "https://www.framer.com/marketplace/templates/categories/wellness/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-accordions",
+      "title": "Accordions",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/accordions/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-backgrounds",
+      "title": "Backgrounds",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/backgrounds/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-buttons",
+      "title": "Buttons",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/buttons/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-cards",
+      "title": "Cards",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/cards/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-carousels",
+      "title": "Carousels",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/carousels/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-charts",
+      "title": "Charts",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/charts/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-cursors",
+      "title": "Cursors",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/cursors/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-effects",
+      "title": "Effects",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/effects/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-forms",
+      "title": "Forms",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/forms/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-galleries",
+      "title": "Galleries",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/galleries/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-interactive",
+      "title": "Interactive",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/interactive/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-loaders",
+      "title": "Loaders",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/loaders/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-maps",
+      "title": "Maps",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/maps/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-navigation",
+      "title": "Navigation",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/navigation/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-players",
+      "title": "Players",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/players/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-sections",
+      "title": "Sections",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/sections/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-component-text",
+      "title": "Text",
+      "kind": "reference",
+      "group": "컴포넌트 분류",
+      "url": "https://www.framer.com/marketplace/components/categories/text/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-asher-vale",
+      "title": "Asher Vale",
+      "kind": "reference",
+      "group": "개별 예시",
+      "url": "https://www.framer.com/marketplace/templates/asher-vale/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    },
+    {
+      "id": "framer-mochi",
+      "title": "Mochi",
+      "kind": "reference",
+      "group": "개별 예시",
+      "url": "https://www.framer.com/marketplace/components/mochi/",
+      "access": "link",
+      "linkLabel": "원본에서 열기",
+      "implementations": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<style>
+  :root { --paper: #e0e8ef; --ink: #263b49; }
+  .scroll { height: 106px; width: min(100%, 264px); overflow-y: auto; border: 1px solid #91a6b5; border-radius: 6px; background: #f4f6f5; }
+  .lead { height: 65px; display: grid; place-items: center; color: #405567; font: italic 26px Georgia, serif; }
+  .set { display:grid; gap:5px; padding: 8px; }
+  .set div { padding: 6px 9px; background: #bccfda; border-radius: 3px; font-size: 13px; }
+  .set.show div { animation: enter 400ms ease-out backwards; animation-delay: calc(var(--i) * 120ms); }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+</style>
+<div class="study"><div class="scroll" data-part="viewport" tabindex="0" aria-label="Scroll the list to reveal items in sequence"><div class="lead">Contents</div><div class="set" data-part="items"><div style="--i:0">Paper</div><div style="--i:1">Ink</div><div style="--i:2">Binding</div></div></div><button>Replay reveal</button></div>
+<script>
+  const viewport = document.querySelector(".scroll"), list = document.querySelector(".set");
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) list.classList.toggle("show", entry.intersectionRatio >= .55);
+  }, {root:viewport, threshold:[.55]});
+  observer.observe(list);
+  document.querySelector("button").onclick = () => {
+    list.classList.remove("show");
+    viewport.scrollTop = viewport.scrollHeight;
+    void list.offsetWidth;
+    list.classList.add("show");
+  };
+</script>

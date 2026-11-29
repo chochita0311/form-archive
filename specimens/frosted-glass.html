@@ -1,0 +1,16 @@
+<style>
+  :root { --paper: #dcc3ce; --ink: #392a37; }
+  .glass-scene { display: grid; place-items: center; width: min(100%, 260px); height: 110px; border-radius: 5px; background: radial-gradient(circle at 24% 50%, #cb563a 0 22%,transparent 23%), repeating-linear-gradient(50deg, #61456a 0 14px,#cfb0de 15px 34px); }
+  .glass { width: 64%; padding: 16px 0; text-align: center; border: 1px solid #fff9; border-radius: 8px; background: #ffffffad; backdrop-filter: blur(var(--blur, 7px)); -webkit-backdrop-filter: blur(var(--blur, 7px)); color: #261e2d; font: italic 26px Georgia, serif; }
+</style>
+<div class="study"><div class="glass-scene" data-part="backdrop"><div class="glass" data-part="glass">Frosted.</div></div><label class="controls">Blur <input type="range" min="0" max="18" value="7"><output>7px</output></label><pre data-export hidden></pre></div>
+<script>
+  function render() {
+    const blur = document.querySelector("input").value + "px";
+    document.querySelector(".glass").style.setProperty("--blur", blur);
+    document.querySelector("output").textContent = blur;
+    document.querySelector("[data-export]").textContent = "background: #ffffffad;\nbackdrop-filter: blur(" + blur + ");";
+  }
+  document.querySelector("input").oninput = render;
+  render();
+</script>

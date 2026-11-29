@@ -1,0 +1,13 @@
+<style>
+  :root { --paper: #dde2ee; --ink: #242d43; }
+  .launch { background: #323c58; color: white; padding: 12px 19px; }
+  .scrim { position: fixed; inset: 0; background: #141a2855; }
+  .panel { position: fixed; z-index: 1; background: #f9f9f2; padding: 18px; box-shadow: 0 10px 32px #1112; }
+  .panel h2, .panel p { margin: 0 0 10px; }
+  .panel h2 { font-size: 1.25rem; }
+  .panel p { font-size: .88rem; }
+  .panel.dialog { left: 50%; top: 50%; width: min(90%, 300px); transform: translate(-50%, -50%); border-radius: 9px; }
+  .panel.drawer { right: 0; top: 0; bottom: 0; width: min(83%, 290px); animation: arrive 220ms ease-out; }
+  @keyframes arrive { from { transform: translateX(100%); } }
+</style>
+<div id="root"></div>

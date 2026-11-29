@@ -1,0 +1,22 @@
+<style>
+  :root { --paper: #e1dccc; --ink: #3c382c; }
+  .number { font: 52px/1 Georgia, serif; font-variant-numeric: tabular-nums; letter-spacing: -.055em; }
+</style>
+<div class="study"><strong class="number" data-part="number" aria-hidden="true">1,248</strong><div class="controls" data-part="controls"><label>Target <select><option>1248</option><option>9650</option><option>42</option></select></label><button>Count again</button></div><output role="status">Target 1,248</output></div>
+<script>
+  const number = document.querySelector(".number"), formatter = new Intl.NumberFormat("en-US");
+  let frame;
+  function play() {
+    cancelAnimationFrame(frame);
+    const target = Number(document.querySelector("select").value);
+    document.querySelector("output").textContent = "Target " + formatter.format(target);
+    const start = performance.now(), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function tick(now) {
+      const p = reduced ? 1 : Math.min(1, (now-start)/850);
+      number.textContent = formatter.format(Math.round(target * (1-(1-p)**3)));
+      if (p < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  document.querySelector("button").onclick = play; document.querySelector("select").onchange = play;
+</script>

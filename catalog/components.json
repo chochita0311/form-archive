@@ -1,0 +1,334 @@
+[
+  {
+    "id": "press-button",
+    "name": "Press button",
+    "ko": "눌림 버튼",
+    "intent": "눌림과 처리 중 상태를 손끝과 문구로 구분한다.",
+    "parts": [
+      [
+        "button",
+        "버튼",
+        "버튼이 눌린 깊이와 다시 실행할 수 있는 시점을 표현한다."
+      ],
+      [
+        "status",
+        "결과 안내",
+        "현재 처리 상태를 포커스 이동 없이 읽어 준다."
+      ],
+      [
+        "variant",
+        "강조 방식",
+        "같은 버튼을 채움, 윤곽, 약한 강조로 비교한다."
+      ]
+    ],
+    "states": [
+      "준비 → 포인터를 올리면 2px 상승",
+      "누름 → 그림자 깊이 감소",
+      "실행 → 650ms 대기 → 완료 → 다시 저장",
+      "스타일 선택 → 같은 동작의 세 가지 강조 방식 비교"
+    ],
+    "check": "Space와 Enter를 사용한다. 처리 중에는 포커스를 유지하고 중복 호출을 무시한다.",
+    "use": "실제 저장 함수에 연결할 때 요청의 성공·실패 시점으로 예제 타이머를 교체한다.",
+    "tags": [
+      "button",
+      "버튼",
+      "hover",
+      "active",
+      "pending",
+      "저장",
+      "호버",
+      "CTA",
+      "눌림",
+      "변경 저장",
+      "다시 저장"
+    ],
+    "sources": [
+      "astryx",
+      "taste",
+      "video-ui"
+    ],
+    "related": [
+      "loading-states",
+      "morph-icon"
+    ]
+  },
+  {
+    "id": "dialog-drawer",
+    "name": "Dialog / Drawer",
+    "ko": "모달과 드로어",
+    "intent": "같은 설정을 가운데 창과 오른쪽 패널에서 열어 본다.",
+    "parts": [
+      [
+        "trigger",
+        "열기 버튼",
+        "창을 열고 닫은 뒤 포커스를 돌려받는다."
+      ],
+      [
+        "overlay",
+        "배경막",
+        "창이 열려 있는 동안 배경 입력을 막는다."
+      ],
+      [
+        "panel",
+        "내용 패널",
+        "제목·설명·닫기 버튼을 묶는다."
+      ]
+    ],
+    "states": [
+      "위치 선택 → 설정 열기",
+      "열림 → Tab 순환",
+      "Escape·바깥 클릭·닫기 → 원래 버튼"
+    ],
+    "check": "Radix의 모달 모드를 사용한다. 키보드 순환과 포커스 복귀를 확인한다.",
+    "use": "같은 Radix 프리미티브에 배치를 바꾼 예제다. 손가락으로 끌어 닫는 기능이 필요하면 Vaul의 제스처 동작을 비교한다.",
+    "tags": [
+      "dialog",
+      "modal",
+      "drawer",
+      "sheet",
+      "모달",
+      "대화상자",
+      "드로어",
+      "시트",
+      "패널"
+    ],
+    "sources": [
+      "radix",
+      "vaul",
+      "apg",
+      "video-ui"
+    ],
+    "related": [
+      "command-menu",
+      "sort-popover"
+    ],
+    "packages": [
+      "@radix-ui/react-dialog"
+    ]
+  },
+  {
+    "id": "command-menu",
+    "name": "Command menu",
+    "ko": "명령 팔레트",
+    "intent": "키보드로 명령을 찾고 현재 선택을 실행한다.",
+    "parts": [
+      [
+        "trigger",
+        "열기 버튼",
+        "명령 목록을 열고 선택이나 취소 뒤 포커스를 되찾는다."
+      ],
+      [
+        "input",
+        "검색 입력",
+        "입력값을 cmdk의 필터에 전달한다."
+      ],
+      [
+        "results",
+        "명령 목록",
+        "일치 항목과 빈 결과를 나타낸다."
+      ],
+      [
+        "selection",
+        "선택 결과",
+        "실행한 예제 명령을 표시한다."
+      ]
+    ],
+    "states": [
+      "열기 → 검색 입력으로 포커스",
+      "검색 → 일치 항목 또는 빈 결과",
+      "방향키 → Enter → 결과 표시·닫힘",
+      "Escape → 취소·닫힘"
+    ],
+    "check": "입력 칸에서 방향키와 Enter를 사용한다. 빈 검색 결과에서 보이지 않는 항목을 실행하지 않아야 한다.",
+    "use": "원하는 명령의 onSelect를 연결한다. 각 Command.Item의 고유한 value를 유지한다.",
+    "tags": [
+      "command",
+      "search",
+      "명령",
+      "검색",
+      "팔레트",
+      "키보드",
+      "cmdk",
+      "빈결과"
+    ],
+    "sources": [
+      "cmdk",
+      "pick-ui"
+    ],
+    "related": [
+      "sort-popover",
+      "dialog-drawer"
+    ],
+    "packages": [
+      "cmdk"
+    ]
+  },
+  {
+    "id": "tab-strip",
+    "name": "Tab strip",
+    "ko": "탭",
+    "intent": "같은 공간에서 인쇄 사양의 한 범주를 선택한다.",
+    "parts": [
+      [
+        "tabs",
+        "탭 목록",
+        "선택된 탭만 일반 Tab 순서에 둔다."
+      ],
+      [
+        "panel",
+        "내용 패널",
+        "각 탭과 연결된 내용 한 개를 표시한다."
+      ]
+    ],
+    "states": [
+      "잉크 → 용지 → 제본",
+      "양끝에서 방향키 순환",
+      "Home·End → 첫·마지막 탭"
+    ],
+    "check": "tab과 tabpanel의 ID 연결을 유지한다. 방향키는 같은 그룹 안에서만 동작한다.",
+    "use": "세 범주의 이름·콘텐츠를 교체한다. 느리게 불러오는 패널은 수동 활성화도 검토한다.",
+    "tags": [
+      "tab",
+      "tabs",
+      "탭",
+      "navigation",
+      "키보드"
+    ],
+    "sources": [
+      "apg",
+      "video-ui"
+    ],
+    "related": [
+      "accordion-stack",
+      "command-menu"
+    ]
+  },
+  {
+    "id": "accordion-stack",
+    "name": "Accordion",
+    "ko": "아코디언",
+    "intent": "한 항목을 열어 읽고 다른 항목으로 옮겨 간다.",
+    "parts": [
+      [
+        "group",
+        "공통 그룹",
+        "같은 name을 가진 details를 묶는다."
+      ],
+      [
+        "trigger",
+        "제목 행",
+        "summary가 열기와 닫기를 담당한다."
+      ],
+      [
+        "answer",
+        "내용",
+        "열린 항목에 속한 본문이다."
+      ]
+    ],
+    "states": [
+      "첫 항목 열림 → 다른 항목 열기 → 이전 항목 닫힘",
+      "열린 항목 다시 누름 → 모두 닫힘"
+    ],
+    "check": "네이티브 summary에서 Enter·Space가 동작한다. 항목명과 내용은 하나의 details 안에 둔다.",
+    "use": "각 항목을 details와 summary로 추가하고 같은 단일 선택 그룹의 name을 공유한다.",
+    "tags": [
+      "accordion",
+      "아코디언",
+      "disclosure",
+      "FAQ",
+      "접기",
+      "펼치기"
+    ],
+    "sources": [
+      "shadcn",
+      "video-ui"
+    ],
+    "related": [
+      "tab-strip",
+      "focus-tooltip"
+    ]
+  },
+  {
+    "id": "sort-popover",
+    "name": "Sort dropdown",
+    "ko": "정렬 드롭다운",
+    "intent": "정렬 기준을 바꾸고 적용된 순서를 확인한다.",
+    "parts": [
+      [
+        "trigger",
+        "현재 기준",
+        "열기 버튼에 적용된 정렬 기준을 표시한다."
+      ],
+      [
+        "options",
+        "선택 목록",
+        "서로 배타적인 라디오 선택지를 담는다."
+      ]
+    ],
+    "states": [
+      "열기 → 현재 옵션에 포커스",
+      "새 기준 선택 → 목록 재정렬·닫기",
+      "Escape 또는 바깥 클릭 → 취소"
+    ],
+    "check": "기본 radio 그룹의 방향키 선택을 보존한다. 선택을 확정하면 트리거에 포커스를 복귀한다.",
+    "use": "여기서는 두 개의 고정 순서를 사용한다. 실제 데이터의 정렬기와 popover 배치에 연결한다.",
+    "tags": [
+      "dropdown",
+      "popover",
+      "select",
+      "드롭다운",
+      "정렬",
+      "메뉴",
+      "선택"
+    ],
+    "sources": [
+      "base-ui",
+      "video-ui"
+    ],
+    "related": [
+      "command-menu",
+      "tab-strip"
+    ]
+  },
+  {
+    "id": "focus-tooltip",
+    "name": "Focus tooltip",
+    "ko": "도움말 툴팁",
+    "intent": "기호 하나가 설명하는 제본 용어를 필요할 때 읽는다.",
+    "parts": [
+      [
+        "trigger",
+        "도움말 버튼",
+        "포커스·터치로 도움말을 연다."
+      ],
+      [
+        "hint",
+        "설명",
+        "aria-describedby로 트리거와 연결한다."
+      ]
+    ],
+    "states": [
+      "포인터 진입 또는 포커스 → 열림",
+      "설명 위로 이동 → 유지",
+      "Escape → 닫힘"
+    ],
+    "check": "보충 설명에는 포커스 가능한 컨트롤을 넣지 않는다. 트리거 자체에 읽을 수 있는 이름을 둔다.",
+    "use": "설명과 aria-describedby ID를 함께 옮긴다. 반드시 알아야 하는 정보는 본문에도 제공한다.",
+    "tags": [
+      "tooltip",
+      "툴팁",
+      "도움말",
+      "hover",
+      "focus",
+      "포커스"
+    ],
+    "sources": [
+      "apg",
+      "video-ui"
+    ],
+    "related": [
+      "sort-popover",
+      "accordion-stack"
+    ]
+  }
+]

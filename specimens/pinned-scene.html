@@ -1,0 +1,27 @@
+<style>
+  :root { --paper: #dbdfed; --ink: #353953; }
+  .viewport { height: 112px; width: min(100%, 290px); overflow-y: auto; border-radius: 5px; }
+  .track { height: 340px; background: #eef0f6; }
+  .pin { height: 112px; position: sticky; top: 0; overflow: hidden; background: #c7cfde; isolation: isolate; display: grid; place-items: center; }
+  .layer { width: 85px; height: 85px; border-radius: 50%; background: #eec086; position: absolute; left: 10%; top: 24px; z-index: -1; }
+  .pin strong { font: italic 31px Georgia, serif; }
+  .controls input { width: 95px; }
+  @media(max-height:240px){.viewport,.pin{height:clamp(68px,55vh,104px)}}
+</style>
+<div class="study"><div class="viewport" tabindex="0" data-part="viewport" aria-label="Scroll the pinned scene"><div class="track"><div class="pin" data-part="pin"><i class="layer" data-part="layer"></i><strong>Horizon</strong></div></div></div>
+  <div class="controls"><label>Scroll <input type="range" min="0" max="100" value="0"></label><select data-preset="" aria-label="Direction"><option value="depth">Parallax</option><option value="across">Horizontal</option></select></div></div>
+<script>
+  const viewport = document.querySelector(".viewport"), range = document.querySelector("input"), select = document.querySelector("select");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function update() {
+    const p = viewport.scrollTop / (viewport.scrollHeight - viewport.clientHeight);
+    range.value = Math.round(p * 100);
+    const layer = document.querySelector(".layer"), title = document.querySelector(".pin strong");
+    const across = select.value === "across";
+    layer.style.transform = motion.matches ? "none" : "translate(" + (across ? 120*p : 0) + "px," + (across ? 0 : -32*p) + "px)";
+    title.style.transform = motion.matches ? "none" : "translateX(" + (across ? 55 : 18)*p + "px)";
+    title.textContent = p < .5 ? "Horizon" : "Afterglow";
+  }
+  range.oninput = () => { viewport.scrollTop = Number(range.value)/100 * (viewport.scrollHeight - viewport.clientHeight); };
+  viewport.onscroll = update; select.onchange = update; motion.addEventListener("change", update);
+</script>

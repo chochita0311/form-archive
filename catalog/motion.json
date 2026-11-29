@@ -1,0 +1,576 @@
+[
+  {
+    "id": "orbit-loader",
+    "name": "Orbit loader",
+    "ko": "루프 로더",
+    "intent": "회전하는 점의 밝기와 물결 형태의 높이 변화를 비교한다.",
+    "parts": [
+      [
+        "indicator",
+        "반복 표시",
+        "12개 마디의 위상차로 흐름을 만든다."
+      ],
+      [
+        "controls",
+        "재생 제어",
+        "형태를 바꾸거나 애니메이션을 일시정지한다."
+      ]
+    ],
+    "states": [
+      "Orbit → 밝기 순환",
+      "Wave → 높이 변화",
+      "일시정지 ↔ 재생"
+    ],
+    "check": "모션 감소 시 정지된 형태를 사용한다. 제품에서는 무엇을 기다리는지 상태 텍스트를 함께 둔다.",
+    "use": "이미 진행률을 알면 수치를 표시할 진행 막대가 적합하다. 기다림이 끝나면 실제 요청 쪽에서 로더를 해제한다.",
+    "tags": [
+      "loading",
+      "loop",
+      "spinner",
+      "orbit",
+      "wave",
+      "스피너",
+      "로딩",
+      "반복",
+      "대기"
+    ],
+    "sources": [
+      "loading",
+      "video-motion"
+    ],
+    "related": [
+      "loading-states",
+      "motion-basics"
+    ]
+  },
+  {
+    "id": "easing-curves",
+    "name": "Easing curves",
+    "ko": "이징 곡선",
+    "intent": "시간과 이동 거리를 고정한 채 가속과 감속만 바꾼다.",
+    "parts": [
+      [
+        "graph",
+        "속도 곡선 도표",
+        "가로축은 경과 시간, 세로축은 이동 진행률이다."
+      ],
+      [
+        "traveler",
+        "이동 점",
+        "같은 cubic-bezier 설정을 실제 이동에 적용한다."
+      ],
+      [
+        "duration",
+        "재생 시간",
+        "같은 거리와 곡선에서 180ms, 320ms, 850ms를 비교한다."
+      ]
+    ],
+    "states": [
+      "등속·가속·감속·가속감속 선택 → 850ms 이동",
+      "재생 → 같은 거리 반복",
+      "시간을 바꾸면 현재 곡선으로 같은 거리를 다시 이동한다."
+    ],
+    "check": "모션 감소 시 도표를 유지하고 점은 도착 위치로 보낸다. 곡선의 기울기가 순간 속도를 나타낸다.",
+    "use": "속도 곡선과 시간을 고른 뒤 구성에서 --ease와 --duration을 함께 복사한다. 180ms는 짧은 호버, 320ms는 등장 동작의 참고 범위에서 골랐고 850ms는 곡선을 천천히 관찰하는 용도다.",
+    "tags": [
+      "easing",
+      "bezier",
+      "acceleration",
+      "smooth",
+      "transition",
+      "이징",
+      "가속",
+      "감속",
+      "부드러운",
+      "전환"
+    ],
+    "sources": [
+      "easing",
+      "impeccable",
+      "video-motion",
+      "video-ui",
+      "uupm-motion"
+    ],
+    "related": [
+      "motion-basics",
+      "spring-bounce"
+    ]
+  },
+  {
+    "id": "motion-basics",
+    "name": "Motion timing",
+    "ko": "기본 변환과 타이밍",
+    "intent": "같은 도형에 투명도·위치·크기 변화를 주고 시간과 지연을 비교한다.",
+    "parts": [
+      [
+        "tile",
+        "변환 도형",
+        "시작 상태에서 동일한 끝점으로 이동한다."
+      ],
+      [
+        "timing",
+        "재생 조건",
+        "속성 종류를 정하고 시간·지연 값과 함께 재생한다."
+      ]
+    ],
+    "states": [
+      "Fade · Slide · Scale",
+      "시간 100…1000ms",
+      "지연 0…500ms → 시작 대기 → 종료"
+    ],
+    "check": "모션 감소 환경에서는 끝 상태를 즉시 보여 준다. 연속 재생 시 직전 애니메이션을 취소한다.",
+    "use": "Web Animations API의 키프레임과 timing 값을 가져가거나 CSS animation 속성으로 옮긴다.",
+    "tags": [
+      "fade",
+      "slide",
+      "scale",
+      "duration",
+      "delay",
+      "페이드",
+      "슬라이드",
+      "스케일",
+      "지연",
+      "지속시간",
+      "전환"
+    ],
+    "sources": [
+      "video-motion",
+      "impeccable"
+    ],
+    "related": [
+      "easing-curves",
+      "stagger-reveal"
+    ]
+  },
+  {
+    "id": "spring-bounce",
+    "name": "Spring / Bounce",
+    "ko": "스프링과 바운스",
+    "intent": "목표 근처에서 진동하는 스프링과 바닥에서 튀는 공을 나란히 시험한다.",
+    "parts": [
+      [
+        "track",
+        "바닥 경계",
+        "공의 기준 위치와 충돌 지점을 표시한다."
+      ],
+      [
+        "mass",
+        "공",
+        "선택한 운동 모델의 위치를 시간별로 적용한다."
+      ]
+    ],
+    "states": [
+      "Spring → 감쇠 진동",
+      "Bounce → 중력 가속·충돌·에너지 감소",
+      "재생 → 다시 시작"
+    ],
+    "check": "모션 감소 시 공을 바닥 중앙에 둔다. 두 모델 모두 유한 시간 동안만 재생한다.",
+    "use": "목표로 복귀하는 UI는 스프링을, 실제 충돌이 의미 있는 경우는 바운스를 출발점으로 삼는다.",
+    "tags": [
+      "spring",
+      "bounce",
+      "damping",
+      "스프링",
+      "바운스",
+      "탄성",
+      "감쇠"
+    ],
+    "sources": [
+      "video-motion",
+      "impeccable"
+    ],
+    "related": [
+      "easing-curves",
+      "motion-basics"
+    ]
+  },
+  {
+    "id": "stagger-reveal",
+    "name": "Stagger reveal",
+    "ko": "스크롤 순차 등장",
+    "intent": "목록이 뷰에 들어왔을 때 각 줄의 시작 시간에 차이를 둔다.",
+    "parts": [
+      [
+        "viewport",
+        "관찰 영역",
+        "교차 비율을 잴 내부 스크롤 영역이다."
+      ],
+      [
+        "items",
+        "등장 목록",
+        "각 줄에 순번 × 120ms의 지연을 적용한다."
+      ]
+    ],
+    "states": [
+      "스크롤 → 목록이 55% 이상 보임 → 줄별 등장",
+      "등장 재생 → 같은 순서 반복"
+    ],
+    "check": "모션 감소에서도 목록은 보인다. 읽는 순서를 DOM 순서와 일치시킨다.",
+    "use": "IntersectionObserver의 root를 실제 스크롤 영역으로 교체한다. 일회성 등장이면 재진입 시 재생할지도 정한다.",
+    "tags": [
+      "scroll",
+      "reveal",
+      "stagger",
+      "animation",
+      "intersection",
+      "등장",
+      "스크롤",
+      "순차",
+      "스태거"
+    ],
+    "sources": [
+      "video-ui",
+      "video-motion",
+      "awwwards"
+    ],
+    "related": [
+      "motion-basics",
+      "kinetic-type"
+    ]
+  },
+  {
+    "id": "count-up",
+    "name": "Count-up",
+    "ko": "숫자 카운트업",
+    "intent": "하나의 통계가 0에서 목표값까지 올라가는 시간을 살펴본다.",
+    "parts": [
+      [
+        "number",
+        "숫자",
+        "프레임마다 보간된 정수를 표시한다."
+      ],
+      [
+        "controls",
+        "목표 선택",
+        "숫자를 바꾸거나 같은 목표로 재실행한다."
+      ]
+    ],
+    "states": [
+      "목표 선택 → 850ms 감속 → 최종값",
+      "도중 재실행 → 이전 프레임 취소"
+    ],
+    "check": "스크린 리더에는 목표를 한 번 전달하고 매 프레임 숫자는 숨긴다. 모션 감소 시 최종값을 즉시 표시한다.",
+    "use": "한국어 숫자 포맷과 목표값을 바꿀 수 있다. 연속 업데이트의 자릿수 전환은 NumberFlow 원본과 비교한다.",
+    "tags": [
+      "count-up",
+      "number",
+      "숫자",
+      "카운트업",
+      "통계",
+      "애니메이션"
+    ],
+    "sources": [
+      "video-motion",
+      "numberflow"
+    ],
+    "related": [
+      "kinetic-type",
+      "easing-curves"
+    ]
+  },
+  {
+    "id": "path-study",
+    "name": "Path study",
+    "ko": "선 그리기와 경로 이동",
+    "intent": "한 곡선의 길이를 사용해 선이 그려지는 과정과 점의 이동을 재생한다.",
+    "parts": [
+      [
+        "path",
+        "기준 경로",
+        "전체 길이와 진행률별 좌표를 제공한다."
+      ],
+      [
+        "dot",
+        "이동 점",
+        "해당 거리의 실제 경로 좌표를 따라간다."
+      ]
+    ],
+    "states": [
+      "Line Drawing → 선과 점이 함께 전진",
+      "Motion Path → 전체 선 위의 점 이동"
+    ],
+    "check": "모션 감소 시 완성된 선과 도착점을 표시한다. 선과 점은 하나의 이름 있는 그래픽으로 설명한다.",
+    "use": "SVG의 d를 교체하면 getTotalLength와 getPointAtLength가 새 경로에 적용된다.",
+    "tags": [
+      "svg",
+      "line",
+      "drawing",
+      "motion",
+      "path",
+      "stroke",
+      "경로",
+      "선그리기",
+      "패스"
+    ],
+    "sources": [
+      "video-motion"
+    ],
+    "related": [
+      "easing-curves",
+      "morph-icon"
+    ]
+  },
+  {
+    "id": "morph-icon",
+    "name": "Icon morph",
+    "ko": "아이콘 모핑",
+    "intent": "목차를 열고 닫을 때 세 줄이 닫기 기호로 변한다.",
+    "parts": [
+      [
+        "trigger",
+        "상태 버튼",
+        "목차의 펼침 상태와 접근 가능한 이름을 갱신한다."
+      ],
+      [
+        "lines",
+        "획",
+        "같은 세 획을 회전·이동·투명도로 변형한다."
+      ]
+    ],
+    "states": [
+      "목차 닫힘 → 열기 → X 기호",
+      "목차 열림 → 닫기 → 세 줄"
+    ],
+    "check": "모양 외에 aria-expanded와 이름도 변경한다. 모션 감소 시에도 최종 기호와 목차 상태를 유지한다.",
+    "use": "버튼의 aria-controls가 실제 목차 ID를 가리키도록 유지한다.",
+    "tags": [
+      "morph",
+      "icon",
+      "morphing",
+      "hamburger",
+      "햄버거",
+      "모핑",
+      "아이콘",
+      "마이크로인터랙션"
+    ],
+    "sources": [
+      "jakub",
+      "video-motion"
+    ],
+    "related": [
+      "press-button",
+      "tab-strip"
+    ]
+  },
+  {
+    "id": "marquee-loop",
+    "name": "Marquee loop",
+    "ko": "흐르는 글줄",
+    "intent": "같은 길이의 두 묶음을 연결해 이음새 없는 수평 반복을 만든다.",
+    "parts": [
+      [
+        "window",
+        "읽기 창",
+        "보이는 영역을 자르고 포커스 시 동작을 멈춘다."
+      ],
+      [
+        "tape",
+        "이동 띠",
+        "정본과 보조기기에 숨긴 복제본을 나란히 둔다."
+      ]
+    ],
+    "states": [
+      "자동 이동 → 마우스 올림·포커스·버튼으로 멈춤",
+      "버튼 재생 → 이어서 이동"
+    ],
+    "check": "정지 제어와 정적인 모션 감소 상태를 둔다. 반복된 내용은 한 번만 읽힌다.",
+    "use": "반복 단위의 너비가 표시 창을 채우는지 확인하고, 복제되는 두 묶음의 실제 너비를 같게 유지한다.",
+    "tags": [
+      "marquee",
+      "ticker",
+      "loop",
+      "마키",
+      "마퀴",
+      "흐르는",
+      "글자",
+      "무한반복"
+    ],
+    "sources": [
+      "video-motion",
+      "magic"
+    ],
+    "related": [
+      "kinetic-type",
+      "orbit-loader"
+    ]
+  },
+  {
+    "id": "pinned-scene",
+    "name": "Pinned scene",
+    "ko": "고정 장면과 패럴랙스",
+    "intent": "세로 스크롤에 연결된 레이어와 고정된 장면을 작은 화면에서 살펴본다.",
+    "parts": [
+      [
+        "viewport",
+        "스크롤 구간",
+        "전체 스크롤 거리를 0…1 진행률로 바꾼다."
+      ],
+      [
+        "pin",
+        "고정 무대",
+        "장면을 스크롤 구간 상단에 유지한다."
+      ],
+      [
+        "layer",
+        "후경",
+        "진행률에 따라 전경과 다른 거리로 움직인다."
+      ]
+    ],
+    "states": [
+      "직접 스크롤 또는 슬라이더 → 중간에서 문구 교체",
+      "Parallax → 깊이 차이",
+      "Horizontal → 세로 입력에 가로 이동"
+    ],
+    "check": "모션 감소 시 이동을 생략하고 내용 변경은 유지한다. 슬라이더와 스크롤 영역 모두 키보드로 조작할 수 있다.",
+    "use": "문서 스크롤과 연결하기 전에 sticky의 컨테이너 높이와 실제 움직임이 필요한 구간을 결정한다.",
+    "tags": [
+      "pin",
+      "scrollytelling",
+      "parallax",
+      "horizontal",
+      "scroll",
+      "고정",
+      "패럴랙스",
+      "스크롤텔링"
+    ],
+    "sources": [
+      "video-motion",
+      "video-ui",
+      "awwwards"
+    ],
+    "related": [
+      "snap-rail",
+      "page-shell"
+    ]
+  },
+  {
+    "id": "shared-view",
+    "name": "Shared element",
+    "ko": "공유 요소 전환",
+    "intent": "책 목록에서 상세로 이동할 때 같은 표지를 시각적으로 연결한다.",
+    "parts": [
+      [
+        "view",
+        "뷰",
+        "목록과 상세의 실제 DOM 상태를 소유한다."
+      ],
+      [
+        "cover",
+        "공유 표지",
+        "같은 view-transition-name을 공간상의 연결점으로 삼는다."
+      ]
+    ],
+    "states": [
+      "목록 → 상세 → 목록",
+      "Page transition → 화면 전환",
+      "Shared element → 표지도 이어짐"
+    ],
+    "check": "모션 감소 또는 API 부재 시 같은 상태 변경을 즉시 수행한다. 브라우저가 뷰 전환을 지원해야 중간 프레임을 볼 수 있다.",
+    "use": "이 표본은 같은 문서 안의 뷰 교체다. 다중 문서 라우팅은 해당 라우터의 전환 생명주기에 연결한다.",
+    "tags": [
+      "shared",
+      "element",
+      "page",
+      "transition",
+      "뷰",
+      "페이지",
+      "전환",
+      "공유요소"
+    ],
+    "sources": [
+      "view-api",
+      "video-motion"
+    ],
+    "related": [
+      "morph-icon",
+      "easing-curves"
+    ]
+  },
+  {
+    "id": "pointer-field",
+    "name": "Pointer field",
+    "ko": "포인터 반응",
+    "intent": "같은 좌표에서 끌림, 커서 표시, 카드 기울기 효과를 비교한다.",
+    "parts": [
+      [
+        "field",
+        "입력 영역",
+        "포인터를 중심 기준의 -1…1 좌표로 정규화한다."
+      ],
+      [
+        "object",
+        "반응 표면",
+        "선택한 효과에 따라 이동하거나 기울어진다."
+      ]
+    ],
+    "states": [
+      "Magnetic button → 중심에서 작은 이동",
+      "Custom cursor → 보조 점이 따름",
+      "3D tilt → 두 축 회전",
+      "위치 바꾸기 → 예제 좌표 입력"
+    ],
+    "check": "기본 포인터를 보존한다. 위치 바꾸기를 통해 터치·키보드로도 반응을 비교할 수 있다. 모션 감소 시 표면은 정지한다.",
+    "use": "시각 표면만 움직이고 클릭 영역은 제자리에 둔다. 포인터 위치를 필드 경계 기준으로 측정한다.",
+    "tags": [
+      "magnetic",
+      "custom",
+      "cursor",
+      "follower",
+      "tilt",
+      "hover",
+      "포인터",
+      "마그네틱",
+      "커서",
+      "틸트",
+      "호버"
+    ],
+    "sources": [
+      "video-motion",
+      "rare"
+    ],
+    "related": [
+      "press-button",
+      "morph-icon"
+    ]
+  },
+  {
+    "id": "confetti",
+    "name": "Confetti",
+    "ko": "완료 축하 효과",
+    "intent": "작업 완료 표시와 짧게 흩어지는 종잇조각을 함께 재생한다.",
+    "parts": [
+      [
+        "stage",
+        "효과 영역",
+        "파티클을 이 표본 안에서만 만들고 회수한다."
+      ],
+      [
+        "seal",
+        "완료 표시",
+        "모션이 끝난 뒤에도 완료 상태를 유지한다."
+      ]
+    ],
+    "states": [
+      "완료하기 → 확인 표시와 22개 조각",
+      "재실행 → 이전 조각 제거",
+      "종료 → 확인 표시 유지"
+    ],
+    "check": "모션 감소 환경에서는 확인 표시만 바꾼다. 동작은 성공 상태 전달의 보조 수단이다.",
+    "use": "실제 성공이 확정된 뒤 한 번 실행한다. 작업을 다시 시도할 수 있으면 이전 애니메이션의 수명을 정리한다.",
+    "tags": [
+      "confetti",
+      "completion",
+      "색종이",
+      "콘페티",
+      "축하",
+      "성공"
+    ],
+    "sources": [
+      "video-motion"
+    ],
+    "related": [
+      "press-button",
+      "undo-toast"
+    ]
+  }
+]
