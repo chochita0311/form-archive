@@ -11,6 +11,7 @@ const sources = await json("catalog/sources.json");
 const records = (await Promise.all(families.map(f => json("catalog/" + f.id + ".json")))).flat();
 const byId = new Map(records.map(item => [item.id, item]));
 const files = await readdir(new URL("specimens/", root));
+const privateSourceDetail = /~\/|\/(?:Users|home)\/[^/]+\/|[a-z]:\\Users\\|[\w.+%-]+@[\w.-]+\.[a-z]{2,}/i;
 
 test("each standalone specimen belongs to one searchable record", () => {
   const html = files.filter(file => file.endsWith(".html")).map(file => file.slice(0, -5));
@@ -23,9 +24,12 @@ test("each standalone specimen belongs to one searchable record", () => {
   }
 });
 
-test("both video inventories keep their 24 named terms connected to working examples", () => {
+test("both glossaries publish attribution and 24 named terms connected to working examples", () => {
   for (const id of ["video-ui","video-motion"]) {
     const video = sources.find(s => s.id === id);
+    assert.deepEqual(Object.keys(video).sort(), ["author", "id", "kind", "name", "note", "terms"]);
+    assert.ok(video.author);
+    assert.doesNotMatch(JSON.stringify(video),privateSourceDetail);
     assert.equal(video.terms.length, 24);
     assert.equal(new Set(video.terms.map(([term]) => term)).size, 24);
     for (const [term, target] of video.terms) assert.ok(byId.has(target), term);
@@ -130,7 +134,7 @@ test("imports preserve the published inventories and keep each provider implemen
   }
 });
 
-test("requested references lead to resolvable local views, original URLs and explicit access states", async () => {
+test("source coverage links to public references and working examples", async () => {
   const audit=await json("catalog/requested-links.json");
   const window={};
   runInNewContext(await read("dist/catalog.js"),{window});
@@ -139,23 +143,26 @@ test("requested references lead to resolvable local views, original URLs and exp
   assert.equal(displayed.entries.length,audit.entries.length);
   displayed.entries.forEach((row,i)=>{
     const original=audit.entries[i];
-    assert.deepEqual(row.inputs,original.inputs);
-    assert.deepEqual(row.redirects,original.redirects);
+    assert.deepEqual(Object.keys(original).sort(),["local","refs","scope","status","title"]);
+    assert.deepEqual(Object.keys(row).sort(),["local","refs","scope","status","statusKey","title"]);
+    assert.doesNotMatch(JSON.stringify(original),privateSourceDetail);
+    assert.doesNotMatch(JSON.stringify(row),privateSourceDetail);
     assert.equal(row.statusKey,original.status);
     for(const key of ["refs","local"])assert.deepEqual(row[key].map(ref=>ref[1]),original[key].map(ref=>ref[1]));
     for(const value of [row.title,row.status,row.scope,...row.refs.map(ref=>ref[0]),...row.local.map(ref=>ref[0])])assert.doesNotMatch(value,/[가-힣]/);
   });
   runInNewContext(await read("dist/library/index.js"),{window});
   const {providers,list}=window.FAIndex, units=new Map(list.map(item=>[item.id,item]));
-  const expected=["Astryx","Jakub Krehel","OKLCH Gamut Visualizer","OKLCH Color Palettes","loading.dev","shadcn/ui","Base UI","Radix UI","Sonner","Vaul","cmdk","NumberFlow","Emil Kowalski · pick-ui-library","Beautiful UI","RareUI → ShitUI","Magic UI","Aceternity UI","21st.dev","UI UX Pro Max","Griffin · AI for Designers","Griffin Wooldridge","Griffin · 연락 및 소셜","Mobbin","Claude Code","Framer","Granola","Anything","로컬 참고 저장소","로컬 영상 1편 · UI","로컬 영상 2편 · 모션"];
+  const expected=["Astryx","Jakub Krehel","OKLCH Gamut Visualizer","OKLCH Color Palettes","loading.dev","shadcn/ui","Base UI","Radix UI","Sonner","Vaul","cmdk","NumberFlow","Emil Kowalski · pick-ui-library","Beautiful UI","RareUI → ShitUI","Magic UI","Aceternity UI","21st.dev","UI UX Pro Max","Griffin · AI for Designers","Griffin Wooldridge","Mobbin","Framer","Granola","Anything","디자인 가이드와 참고 저장소","UI 용어집","모션 용어집"];
   assert.deepEqual(audit.entries.map(r=>r.title),expected);
-  const social=audit.entries.find(r=>r.title==="Griffin · 연락 및 소셜");
-  assert.deepEqual(social.refs.map(([label])=>label),["영상 원문","X","Instagram","TikTok","Facebook","LinkedIn"]);
-  assert.equal(social.inputs.filter(val=>val==="/ griffinwooldridge1").length,2);
-  assert.equal(audit.entries.find(r=>r.title==="Claude Code").redirects.at(-1).status,403);
   for(const row of audit.entries){
-    assert.ok(row.inputs.length && row.scope && row.status,row.title);
-    for(const [,url] of row.refs)assert.match(url,/^https?:\/\//);
+    assert.ok((row.local.length || row.refs.length) && row.scope && row.status,row.title);
+    for(const [,href] of row.refs){
+      const url=new URL(href);
+      assert.equal(url.protocol,"https:",href);
+      assert.doesNotMatch(url.pathname,/\/referral\//i);
+      assert.ok(![...url.searchParams.keys()].some(key=>/^(utm_|ref$|affiliate$)/i.test(key)),href);
+    }
     for(const [,link] of row.local){
       assert.match(link,/^#\//);
       const {pathname,searchParams}=new URL(link.slice(1),"https://archive.local");

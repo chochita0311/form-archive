@@ -2,7 +2,7 @@
 
 2026년 11월 29일 기준으로 **8,081개 항목**을 탐색할 수 있다. 24개 제공처의 레코드 8,163개에서 여러 출처의 같은 컴포넌트를 한 상세에 연결하면 8,048개가 된다. 여기에 실험실 표본 33개를 더했다. 합계에는 색상값·서체·지침·외부 레지스트리 주소도 들어간다.
 
-원래 요청과 후속 참고 자료는 **요청 링크 점검**에서 30개 묶음으로 볼 수 있다. 각 묶음에는 입력 원문, 직접 열린 목적지, 로컬 화면, 확인한 범위가 있다. 끝이 잘린 주소, 같은 계정명이 반복되는 소셜 표기, 추천 링크와 로컬 파일도 보존했다. 목록이 공개된 곳은 원본 ID와 비교했다. 개별 자산을 셀 수 없었던 서비스와 목적지가 미확정인 주소에는 확인 범위를 명시했다. [요청 링크 원장](../catalog/requested-links.json)
+**Source coverage**는 제공처별로 아카이브에 수록한 자료와 공식 문서·갤러리를 연결한다. 목록이 공개된 곳은 원본 ID와 대조했고, 일부만 볼 수 있는 서비스에는 수록 범위를 표시한다. [출처별 수록 범위](../catalog/requested-links.json)
 
 ## 주요 컬렉션
 
@@ -28,16 +28,16 @@
 | Aceternity UI | 무료 컴포넌트 갤러리 114개, 유료 블록 분류 23개와 블록 184개, 템플릿 17개, 훅 1개에 별도 Pages 5개와 Interactions 19개를 연결했다. 공개 설치 색인은 HTTP 200으로 응답했고 322행의 유형과 이름을 대조했다. 이름은 321개로 같은 이름이 두 유형에 등장한다. 색인 응답은 개별 파일의 가용성이나 묶음 배포 권한을 보장하지 않는다. 예전 문서 URL 12개가 404였고, 현재 갤러리 주소와 레지스트리 전용 항목을 구분했다. [공식 색인](https://ui.aceternity.com/registry/registry.json) · [컴포넌트](https://ui.aceternity.com/components) · [이용 범위](https://ui.aceternity.com/llms-full.txt) |
 | Jakub Krehel | 공개 작업·글에 속한 초기 12개 기록에 글 속 세부 예제 59개, 날짜별 노트 2개, Skills 17개와 Outtrue 지침 24개 등을 연결했다. 기존 독립 데모 경로 4개는 같은 글·데모인 경우 한 항목에서 연결한다. 공개 색인 밖의 페이지 총수는 미확정이다. [제작자](https://jakub.kr/) · [공개 색인](https://jakub.kr/llms.txt) |
 | 21st.dev | 커뮤니티 디렉터리를 원본에서 연다. 마켓플레이스의 구조화된 메타데이터와 미리보기를 자동 수집하려면 약관상 서면 허가가 필요하다. 개별 자산 전체는 미수록이다. [디렉터리](https://21st.dev/community/components) · [약관](https://21st.dev/terms) |
-| pick-ui-library | 원래 링크가 가리킨 스킬의 라이브러리 20개, 선택 절차 4개, 분기 3개, 흔한 불일치 6개, 제작자 시연 1개를 연결했다. 고정 리비전의 MIT 원문을 함께 제공한다. [스킬 원문](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/pick-ui-library/SKILL.md) |
+| pick-ui-library | 이 스킬에 소개된 라이브러리 20개, 선택 절차 4개, 분기 3개, 흔한 불일치 6개, 제작자 시연 1개를 연결했다. 고정 리비전의 MIT 원문을 함께 제공한다. [스킬 원문](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/pick-ui-library/SKILL.md) |
 
-## 제작자와 추천 링크
+## 포트폴리오, 템플릿과 용어집
 
-| 입력 | 확인한 목적지와 범위 |
+| 출처 | 수록 범위 |
 | --- | --- |
-| Griffin Wooldridge | 사례 연구 5개와 콘셉트 사이트 7개를 연결했다. 영상의 잘린 가이드 주소는 `/ai-for-designers`다. 목차 5개는 공개돼 있고 본문은 대기 명단 뒤에 있다. 원본 영상 설명을 대조해 이름만 있던 네 줄을 Instagram·TikTok·Facebook·LinkedIn으로 식별했다. X와 업무 이메일도 원장에 있다. [원본 영상](https://www.youtube.com/watch?v=zsCGS-Yzjnw) · [가이드](https://griffinwooldridge.com/ai-for-designers) |
-| Mobbin · Framer | Mobbin 추천 링크는 가입 페이지로 연결됐다. 탐색 입구 6개, 공개 UI 요소 분류 15개와 화면·플로우 예시를 기록했다. Framer 추천 링크는 홈페이지로 연결됐다. 마켓플레이스 4개 입구, 템플릿 분류 10개 및 세부 분류 40개, 컴포넌트 분류 17개와 상품 예시 2개를 기록했다. 두 서비스의 전체 화면 및 판매 자산은 원본에서 탐색한다. [Mobbin](https://mobbin.com/explore/web) · [Framer](https://www.framer.com/marketplace/) |
-| Claude Code · Granola · Anything | 영상의 Claude 추천 주소는 쿠키 없는 요청에서 HTTP 403을 반환했다. 제품은 식별했으며 추천 링크의 최종 목적지는 미확정이다. Granola·Anything 추천 링크는 각각 제품 홈으로 연결됐다. Granola의 노트 템플릿·레시피, Anything의 마켓플레이스·쇼케이스 입구를 기록했다. Anything 목록 재조회는 HTTP 429였으며 개별 게시물 목록 전체는 미확정이다. [원본 영상](https://www.youtube.com/watch?v=zsCGS-Yzjnw) · [Granola](https://www.granola.ai/) · [Anything](https://www.createanything.com/) |
-| 로컬 자료 | 참고 저장소 6개의 대표 파일·리비전은 출처 노트에서 확인한다. 두 영상에 등장하는 UI 용어 24개와 모션 용어 24개는 실제 표본과 조작 상태로 연결한다. [출처 및 영상 용어](../catalog/sources.json) |
+| Griffin Wooldridge | 사례 연구 5개와 콘셉트 사이트 7개, AI for Designers 가이드의 공개 목차 5개를 수록했다. [포트폴리오](https://griffinwooldridge.com/design) · [가이드](https://griffinwooldridge.com/ai-for-designers) |
+| Mobbin · Framer | Mobbin의 탐색 입구 6개, UI 요소 분류 15개와 화면·플로우 예시를 제공한다. Framer는 마켓플레이스 4개, 템플릿 분류 10개와 세부 분류 40개, 컴포넌트 분류 17개와 상품 예시 2개를 제공한다. 전체 카탈로그는 각 서비스에서 탐색한다. [Mobbin](https://mobbin.com/explore/web) · [Framer](https://www.framer.com/marketplace/) |
+| Granola · Anything | Granola의 회의 노트 템플릿과 레시피, Anything의 템플릿과 커뮤니티 작품은 각 서비스에서 살펴볼 수 있다. [노트 템플릿](https://www.granola.ai/updates/upgraded-meeting-note-templates) · [작품 쇼케이스](https://www.createanything.com/showcase) |
+| 디자인 가이드와 용어집 | 디자인 가이드의 원본 파일은 고정 리비전으로 연결한다. UI 용어 24개와 모션 용어 24개는 각각 실행 표본과 해당 조작 상태로 연결한다. [출처와 용어](../catalog/sources.json) |
 
 ## 자산과 검증
 

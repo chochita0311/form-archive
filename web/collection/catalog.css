@@ -55,9 +55,9 @@
 .value-list button {min-width:0}.value-list code {white-space:normal;overflow-wrap:anywhere;min-width:0}
 
 .link-audit{display:grid;grid-template-columns:minmax(145px,.52fr) minmax(0,1.8fr);gap:20px;padding:17px 0;border-bottom:1px solid var(--rule)}
-.link-audit header strong,.link-audit header span,.link-audit code{display:block}
-.link-audit header span,.link-audit summary,.link-audit code{color:var(--sub);font-size:12px}.link-audit header strong{font-size:15px}
-.link-audit p{font-size:14px;line-height:1.6}.link-audit summary{cursor:pointer;width:fit-content}.link-audit code{overflow-wrap:anywhere;padding:2px 0}
+.link-audit header strong,.link-audit header span{display:block}
+.link-audit header span{color:var(--sub);font-size:12px}.link-audit header strong{font-size:15px}
+.link-audit p{font-size:14px;line-height:1.6}
 .audit-actions{display:flex;flex-wrap:wrap;gap:3px 15px;margin:6px 0}.audit-actions a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){.link-audit{grid-template-columns:1fr;gap:6px}.link-audit header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}}
 

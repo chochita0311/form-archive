@@ -4,7 +4,7 @@ Form Archive에서 보존하는 단위는 **다른 프로젝트에서 다시 선
 
 ## 왜 별도 저장소인가
 
-`ai-assets`는 스킬과 에이전트 작업 규칙을 여러 프로젝트에 공급한다. 여기서 자주 바뀌는 것은 디자인 요소의 코드, 상태, 출처와 그 요소를 재생하는 브라우저 화면이다. 별도 저장소로 두면 디자인 규칙을 바꿔야 하는 시점과 React 의존성 또는 실제 표본을 갱신하는 시점을 독립적으로 관리할 수 있다.
+이 저장소는 디자인 요소의 코드, 상태, 공개 출처와 브라우저 미리보기를 함께 관리한다. 표본과 React 의존성은 이를 가져가는 프로젝트의 디자인 규칙과 독립적으로 갱신한다.
 
 `brand-direction`에서 후보를 비교할 때 표본 ID와 CSS 값을 가져가고, 제품에 적용한 뒤 `ui-atlas`로 실제 화면의 상태를 관찰할 수 있다. 기존 화면의 수정안을 고르는 단계에는 `design-deslop`을 연결할 수 있다. 제품의 브랜드 선택과 도입 승인은 해당 제품에 속한다.
 
@@ -32,21 +32,21 @@ Form Archive에서 보존하는 단위는 **다른 프로젝트에서 다시 선
 | Bouncing Dots에는 크기, 색, 주기, 일시정지와 코드가 있다. NumberFlow는 값이 바뀔 때 숫자 자릿수를 전환한다. 둘 다 움직이지만 입력과 성공 조건이 다르다. [loading.dev](https://loading.dev/spinners/bouncing-dots) · [NumberFlow](https://number-flow.barvian.me/) | 로딩, 값 변화, 장면 간 연속성처럼 동작의 목적을 태그에 남긴다. 로컬 Count-up은 0에서 목표까지 세는 별도 구현이다. 선택·재생·중단이나 정지 상태를 실제 표본에서 시험한다. |
 | OKLCH.fyi는 색이 sRGB·Display P3에 포함되는지 비교한다. WCAG의 텍스트 대비는 전경과 배경 두 색의 상대 휘도로 계산한다. DTCG는 여러 도구 사이의 토큰 교환 형식을 정의한다. [색역 도구](https://oklch.fyi/gamut) · [텍스트 대비](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/format/) | 색역 검사는 한 색의 좌표, 대비 검사는 두 색의 관계, 팔레트는 색의 묶음으로 모델링했다. 지금 가져가는 값은 CSS 사용자 정의 속성이다. 물리 디스플레이의 측정이나 DTCG 파일 호환성 판정은 수행하지 않는다. |
 | WAI-ARIA APG에서 모달은 열릴 때 내부로 포커스를 이동하고, Tab을 안에서 순환시키며, 통상 닫힌 뒤에는 호출한 요소로 돌아온다. [모달 키보드 규칙](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#keyboardinteraction) | Radix Dialog가 책임지는 동작을 실제 패키지에 맡겼다. 중앙 모달과 오른쪽 드로어의 배치를 같은 표본에서 바꾼다. 드래그·스냅이 필요한 시트는 Vaul의 별도 도입 조건으로 기록한다. |
-| Jakub Krehel의 사이트가 loading.dev와 OKLCH.fyi 양쪽으로 연결된다. Griffin의 목록에서 만나는 라이브러리, 갤러리, 도구도 자산을 제공하는 방식이 서로 다르다. [Jakub의 프로젝트](https://jakub.kr/) · [Griffin의 공개 가이드 소개](https://griffinwooldridge.com/ai-for-designers) | 출처 수와 독립 근거 수를 구분한다. 갤러리는 발견 경로, 규격은 판정 근거, 라이브러리는 도입 후보로 기록한다. 영상 설명의 연락처·소셜·제휴 링크는 홍보 맥락으로 읽었다. |
+| Jakub Krehel의 사이트가 loading.dev와 OKLCH.fyi 양쪽으로 연결된다. Griffin의 목록에서 만나는 라이브러리, 갤러리, 도구도 자산을 제공하는 방식이 서로 다르다. [Jakub의 프로젝트](https://jakub.kr/) · [Griffin의 공개 가이드 소개](https://griffinwooldridge.com/ai-for-designers) | 출처 수와 독립 근거 수를 구분한다. 갤러리는 발견 경로, 규격은 판정 근거, 라이브러리는 도입 후보로 기록한다. |
 
-### 로컬 원본에서 가져온 것
+### 표본에 활용한 자료
 
-| 원본 | 관찰한 파일·장면 | 반영한 내용 |
+| 원본 | 파일 또는 주제 | 반영한 내용 |
 | --- | --- | --- |
 | Astryx | `packages/core/src/Button/Button.tsx`와 Button 스토리 경로 | 버튼의 동작, 토큰, 로딩·포커스 상태를 각각 설명한다. |
 | Awwwards MCP | `src/motion-manifest.ts` | 측정한 트리거·기간과 관찰자의 추정을 구분한다. 이 저장소의 데모 시간은 직접 정한 값이다. |
 | Awesome DESIGN.md | `design-md/vercel/DESIGN.md` | 제3자의 브랜드 해석에는 해석 주체를 남긴다. 색 값을 제품 고유의 역할로 채택하는 결정은 소비하는 쪽에서 한다. |
 | Impeccable | `skill/reference/animate.md` | 모션의 쓰임, 지속 시간, 모션 감소 시 의미가 남는지를 검토한다. |
 | Taste Skill | `skills/taste-skill/assets/motion/meta.json` | 시각 예제에는 스타일·스크립트 의존성과 동작 훅이 있다. 실제 필요한 요소를 코드와 함께 보여 준다. |
-| UI 용어 영상 | 11분 49.6초. 10초 간격 프레임과 11:37 정리표 확인 | 레이아웃 7개, 컴포넌트 9개, 효과 8개를 해당 표본으로 연결했다. |
-| 모션 용어 영상 | 12분 37.7초. 10초 간격 프레임과 12:27 정리표 확인 | 기본 모션 8개, 글자·그림 8개, 화면·마우스 8개를 연결했다. 같은 표본에 모드가 여러 개 있으면 해당 모드를 가리킨다. |
+| UI 용어집 | 레이아웃, 컴포넌트, 효과 | 레이아웃 7개, 컴포넌트 9개, 효과 8개를 해당 표본으로 연결한다. |
+| 모션 용어집 | 기본 모션, 글자와 그림, 화면과 포인터 | 세 주제의 용어를 각각 8개씩 수록한다. 같은 표본에 모드가 여러 개 있으면 해당 모드로 연결한다. |
 
-출처 목록에는 다섯 체크아웃의 Git 커밋과 실제로 읽은 대표 파일의 SHA-256, 두 영상의 파일명과 SHA-256이 들어 있다. FFmpeg로 영상 화면을 표본 추출했으며 설명의 근거는 화면에 보인 용어와 예시다. 외부 프로젝트의 이미지나 영상을 가져오는 대신 필요한 관계를 보여 주는 로컬 표본을 직접 작성했다. Sonner, Radix Dialog, cmdk 표본은 잠금 파일에 고정한 패키지를 실행한다. [출처 기록](../catalog/sources.json) · [의존성 잠금 파일](../package-lock.json)
+공개 저장소에서 가져온 자료는 Git 리비전과 대표 파일의 지문으로 판본을 확인한다. 용어집에서는 각 용어가 동작하는 표본을 직접 열 수 있다. Sonner, Radix Dialog, cmdk 표본은 잠금 파일에 고정한 패키지를 실행한다. [출처 기록](../catalog/sources.json) · [의존성 잠금 파일](../package-lock.json)
 
 ## 표본 경계 정하기
 
@@ -57,7 +57,7 @@ Form Archive에서 보존하는 단위는 **다른 프로젝트에서 다시 선
 
 ## 새 자료 하나 등록하기
 
-1. **원본을 찾는다.** `catalog/sources.json`에 안정적인 ID, 이름, 유형, URL 또는 로컬 파일, 관찰일, 확인한 내용을 적는다. 체크아웃은 리비전·파일 지문·정확한 경로, 영상은 정리표나 관찰 시점을 남긴다. 출처만 있는 항목도 출처 노트에 보인다. 외부 구현을 실제로 포함할 때는 해당 파일·패키지의 라이선스와 고지를 확인한다.
+1. **원본을 찾는다.** `catalog/sources.json`에 안정적인 ID, 이름, 유형과 제공하는 내용을 적는다. 공개 원본은 공식 URL과 확인일을, 저장소 파일은 고정 리비전과 저장소 기준 상대 경로를 기록한다. 용어집에는 저자와 용어별 실행 예제를 연결한다. 외부 구현을 포함할 때는 해당 파일·패키지의 라이선스와 고지를 확인한다.
 2. **하나의 행동을 고른다.** “저장을 알린다”처럼 사용자 과업을 적고, 트리거와 결과, 필요한 중간 상태, 취소·복구·재실행을 정한다. 색이나 간격은 조절 축, 단위, 예상 출력이 이 역할을 한다.
 3. **작동하는 최소 예제를 만든다.** `specimens/<id>.html`에 예제를 넣고 의미 있는 부분에 `data-part`를 붙인다. 작은 예시는 [눌림 버튼](../specimens/press-button.html)이다. CSS를 내보내려면 현재 값을 `[data-export]`의 텍스트에 쓴다. React 예제는 같은 이름의 JSX에서 기본 컴포넌트를 내보내고 HTML에 `#root`와 스타일을 둔다. [React 예제](../specimens/undo-toast.jsx)
 4. **같은 ID를 분야 JSON에 등록한다.** 영문·한글 이름, 한 문장 용도, `parts`의 키·이름·역할, 상태, 확인 조건, 도입법, 검색어, 출처 ID 및 관련 표본 ID를 적는다. 패키지를 실행하면 `packages`에 직접 의존성을 기록한다. 새 표본은 분야 목록에서 자동 발견된다. 영상의 특정 선택지를 가리키려면 실제 select에 `data-preset`을 붙이고 용어 대응의 세 번째 값에 해당 option 값을 넣는다. [컴포넌트 레코드](../catalog/components.json)
@@ -78,7 +78,7 @@ Form Archive에서 보존하는 단위는 **다른 프로젝트에서 다시 선
 [원본 기록](../catalog/sources.json)의 리비전과 파일 지문이 가리키는 체크아웃에서 다음 명령으로 [팔레트 데이터](../catalog/palettes.json)를 재생성한다. 다른 리비전을 채택할 때는 변경된 역할·값과 라이선스를 살펴보고 원본 기록 및 새 제품의 [한국어 이름](../catalog/palette-names.json)을 함께 갱신한다.
 
 ```sh
-python3 tools/import-palettes.py ~/Projects/references/ui-ux-pro-max-skill
+python3 tools/import-palettes.py /path/to/ui-ux-pro-max-skill
 npm run build
 ```
 

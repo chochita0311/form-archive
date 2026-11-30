@@ -91,11 +91,12 @@ try {
   await atlas.locator("[data-nav=saved]").click(); await atlas.reload();
   assert.equal(await atlas.locator(".card-title h3").innerText(),"Shared element");
   await atlas.locator(".card [data-save]").click(); await shown(atlas,"Save an element with its bookmark to find it here.");
-  await atlas.locator("[data-nav=sources]").click(); await atlas.locator("[data-kind='Local video']").click();
+  await atlas.locator("[data-nav=sources]").click(); await atlas.locator("[data-kind='Video glossary']").click();
   assert.equal(await atlas.locator(".source-row").count(), 2);
   await atlas.getByRole("link",{name:"24 Essential Animation Terms",exact:true}).click();
   await atlas.locator(".term-list a").first().waitFor();
   assert.equal(await atlas.locator(".term-list a").count(),24);
+  assert.equal(await atlas.locator(".source-body code").count(),0);
   await atlas.locator(".term-list").getByText("Custom Cursor",{exact:true}).click();
   await atlas.locator("h1").getByText("Pointer field").waitFor();
   await atlas.frameLocator("#live-frame").locator("select[data-preset] option:checked[value=cursor]").waitFor({state:"attached"});

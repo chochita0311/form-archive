@@ -3,10 +3,6 @@
   "entries": [
     {
       "title": "Astryx",
-      "inputs": [
-        "https://astryx.atmeta.com/",
-        "https://astryx.atmeta.com/components"
-      ],
       "status": "일부 실행",
       "scope": "공식 레지스트리 1,023개 ID와 Storybook 3,292개 ID를 현재 공개 색인과 대조했습니다. 독립 실행 예제가 없는 19개는 소스·문서로 열립니다. 설치 가능한 테마 7종은 실제 버튼으로 비교할 수 있습니다.",
       "local": [
@@ -25,6 +21,14 @@
       ],
       "refs": [
         [
+          "Website",
+          "https://astryx.atmeta.com/"
+        ],
+        [
+          "Component gallery",
+          "https://astryx.atmeta.com/components"
+        ],
+        [
           "공식 레지스트리",
           "https://astryx.atmeta.com/shadcn/registry.json"
         ]
@@ -32,9 +36,6 @@
     },
     {
       "title": "Jakub Krehel",
-      "inputs": [
-        "https://jakub.kr/"
-      ],
       "status": "원본 참조",
       "scope": "공개 작업, 글 속 예제, 날짜별 Notes, 개별 구성요소 경로, Skills·Outtrue의 항목을 연결했습니다. 문서 안의 위치와 중복 예제를 표시했습니다. 미색인 페이지의 총수는 확인할 수 없습니다.",
       "local": [
@@ -45,6 +46,10 @@
       ],
       "refs": [
         [
+          "Projects",
+          "https://jakub.kr/"
+        ],
+        [
           "제작자 색인",
           "https://jakub.kr/llms.txt"
         ]
@@ -52,9 +57,6 @@
     },
     {
       "title": "OKLCH Gamut Visualizer",
-      "inputs": [
-        "https://oklch.fyi/gamut"
-      ],
       "status": "목록·실행",
       "scope": "색역 평면과 색상각, 포인터·키보드 선택, sRGB와 Display P3 판정, HEX·OKLCH 복사를 독립 구현했습니다.",
       "local": [
@@ -72,9 +74,6 @@
     },
     {
       "title": "OKLCH Color Palettes",
-      "inputs": [
-        "https://oklch.fyi/color-palettes"
-      ],
       "status": "목록·실행",
       "scope": "Radix 16개, Custom 21개의 양쪽 모드를 710개 색상 단계와 대조했습니다.",
       "local": [
@@ -92,9 +91,6 @@
     },
     {
       "title": "loading.dev",
-      "inputs": [
-        "https://loading.dev/"
-      ],
       "status": "목록·실행",
       "scope": "36개 로더를 공식 목록·사이트맵·패키지와 대조했습니다. 한 화면에서 움직임을 비교하고 상세에서 설정을 바꿀 수 있습니다.",
       "local": [
@@ -112,11 +108,6 @@
     },
     {
       "title": "shadcn/ui",
-      "inputs": [
-        "https://ui.shadcn.com",
-        "https://ui.shadcn.com/docs/components",
-        "https://ui.shadcn.com/"
-      ],
       "status": "일부 실행",
       "scope": "기본 색인 66종, 세 구현의 합집합 67종, 문서 198개를 대조했습니다. 블록 30종 중 갤러리 27종의 New York 원본, 차트 68개와 저장소 전용 2개, AI Elements 21종, 팔레트 26개, Typeset 8개, Create 설정 49개를 연결했습니다. 디렉터리 613곳의 등록 이름과 주소는 공식 색인과 일치합니다. @7ovr의 무료 248개 항목은 로컬에서 탐색하며, 각 레지스트리의 홈페이지도 열 수 있습니다.",
       "local": [
@@ -143,6 +134,10 @@
       ],
       "refs": [
         [
+          "Website",
+          "https://ui.shadcn.com"
+        ],
+        [
           "컴포넌트",
           "https://ui.shadcn.com/docs/components"
         ],
@@ -158,9 +153,6 @@
     },
     {
       "title": "Base UI",
-      "inputs": [
-        "https://base-ui.com"
-      ],
       "status": "일부 실행",
       "scope": "37개 컴포넌트와 유틸리티 4개를 대조했습니다. 259개 스타일 예제를 제공하며, 배포 페이지와 고정 저장소에서 확인한 범위를 구분했습니다.",
       "local": [
@@ -171,6 +163,10 @@
       ],
       "refs": [
         [
+          "Website",
+          "https://base-ui.com"
+        ],
+        [
           "공식 문서",
           "https://base-ui.com/react/components"
         ]
@@ -178,9 +174,6 @@
     },
     {
       "title": "Radix UI",
-      "inputs": [
-        "https://www.radix-ui.com"
-      ],
       "status": "일부 실행",
       "scope": "홈에서 연결되는 Primitives, Themes, Icons, Colors를 각각 확인했습니다. 설치 패키지의 318개 아이콘과 33개 색상 계열을 내려받을 수 있습니다. 공식 색상 생성기는 별도 온라인 도구입니다.",
       "local": [
@@ -214,9 +207,6 @@
     },
     {
       "title": "Sonner",
-      "inputs": [
-        "https://sonner.emilkowal.ski"
-      ],
       "status": "일부 실행",
       "scope": "홈에서 확인한 토스트 동작 24개를 Hero, Types, Position, Expand, Other 순서로 실행할 수 있습니다. 토스트 API와 제작자 테스트 예제도 제공합니다.",
       "local": [
@@ -238,9 +228,6 @@
     },
     {
       "title": "Vaul",
-      "inputs": [
-        "https://vaul.emilkowal.ski"
-      ],
       "status": "일부 실행",
       "scope": "공식 코드 탭 13개는 각각 로컬에서 조작할 수 있습니다. 14번째 Dynamic Drawer의 시연과 강의는 제작자 페이지에서 엽니다.",
       "local": [
@@ -262,9 +249,6 @@
     },
     {
       "title": "cmdk",
-      "inputs": [
-        "https://cmdk.paco.me"
-      ],
       "status": "일부 실행",
       "scope": "기존 홈페이지는 제작자 GitHub로 이동합니다. README의 명령 메뉴·대화상자 예제와 Framer, Linear, Raycast, Vercel 쇼케이스 4종을 로컬에서 실행합니다.",
       "local": [
@@ -279,6 +263,10 @@
       ],
       "refs": [
         [
+          "Website",
+          "https://cmdk.paco.me"
+        ],
+        [
           "원본 저장소",
           "https://github.com/dip/cmdk"
         ]
@@ -286,9 +274,6 @@
     },
     {
       "title": "NumberFlow",
-      "inputs": [
-        "https://number-flow.barvian.me"
-      ],
       "status": "일부 실행",
       "scope": "공식 Examples 4개 프레임워크의 12개 배치와 별도 Grouping 4개를 대조했습니다. React는 로컬 실행, Vue·Svelte·Vanilla의 나머지 11개는 원본 코드와 제작자 미리보기를 제공합니다.",
       "local": [
@@ -306,9 +291,6 @@
     },
     {
       "title": "Emil Kowalski · pick-ui-library",
-      "inputs": [
-        "https://github.com/emilkowalski/skills"
-      ],
       "status": "목록·원문",
       "scope": "지정된 스킬의 권장 라이브러리 20개, 선택 절차 4개, 선택 조건 3개, 흔한 불일치 6개와 제작자 시연 1개를 연결했습니다. 원문 파일을 함께 제공합니다.",
       "local": [
@@ -319,6 +301,10 @@
       ],
       "refs": [
         [
+          "Skills repository",
+          "https://github.com/emilkowalski/skills"
+        ],
+        [
           "공식 가이드",
           "https://aiforui.dev/skills/pick-ui-library"
         ]
@@ -326,9 +312,6 @@
     },
     {
       "title": "Beautiful UI",
-      "inputs": [
-        "https://beautifului.dev"
-      ],
       "status": "일부 실행",
       "scope": "갤러리 21종과 기반 요소 7종을 대조했습니다. 20개 갤러리는 로컬로 실행하며, 별도 상용 아이콘을 쓰는 Sidebar Nav는 원본에서 엽니다.",
       "local": [
@@ -346,9 +329,6 @@
     },
     {
       "title": "RareUI → ShitUI",
-      "inputs": [
-        "https://rareui.in"
-      ],
       "status": "목록·실행",
       "scope": "제작자가 변경한 공식 이름과 연결했습니다. 현재 공개 문서 19종과 추가 Liquid Wave Lazy 변형을 로컬에 수록했습니다.",
       "local": [
@@ -359,6 +339,10 @@
       ],
       "refs": [
         [
+          "Original website",
+          "https://rareui.in"
+        ],
+        [
           "이름 변경 공지",
           "https://shitui.in/docs/rareui-is-now-shitui"
         ]
@@ -366,9 +350,6 @@
     },
     {
       "title": "Magic UI",
-      "inputs": [
-        "https://magicui.design"
-      ],
       "status": "일부 실행",
       "scope": "공개 문서 78개, 보조 항목 1개, 템플릿 문서 9개와 Pro 섹션 98개를 대조했습니다. 무료 템플릿 3개의 제작자 저장소를 연결했고 MIT Portfolio는 코드도 보관했습니다. Pro 섹션 98개의 공개 데모 이미지는 로컬에서 보고, Animated Feature Card 2의 호버 녹화도 재생할 수 있습니다. 유료 구현 코드와 외부 게시물 시연은 원본에서 확인합니다.",
       "local": [
@@ -383,6 +364,10 @@
       ],
       "refs": [
         [
+          "Website",
+          "https://magicui.design"
+        ],
+        [
           "공식 문서",
           "https://magicui.design/docs"
         ],
@@ -394,9 +379,6 @@
     },
     {
       "title": "Aceternity UI",
-      "inputs": [
-        "https://ui.aceternity.com"
-      ],
       "status": "원본 참조",
       "scope": "공개 설치 색인 322행(이름 321개)을 검색할 수 있습니다. 무료 카탈로그, 유료 블록 184개, 템플릿 17개, 전체 페이지 5개, 인터랙션 19개를 대조했습니다. 이전 문서 주소 12개의 404와 현재 경로를 기록했고, 개별 설치와 미리보기는 제작자에게 연결합니다.",
       "local": [
@@ -406,6 +388,10 @@
         ]
       ],
       "refs": [
+        [
+          "Website",
+          "https://ui.aceternity.com"
+        ],
         [
           "공식 색인",
           "https://ui.aceternity.com/registry/registry.json"
@@ -418,9 +404,6 @@
     },
     {
       "title": "21st.dev",
-      "inputs": [
-        "https://21st.dev"
-      ],
       "status": "원본 참조",
       "scope": "마켓플레이스 이용 조건에 따라 커뮤니티 디렉터리를 연결했습니다. 개별 항목 전체의 목록과 미리보기는 여기서 제공하지 않습니다.",
       "local": [
@@ -430,6 +413,10 @@
         ]
       ],
       "refs": [
+        [
+          "Website",
+          "https://21st.dev"
+        ],
         [
           "커뮤니티 디렉터리",
           "https://21st.dev/community/components"
@@ -442,10 +429,6 @@
     },
     {
       "title": "UI UX Pro Max",
-      "inputs": [
-        "https://www.uupm.cc/",
-        "~/Projects/references/ui-ux-pro-max-skill"
-      ],
       "status": "일부 실행",
       "scope": "저장소의 CSV 35개와 사이트 갤러리 CSV 107행을 각각 대조했습니다. 39개는 공개 데모로, 미구현 68개는 분류·스타일 자료로 찾을 수 있습니다. 색상값이 있는 행은 역할별 색면을 표시합니다.",
       "local": [
@@ -464,6 +447,10 @@
       ],
       "refs": [
         [
+          "Website",
+          "https://www.uupm.cc/"
+        ],
+        [
           "공식 사이트",
           "https://www.uupm.cc/#styles"
         ],
@@ -475,11 +462,8 @@
     },
     {
       "title": "Griffin · AI for Designers",
-      "inputs": [
-        "https://griffinwooldridge.com/ai-for-..."
-      ],
       "status": "원본 참조",
-      "scope": "잘린 주소를 제작자 홈과 영상 원문의 전체 링크로 확인했습니다. 공개 페이지에서 목차 5개와 대기 명단을 볼 수 있습니다. 가이드 본문은 미확인입니다.",
+      "scope": "공개 소개 페이지의 목차 다섯 개를 수록한다. 가이드 본문은 수록 범위 밖이다.",
       "local": [
         [
           "출처 노트",
@@ -503,9 +487,6 @@
     },
     {
       "title": "Griffin Wooldridge",
-      "inputs": [
-        "https://www.griffinwooldridge.com/"
-      ],
       "status": "원본 참조",
       "scope": "제작자 포트폴리오의 공개 사례 연구 5개와 콘셉트 사이트 7개를 각각 연결했습니다.",
       "local": [
@@ -515,6 +496,10 @@
         ]
       ],
       "refs": [
+        [
+          "Portfolio",
+          "https://www.griffinwooldridge.com/"
+        ],
         [
           "작품 색인",
           "https://griffinwooldridge.com/design"
@@ -526,52 +511,9 @@
       ]
     },
     {
-      "title": "Griffin · 연락 및 소셜",
-      "inputs": [
-        "griffin@griffinwooldridge.com",
-        "https://www.x.com/GriffinWDesigns",
-        "/ griffinwooldridge1",
-        "/ griffin.wooldridge1",
-        "/ griffinwooldridge1",
-        "/ griffinwooldridge"
-      ],
-      "status": "서비스·연락",
-      "scope": "동명이 있는 소셜 표기를 원본 YouTube 설명의 전체 URL과 대조했습니다. 순서대로 Instagram, TikTok, Facebook, LinkedIn입니다. 이메일과 X도 제작자의 연락 경로입니다.",
-      "local": [],
-      "refs": [
-        [
-          "영상 원문",
-          "https://www.youtube.com/watch?v=zsCGS-Yzjnw"
-        ],
-        [
-          "X",
-          "https://x.com/GriffinWDesigns"
-        ],
-        [
-          "Instagram",
-          "https://www.instagram.com/griffinwooldridge1"
-        ],
-        [
-          "TikTok",
-          "https://www.tiktok.com/@griffin.wooldridge1"
-        ],
-        [
-          "Facebook",
-          "https://www.facebook.com/griffinwooldridge1"
-        ],
-        [
-          "LinkedIn",
-          "https://www.linkedin.com/in/griffinwooldridge/"
-        ]
-      ]
-    },
-    {
       "title": "Mobbin",
-      "inputs": [
-        "https://mobbin.com/griffin"
-      ],
       "status": "원본 참조",
-      "scope": "추천 주소가 가입 화면으로 이동했습니다(307 → 200). 공개 탐색 입구 6개, 웹 UI 요소 분류 15개와 개별 화면·플로우 예시를 연결했습니다. 구독 영역과 라이브러리 전체 화면 수는 미검증입니다.",
+      "scope": "웹과 모바일 탐색 화면 6곳, 웹 UI 요소 분류 15개, 화면·플로우 예시를 제공한다. 구독 자료는 Mobbin에서 열람한다.",
       "local": [
         [
           "공개 분류와 예시",
@@ -602,58 +544,13 @@
         [
           "Explore mobile flows",
           "https://mobbin.com/explore/mobile/flows"
-        ],
-        [
-          "추천 링크 최종 목적지",
-          "https://mobbin.com/signup"
         ]
-      ],
-      "redirects": [
-        {
-          "host": "mobbin.com",
-          "path": "/griffin",
-          "status": 307
-        },
-        {
-          "host": "mobbin.com",
-          "path": "/signup",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "title": "Claude Code",
-      "inputs": [
-        "https://claude.ai/referral/QKgwnTDdgw"
-      ],
-      "status": "목적지 미확정",
-      "scope": "원본 영상에 적힌 추천 주소는 쿠키 없는 HTTP 확인에서 403으로 응답했습니다. 소개된 제품은 Claude Code이며 추천의 최종 주소·유효성은 미확인입니다.",
-      "local": [],
-      "refs": [
-        [
-          "제품",
-          "https://claude.com/product/claude-code"
-        ],
-        [
-          "영상 원문",
-          "https://www.youtube.com/watch?v=zsCGS-Yzjnw"
-        ]
-      ],
-      "redirects": [
-        {
-          "host": "claude.ai",
-          "path": "/referral/QKgwnTDdgw",
-          "status": 403
-        }
       ]
     },
     {
       "title": "Framer",
-      "inputs": [
-        "https://framer.link/griffin-wooldridge"
-      ],
       "status": "원본 참조",
-      "scope": "추천 주소가 Framer 홈으로 연결됐습니다(302 → 307 → 200). 공개 템플릿 분류 10개와 세부 분류 40개, 컴포넌트 분류 17개, 마켓플레이스 4개 입구와 실제 상품 예시 2개를 연결했습니다. 개별 판매 자산 전체는 원본에서 탐색합니다.",
+      "scope": "마켓플레이스 4곳에서 템플릿 분류 10개와 세부 분류 40개, 컴포넌트 분류 17개, 상품 예시 2개를 탐색한다. 전체 상품은 Framer에서 열람한다.",
       "local": [
         [
           "공개 분류와 예시",
@@ -676,37 +573,13 @@
         [
           "Vectors",
           "https://www.framer.com/marketplace/vectors/"
-        ],
-        [
-          "추천 링크 최종 목적지",
-          "https://www.framer.com/"
         ]
-      ],
-      "redirects": [
-        {
-          "host": "framer.link",
-          "path": "/griffin-wooldridge",
-          "status": 302
-        },
-        {
-          "host": "framer.com",
-          "path": "/",
-          "status": 307
-        },
-        {
-          "host": "www.framer.com",
-          "path": "/",
-          "status": 200
-        }
       ]
     },
     {
       "title": "Granola",
-      "inputs": [
-        "https://go.granola.ai/griffin-wooldridge"
-      ],
-      "status": "서비스·연락",
-      "scope": "추천 주소가 Granola 홈으로 연결되는 것을 확인했습니다(302 → 200). 회의 노트의 템플릿과 레시피를 제공하는 서비스입니다.",
+      "status": "원본 참조",
+      "scope": "회의 노트의 구조를 살펴볼 수 있는 공식 템플릿과 레시피.",
       "local": [],
       "refs": [
         [
@@ -716,32 +589,13 @@
         [
           "Recipes",
           "https://docs.granola.ai/help-center/getting-more-from-your-notes/recipes"
-        ],
-        [
-          "추천 링크 최종 목적지",
-          "https://www.granola.ai/"
         ]
-      ],
-      "redirects": [
-        {
-          "host": "go.granola.ai",
-          "path": "/griffin-wooldridge",
-          "status": 302
-        },
-        {
-          "host": "www.granola.ai",
-          "path": "/",
-          "status": 200
-        }
       ]
     },
     {
       "title": "Anything",
-      "inputs": [
-        "https://anything.link/griffin-wooldridge"
-      ],
       "status": "원본 참조",
-      "scope": "추천 주소는 Anything 홈으로 연결됐습니다(302 → 307 → 200). 마켓플레이스와 쇼케이스의 공개 입구를 확인했습니다. 개별 목록을 재확인한 HTTP 요청은 429였으며 전체 분모는 미확정입니다.",
+      "scope": "템플릿 마켓플레이스와 커뮤니티 쇼케이스를 제공한다. 개별 작품은 원본에서 열람한다.",
       "local": [],
       "refs": [
         [
@@ -751,52 +605,45 @@
         [
           "Community Showcase",
           "https://www.createanything.com/showcase"
-        ],
-        [
-          "추천 링크 최종 목적지",
-          "https://www.anything.com/"
         ]
-      ],
-      "redirects": [
-        {
-          "host": "anything.link",
-          "path": "/griffin-wooldridge",
-          "status": 302
-        },
-        {
-          "host": "anything.com",
-          "path": "/",
-          "status": 307
-        },
-        {
-          "host": "www.anything.com",
-          "path": "/",
-          "status": 200
-        }
       ]
     },
     {
-      "title": "로컬 참고 저장소",
-      "inputs": [
-        "~/Projects/references"
-      ],
+      "title": "디자인 가이드와 참고 저장소",
       "status": "원본 참조",
-      "scope": "Awwwards-mcp, Astryx, Awesome DESIGN.md, Impeccable, Taste Skill, UI UX Pro Max 여섯 체크아웃을 확인했습니다. 소스·디자인 가이드의 대표 파일과 리비전은 출처 노트에 있습니다.",
+      "scope": "인터페이스, 모션, 디자인 시스템을 다루는 공개 저장소의 가이드와 고정 리비전의 원본 파일.",
       "local": [
         [
-          "출처 노트",
-          "#/sources"
+          "Awwwards MCP",
+          "#/source/awwwards"
+        ],
+        [
+          "Astryx",
+          "#/source/astryx"
+        ],
+        [
+          "Awesome DESIGN.md",
+          "#/source/design-md"
+        ],
+        [
+          "Impeccable",
+          "#/source/impeccable"
+        ],
+        [
+          "Taste Skill",
+          "#/source/taste"
+        ],
+        [
+          "UI UX Pro Max · 역할별 색상 데이터",
+          "#/source/uupm-colors"
         ]
       ],
       "refs": []
     },
     {
-      "title": "로컬 영상 1편 · UI",
-      "inputs": [
-        "~/Downloads/바이브코더가-반드시-알아야-할-필수-용어-24가지.mp4"
-      ],
+      "title": "UI 용어집",
       "status": "목록·실행",
-      "scope": "원본 파일 지문을 대조했습니다. 영상에 나오는 UI 용어 24개를 각각 실행 표본으로 연결했습니다.",
+      "scope": "레이아웃, 컴포넌트, 효과를 다루는 UI 용어 24개를 실행 예제와 함께 제공한다.",
       "local": [
         [
           "용어와 표본",
@@ -806,12 +653,9 @@
       "refs": []
     },
     {
-      "title": "로컬 영상 2편 · 모션",
-      "inputs": [
-        "~/Downloads/바이브코더가-반드시-알아야-할-필수-용어-24가지-2탄.mp4"
-      ],
+      "title": "모션 용어집",
       "status": "목록·실행",
-      "scope": "원본 파일 지문을 대조했습니다. 영상에 나오는 모션 용어 24개를 각각 실행 표본과 조작 모드에 연결했습니다.",
+      "scope": "모션 용어 24개에서 해당 예제와 조작 모드로 이동한다.",
       "local": [
         [
           "용어와 표본",

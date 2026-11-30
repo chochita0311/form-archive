@@ -304,12 +304,12 @@ function renderSourceList() {
 function renderLinkRows() {
   const {entries}=window.formArchiveCatalog.requestedLinks;
   const terms=words(field.value), status=current.params.get("status");
-  const matches=entries.filter(row=>(!status||row.status===status||row.statusKey===status)&&terms.every(term=>normalize([row.title,row.status,row.scope,...row.inputs,...(row.refs||[]).flat(),...(row.local||[]).map(([name])=>name)].join(" ")).includes(term)));
+  const matches=entries.filter(row=>(!status||row.status===status||row.statusKey===status)&&terms.every(term=>normalize([row.title,row.status,row.scope,...row.refs.flat(),...row.local.map(([name])=>name)].join(" ")).includes(term)));
   document.querySelector("#link-count").textContent=matches.length+" source groups";
   document.querySelector("#link-rows").innerHTML=matches.map(row=>{
-    const local=(row.local||[]).map(([name,href])=>'<a href="'+esc(href)+'">'+esc(name)+'</a>').join("");
-    const refs=(row.refs||[]).map(([name,href])=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>').join("");
-    return '<article class="link-audit"><header><strong>'+esc(row.title)+'</strong><span>'+esc(row.status)+'</span></header><div><p>'+esc(row.scope)+'</p><div class="audit-actions">'+local+refs+'</div><details><summary>Original input</summary>'+row.inputs.map(input=>'<code>'+esc(input)+'</code>').join("")+'</details></div></article>';
+    const local=row.local.map(([name,href])=>'<a href="'+esc(href)+'">'+esc(name)+'</a>').join("");
+    const refs=row.refs.map(([name,href])=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>').join("");
+    return '<article class="link-audit"><header><strong>'+esc(row.title)+'</strong><span>'+esc(row.status)+'</span></header><div><p>'+esc(row.scope)+'</p><div class="audit-actions">'+local+refs+'</div></div></article>';
   }).join("")||'<p class="empty">No links match your search.</p>';
 }
 function linkAudit() {
@@ -317,7 +317,7 @@ function linkAudit() {
   field.placeholder="Search sources, URLs, and coverage";field.setAttribute("aria-label",field.placeholder);
   const {date,entries}=window.formArchiveCatalog.requestedLinks;
   const statuses=[...new Map(entries.map(row=>[row.status,row.statusKey])).entries()];
-  main.innerHTML='<header class="catalog-heading"><h1>Source coverage</h1><p>'+esc(date)+'  · Submitted sources and their available material.</p></header><div class="catalog-filters"><label>Coverage <select id="link-status"><option value="">All</option>'+statuses.map(([s,key])=>'<option value="'+esc(s)+'"'+([s,key].includes(current.params.get("status"))?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></label><span class="count" id="link-count" role="status"></span></div><div id="link-rows"></div>';
+  main.innerHTML='<header class="catalog-heading"><h1>Source coverage</h1><p>Explore the examples and original references available for each source. Coverage as of '+esc(date)+'.</p></header><div class="catalog-filters"><label>Coverage <select id="link-status"><option value="">All</option>'+statuses.map(([s,key])=>'<option value="'+esc(s)+'"'+([s,key].includes(current.params.get("status"))?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></label><span class="count" id="link-count" role="status"></span></div><div id="link-rows"></div>';
   document.getElementById("link-status").onchange=event=>{
     const p=new URLSearchParams(current.params);
     if(event.target.value)p.set("status",event.target.value);else p.delete("status");
@@ -326,17 +326,25 @@ function linkAudit() {
   renderLinkRows();
 }
 function sourceList() {
-  updateNav("sources"); const kind=current.params.get("kind"); activeSourceKind = sources.find(s=>s.kind===kind||s.kindKey===kind)?.kind || kind || "";
-  main.innerHTML = '<header class="lead"><h1>Source notes</h1><p>Libraries, design references, and local recordings used in the collection.</p></header><section class="source-catalog" aria-label="Sources"><div class="filters" id="source-kinds">' + ["",...new Set(sources.map(s=>s.kind))].map(kind => '<button data-kind="' + esc(kind) + '" aria-pressed="' + (activeSourceKind === kind) + '">' + esc(kind || "All") + '</button>').join("") + '</div><p class="counts-line" id="source-count" role="status"></p><div class="source-list" id="source-results"></div></section>';
+  updateNav("sources");
+  const requestedKind = current.params.get("kind");
+  const kind = ["Local video", "로컬 영상"].includes(requestedKind) ? "Video glossary" : requestedKind;
+  activeSourceKind = sources.find(s=>s.kind===kind||s.kindKey===kind)?.kind || kind || "";
+  main.innerHTML = '<header class="lead"><h1>Source notes</h1><p>Libraries, design references, and glossaries linked to the examples.</p></header><section class="source-catalog" aria-label="Sources"><div class="filters" id="source-kinds">' + ["",...new Set(sources.map(s=>s.kind))].map(kind => '<button data-kind="' + esc(kind) + '" aria-pressed="' + (activeSourceKind === kind) + '">' + esc(kind || "All") + '</button>').join("") + '</div><p class="counts-line" id="source-count" role="status"></p><div class="source-list" id="source-results"></div></section>';
   renderSourceList();
 }
 function sourceDetail(source) {
   updateNav("sources","",source.name);
   listingHash = location.hash;
   const ids = sourceItems(source);
+  const attribution = [
+    source.checkedAt && "Checked " + source.checkedAt,
+    source.license && "Repository license " + source.license,
+    source.author && "Author " + source.author
+  ].filter(Boolean).map(esc).join("  · ");
   main.innerHTML = '<a class="back" href="#/sources">Back to sources</a><div class="source-body"><header class="detail-head"><div><div class="eyeline">' + esc(source.kind) + '</div><h1>' + esc(source.name) + '</h1><p>' + esc(source.note) + '</p></div></header>' +
     (source.url ? '<div class="tag-links"><a target="_blank" rel="noopener noreferrer" href="' + esc(source.url) + '">Open source</a>' + (source.permalink ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(source.permalink) + '">File at the pinned revision</a>' : '') + '</div>' : "") +
-    block("Source record",'<p>Checked ' + esc(source.checkedAt) + (source.license ? '  · Repository license ' + esc(source.license) : '') + (source.author ? '  · Author ' + esc(source.author) : '') + '</p>' + (source.file ? '<p><code>' + esc(source.repo ? "references/" + source.repo + "/" + source.file : source.file) + '</code></p><p><code>' + (source.rev ? "Git " : "SHA-256 ") + esc(source.rev || source.sha256) + '</code></p>' + (source.rev && source.fileSha256 ? '<p><code>SHA-256 ' + esc(source.fileSha256) + '</code></p>' : '') : '')) +
+    block("Source record",'<p>' + attribution + '</p>' + (source.rev && source.file ? '<p><code>' + esc(source.file) + '</code></p><p><code>Git ' + esc(source.rev) + '</code></p>' + (source.fileSha256 ? '<p><code>SHA-256 ' + esc(source.fileSha256) + '</code></p>' : '') : '')) +
     (source.terms ? block("Video terms and examples",'<div class="term-list">' + source.terms.map(([term,id,mode]) => '<a href="#/s/' + id + (mode ? "?mode=" + encodeURIComponent(mode) : "") + '">' + esc(term) + '</a>').join("") + '</div>') : "") +
     block("Linked specimens", ids.length ? related(ids) : "<p>A reference for collecting related examples.</p>") + '</div>';
 }

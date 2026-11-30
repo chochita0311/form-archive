@@ -34,7 +34,7 @@ for (const set of rolePalettes.sets) {
   insist(set.values.every(value => /^#[0-9a-f]{6}$/i.test(value) || /^rgba\([0-9., ]+\)$/.test(value)), "Invalid color in " + set.id);
 }
 for (const source of sources) {
-  insist(slug.test(source.id) && source.name && source.note && source.kind && source.checkedAt, "Incomplete source " + source.id);
+  insist(slug.test(source.id) && source.name && source.note && source.kind && (source.checkedAt || source.terms?.length), "Incomplete source " + source.id);
   for (const [, id] of source.terms || []) insist(byId.has(id), "Unknown term target " + id);
 }
 for (const entry of specimens) {
@@ -113,11 +113,14 @@ const palettes = JSON.parse(paletteData[1]);
 for (const palette of palettes) {
   insist(slug.test(palette.id) && palette.name && palette.colors.length && palette.colors.every(hex => /^#[0-9a-f]{6}$/i.test(hex)), "Invalid swatches " + palette.id);
 }
-const requestedLinks = await json("catalog/requested-links.json");
-for (const row of requestedLinks.entries) {
-  const {inputs, status} = row;
-  Object.assign(row, english(row), {inputs, statusKey:status});
-}
+const coverage = await json("catalog/requested-links.json");
+const requestedLinks = {
+  date: coverage.date,
+  entries: coverage.entries.map(({title, status, scope, local, refs}) => ({
+    ...english({title, status, scope, local, refs}),
+    statusKey: status
+  }))
+};
 const catalog = { families, sources, specimens, palettes, rolePalettes, requestedLinks };
 await writeFile(join(out, "catalog.js"), "window.formArchiveCatalog = " + JSON.stringify(catalog) + ";\n");
 await writeFile(join(out, "inspect.js"), "window.formArchiveInspector = " + JSON.stringify(inspector) + ";\n");
