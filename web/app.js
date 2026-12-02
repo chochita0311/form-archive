@@ -10,11 +10,12 @@ const shelf = "form-archive:saved:v1";
 let saved = new Set();
 try {
   const values = JSON.parse(localStorage.getItem(shelf) || "[]");
-  if (Array.isArray(values)) saved = new Set(values.filter(id => byId.has(id) || FACollection.index.has(id)));
+  if (Array.isArray(values)) saved = new Set(values.map(FACollection.canonicalId).filter(id => byId.has(id) || FACollection.index.has(id)));
 } catch { /* This window can still keep a selection when persistent storage is unavailable. */ }
 window.formArchiveCode = Object.create(null);
 const loadingCode = new Map();
 let listingHash = "", listOffset = 0, current = null;
+let collectionReturn;
 let detailId = "", activeTab = "anatomy", activePart = "", selectedCode = "markup", liveValues = "";
 let activeSourceKind = "", downloadUrl = "", noticeTimer;
 
@@ -22,7 +23,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;"
 function route() {
   const [path, query = ""] = (location.hash.slice(1) || "/").split("?");
   const [view = "", id = ""] = path.split("/").slice(1);
-  return { view, id, params: new URLSearchParams(query) };
+  return { view, id: view === "asset" ? FACollection.canonicalId(id) : id, params: new URLSearchParams(query) };
 }
 function announce(message) {
   const area = document.querySelector("#notice");
@@ -32,7 +33,7 @@ function announce(message) {
 }
 function saveButton(item) {
   const active = saved.has(item.id);
-  return '<button class="icon" data-save="' + item.id + '" aria-pressed="' + active + '" aria-label="' + (active ? 'Remove bookmark for ' : 'Save ') + esc(item.name) + '" title="' + (active ? "Remove bookmark" : "Save") + '">' + bookmark + '</button>';
+  return '<button class="icon" data-save="' + item.id + '" data-save-name="' + esc(item.name) + '" aria-pressed="' + active + '" aria-label="' + (active ? 'Remove bookmark for ' : 'Save ') + esc(item.name) + '" title="' + (active ? "Remove bookmark" : "Save") + '">' + bookmark + '</button>';
 }
 const icons = {
   home:'<path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
@@ -50,6 +51,8 @@ const icons = {
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
   arrow:'<path d="M4 12h15m-5-5 5 5-5 5"/>',
   left:'<path d="m15 5-7 7 7 7"/>',
+  external:'<path d="M13 4h7v7m-9 2 9-9M10 6H5v13h13v-5"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
   right:'<path d="m9 5 7 7-7 7"/>'
 };
 function icon(name) { return '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>'; }
@@ -70,7 +73,12 @@ const countOf = id => specimens.filter(item => item.family === id).length;
 const field = document.querySelector("#search");
 const directory = document.querySelector("#directory"), menu = document.querySelector("#browse-menu");
 const smallScreen = matchMedia("(max-width: 800px)");
-let paletteLimit = 18;
+function searchPrompt(label) {
+  field.setAttribute("aria-label",label);
+  field.placeholder=smallScreen.matches?"Search":label;
+}
+smallScreen.addEventListener("change",()=>searchPrompt(field.getAttribute("aria-label")));
+let extraPalettes = 0;
 const roleLibrary = window.formArchiveCatalog.rolePalettes;
 const swatchRoles = ["primary","secondary","accent","background","foreground"];
 const editions = window.formArchiveCatalog.palettes.map(p => ({
@@ -104,8 +112,7 @@ function updateNav(section, family = "", caption = "") {
   crumbs.push('<span>' + esc(title) + '</span>');
   document.querySelector("#crumb").innerHTML = crumbs.join(icon("right"));
   const placeholder = current.view === "sources" ? "Search sources" : current.view === "palettes" ? "Search palettes" : "Search elements";
-  field.placeholder = placeholder;
-  field.setAttribute("aria-label",placeholder);
+  searchPrompt(placeholder);
   field.value = ["","studio","saved","browse","sources","palettes"].includes(current.view) ? current.params.get("q") || "" : "";
 }
 function closeMenu() { if (menu.open) menu.close(); }
@@ -141,42 +148,69 @@ function card(item) {
   return '<article class="card"><div class="stage">' + stage(item) + '</div><div class="card-meta"><a class="card-title" href="' + href + '" aria-label="View details for ' + esc(item.name) + '"><h3>' + esc(item.name) + icon("right") + '</h3></a>' + saveButton(item) + '</div></article>';
 }
 function viewButtons(isList) {
-  return '<div class="view-buttons" aria-label="Display"><button data-view="grid" aria-pressed="' + !isList + '" aria-label="Preview" title="Preview">' + icon("grid") + '<span>Preview</span></button><button data-view="list" aria-pressed="' + isList + '" aria-label="List" title="List">' + icon("list") + '<span>List</span></button></div>';
+  return '<div class="view-buttons" aria-label="Display"><button data-view="grid" aria-pressed="' + !isList + '">' + icon("grid") + '<span>Preview</span></button><button data-view="list" aria-pressed="' + isList + '">' + icon("list") + '<span>List</span></button></div>';
 }
 function paletteCard(p) {
   const isProduct = p.source === "uupm";
+  const href = current.view === "palettes" && p.url.startsWith("#/asset/")
+    ? p.url + "?" + new URLSearchParams({back:"palettes" + (current.params.size ? "?" + current.params : "")})
+    : p.url;
   const bands = p.colors.map((c,i) => {
     const label = (p.labels[i] ? p.labels[i] + " · " : "") + c;
     return '<button data-color="' + esc(c) + '" style="--pigment:' + esc(c) + '" title="Copy ' + esc(label) + '" aria-label="Copy ' + esc(label) + '"></button>';
   });
-  return '<article class="palette"><div class="strips" aria-label="' + esc(p.name) + ' Color">' + bands.join("") + '</div><a href="' + p.url + '"><strong>' + esc(p.name) + '</strong><span>' + esc(isProduct ? '16 color roles' : p.colors.length + ' colors') + '</span>' + icon("right") + '</a></article>';
+  return '<article class="palette"><div class="strips" aria-label="' + esc(p.name) + ' Color">' + bands.join("") + '</div><a href="' + esc(href) + '"><strong>' + esc(p.name) + '</strong><span>' + esc(isProduct ? '16 color roles' : p.colors.length + ' colors') + '</span></a></article>';
 }
 function paletteShelf() {
   return '<section class="shelf palettes"><div class="shelf-heading"><div class="shelf-label"><h2>Color palettes</h2><span>Click a swatch to copy its hex value.</span></div><a href="#/palettes">' + allPalettes.length + ' total ' + icon("arrow") + '</a></div><div class="palette-grid">' + editions.map(paletteCard).join("") + '</div></section>';
 }
 const paletteScopes = [["","All"],["oklch","OKLCH"],["radix","Radix Colors"],["shadcn","shadcn/ui"],["studio","Form Archive"],["uupm","UI UX Pro Max"]];
+const paletteNotes = {
+  oklch: "Light and dark scales",
+  radix: "sRGB, Display P3 and alpha",
+  shadcn: "Tailwind steps 50–950",
+  studio: "Five-color sets",
+  uupm: "Five of 16 roles shown"
+};
 function renderPalettes() {
   const scope = current.params.get("source") || "", terms = words(current.params.get("q") || "");
   const matches = allPalettes.filter(p => (!scope || p.source === scope) && terms.every(term => normalize([p.name,p.ko,p.source,...(p.searchValues || p.colors)].join(" ")).includes(term)));
   document.querySelector("#palette-count").textContent = matches.length + (matches.length===1 ? " palette" : " palettes");
-  document.querySelectorAll("[data-palette-source]").forEach(b => b.setAttribute("aria-pressed", b.dataset.paletteSource === scope));
+  document.getElementById("palette-source").value=scope;
   const host = document.querySelector("#palette-sets");
+  const limit = (scope || terms.length ? 18 : 6) + extraPalettes;
+  let hasMore = false;
   host.innerHTML = paletteScopes.slice(1).map(([id,label]) => {
-    const items = matches.slice(0,paletteLimit).filter(p => p.source === id);
+    const items = matches.filter(p => p.source === id);
     if (!items.length) return "";
-    return '<section class="shelf palette-scope"><div class="shelf-heading"><h2>' + label + '</h2>' + (id === "uupm" ? '<a href="#/source/uupm-colors">Source data ' + icon("arrow") + '</a>' : '') + '</div><p class="palette-explain">' + (id === "uupm" ? 'Primary, secondary, accent, background, and text. Open a palette for all 16 roles.' : id === 'oklch' ? 'Open a Radix or Custom scale to inspect both modes and copy its CSS.' : id === 'radix' ? 'Open a scale to view sRGB, Display P3, and alpha values.' : 'Five-color studio palettes.') + '</p><div class="palette-grid">' + items.map(paletteCard).join("") + '</div></section>';
+    if (items.length > limit) hasMore = true;
+    const all = !scope && items.length > limit ? '<button type="button" class="scope-all" data-palette-source="' + id + '" aria-label="View all ' + items.length + ' ' + label + ' palettes">All ' + items.length + ' '+icon("arrow")+'</button>' : "";
+    const source = id === "uupm" && scope ? '<a href="#/source/uupm-colors">Source data</a>' : "";
+    return '<section class="palette-scope"><header><h2>' + label + '</h2><span>' + paletteNotes[id] + '</span>' + all + source + '</header><div class="palette-grid">' + items.slice(0,limit).map(paletteCard).join("") + '</div></section>';
   }).join("") || '<div class="empty"><p>No palettes match your search.</p><button class="text-action" data-palette-reset>Show all palettes</button></div>';
-  document.querySelector("#more-palettes").hidden = matches.length <= paletteLimit;
+  document.querySelector("#more-palettes").hidden = !hasMore;
+}
+function setPaletteSource(id, showAll = false) {
+  if(id)current.params.set("source",id);else current.params.delete("source");
+  replaceViewParams(current.params);
+  extraPalettes=showAll ? allPalettes.filter(p=>p.source===id).length : 0;
+  renderPalettes();
 }
 function paletteDirectory() {
   updateNav("palettes");
   listingHash = location.hash;
-  main.innerHTML = '<header class="lead"><h1>Color palettes</h1><p>Click a swatch to copy its value. Open a palette to explore the full scale.</p></header><div class="palette-tools"><div class="filters">' + paletteScopes.map(([id,label]) => '<button data-palette-source="' + id + '">' + label + '</button>').join("") + '</div><span id="palette-count" role="status"></span></div><div id="palette-sets"></div><button id="more-palettes">More palettes</button>';
+  const options=paletteScopes.map(([id,label])=>'<option value="'+id+'">'+(id?label:"All sources")+'</option>').join("");
+  main.innerHTML = '<header class="catalog-heading directory-heading"><h1>Color palettes</h1><p class="collection-intro">Color scales and role palettes for interfaces.</p></header>' +
+    '<div class="catalog-filters palette-toolbar"><label>Source<select id="palette-source" aria-label="Source">'+options+'</select></label><span class="index-count" id="palette-count" role="status"></span><a class="tool-entry" href="#/palettes/create">Palette tools '+icon("arrow")+'</a></div>' +
+    '<div id="palette-sets"></div><button id="more-palettes" type="button">More palettes</button>';
+  document.getElementById("palette-source").onchange=event=>setPaletteSource(event.target.value);
   document.querySelector("#more-palettes").onclick = () => {
-    const previous = document.querySelectorAll(".palette a").length;
-    paletteLimit += 36; renderPalettes();
-    document.querySelectorAll(".palette a")[previous]?.focus();
+    const visible = new Set([...hostLinks()].map(link => link.hash));
+    extraPalettes += 36;
+    renderPalettes();
+    [...hostLinks()].find(link => !visible.has(link.hash))?.focus();
   };
+  function hostLinks() { return document.querySelectorAll("#palette-sets .palette a"); }
   renderPalettes();
 }
 function galleryGroup(family, items, home, isList) {
@@ -274,21 +308,32 @@ function detail(item) {
   const fromPalettes = listingHash.startsWith("#/palettes") || (!listingHash && current.params.has("mode") && ["swatch-fan","role-palette"].includes(item.id));
   updateNav(fromPalettes ? "palettes" : "all",fromPalettes ? "" : item.family,item.name);
   const back = listingHash || (fromPalettes ? "#/palettes" : linkTo("",item.family));
-  main.innerHTML = '<a class="back" href="' + esc(back) + '">← ' + (back.startsWith("#/source/") ? "Source notes" : "Back to list") + '</a><header class="detail-head"><div><h1>' + esc(item.name) + '</h1><p>' + esc(item.intent) + '</p></div>' + saveButton(item) + '</header><div class="workbench"><section class="live" aria-label="Live example"><div class="live-bar"><h2>Preview</h2><a class="link" id="open-example" href="examples/' + item.id + '.html" target="_blank" rel="noopener">Open example ↗</a></div><iframe class="live-frame" id="live-frame" sandbox="allow-scripts" title="' + esc(item.name) + ' Study"></iframe></section><aside class="inspector" aria-label="Specimen details"><div class="toggle-row">' + [["anatomy","Anatomy"],["reuse","Code and export"],["origin","Source"]].map(([key,name]) => '<button data-tab="' + key + '">' + name + '</button>').join("") + '</div><div id="inspector-content"></div></aside></div><section class="related"><h2>Related elements</h2>' + related(item.related) + '</section>';
+  main.innerHTML = '<a class="back" href="' + esc(back) + '">← ' + (back.startsWith("#/source/") ? "Source notes" : "Back to list") + '</a><header class="detail-head"><div><h1>' + esc(item.name) + '</h1><p>' + esc(item.intent) + '</p></div>' + saveButton(item) + '</header><div class="workbench"><section class="live" aria-label="Live example"><div class="live-bar"><h2>Preview</h2><a class="link" id="open-example" href="examples/' + item.id + '.html" target="_blank" rel="noopener">Open example ↗</a></div><iframe class="live-frame" id="live-frame" sandbox="allow-scripts" title="' + esc(item.name) + ' Study"></iframe>' + FAPreviewEditor.markup("HTML") + '</section><aside class="inspector" aria-label="Specimen details"><div class="toggle-row">' + [["anatomy","Anatomy"],["reuse","Code and export"],["origin","Source"]].map(([key,name]) => '<button data-tab="' + key + '">' + name + '</button>').join("") + '</div><div id="inspector-content"></div></aside></div><section class="related"><h2>Related elements</h2>' + related(item.related) + '</section>';
   const frame = document.querySelector("#live-frame");
   showInspector();
   codeFor(item.id).then(code => {
     if (document.querySelector("#live-frame") !== frame) return;
     downloadUrl = URL.createObjectURL(new Blob([code.html], {type:"text/html;charset=utf-8"}));
-    const end = code.html.lastIndexOf("</body>");
     frame.onload = () => {
       syncPart();
       const mode = current.params.get("mode");
       if (mode) frame.contentWindow.postMessage({type:"form-archive:mode", value:mode, role:current.params.get("role")}, "*");
     };
-    frame.srcdoc = code.html.slice(0,end) + "<script>" + window.formArchiveInspector + "<\/script>" + code.html.slice(end);
+    function showDocument(html) {
+      const end = html.lastIndexOf("</body>");
+      frame.srcdoc = html.slice(0,end) + "<script>" + window.formArchiveInspector + "<\/script>" + html.slice(end);
+    }
+    const editedDocument = markup => code.html.replace(code.markup, () => markup);
+    showDocument(code.html);
+    FAPreviewEditor.bind(frame.parentElement.querySelector(".preview-editor"), {
+      key:"studio/" + item.id, initial:code.markup,
+      apply(markup) {
+        showDocument(markup === null ? code.html : FAPreviewEditor.localDocument(editedDocument(markup)));
+      },
+      exportValue(markup) { FACollection.download(item.id + "-edited.html",editedDocument(markup),"text/html;charset=utf-8"); }
+    });
     if (activeTab === "reuse") showInspector();
-  }).catch(error => { if (frame.isConnected) { frame.src = "examples/" + item.id + ".html"; announce(error.message); } });
+  }).catch(error => { if (frame.isConnected) { frame.parentElement.querySelector(".preview-editor").remove(); frame.src = "examples/" + item.id + ".html"; announce(error.message); } });
 }
 function sourceItems(source) {
   const ids = new Set((source.terms || []).map(([,id]) => id));
@@ -298,39 +343,59 @@ function sourceItems(source) {
 function renderSourceList() {
   const query = document.querySelector("#search").value;
   const matches = sources.filter(s => (!activeSourceKind || s.kind === activeSourceKind) && words(query).every(term => normalize([s.name,s.note,s.kind,...(s.terms||[]).map(([t])=>t)].join(" ")).includes(term)));
-  document.querySelector("#source-results").innerHTML = matches.length ? matches.map(s => '<article class="source-row"><div><a class="source-title" href="#/source/' + s.id + '">' + esc(s.name) + '</a><small>' + esc(s.kind) + '</small></div><p class="source-note">' + esc(s.note) + '</p><a class="link" href="#/source/' + s.id + '">View record</a></article>').join("") : '<div class="empty">No sources found.</div>';
-  document.querySelector("#source-count").textContent = matches.length + " sources";
+  const groups=Map.groupBy(matches,source=>source.kind);
+  const listing=[...groups].map(([kind,records])=>'<section class="reference-group"><h2>'+esc(kind)+'</h2>'+records.map(s=>
+    '<a class="source-row" href="#/source/'+esc(s.id)+'" aria-labelledby="note-'+esc(s.id)+'"><strong class="source-title" id="note-'+esc(s.id)+'">'+esc(s.name)+'</strong><span class="source-note">'+esc(s.note)+'</span>'+icon("right")+'</a>'
+  ).join("")+'</section>').join("");
+  document.querySelector("#source-results").innerHTML=listing || '<div class="empty">No sources found.</div>';
+  document.querySelector("#source-count").textContent=matches.length+(matches.length===1?" source":" sources");
 }
 function renderLinkRows() {
   const {entries}=window.formArchiveCatalog.requestedLinks;
   const terms=words(field.value), status=current.params.get("status");
   const matches=entries.filter(row=>(!status||row.status===status||row.statusKey===status)&&terms.every(term=>normalize([row.title,row.status,row.scope,...row.refs.flat(),...row.local.map(([name])=>name)].join(" ")).includes(term)));
-  document.querySelector("#link-count").textContent=matches.length+" source groups";
-  document.querySelector("#link-rows").innerHTML=matches.map(row=>{
-    const local=row.local.map(([name,href])=>'<a href="'+esc(href)+'">'+esc(name)+'</a>').join("");
-    const refs=row.refs.map(([name,href])=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>').join("");
-    return '<article class="link-audit"><header><strong>'+esc(row.title)+'</strong><span>'+esc(row.status)+'</span></header><div><p>'+esc(row.scope)+'</p><div class="audit-actions">'+local+refs+'</div></div></article>';
-  }).join("")||'<p class="empty">No links match your search.</p>';
+  document.querySelector("#link-count").textContent=matches.length+(matches.length===1?" entry":" entries");
+  document.querySelector(".further-collections").hidden=Boolean(status || terms.length);
+  function resources(title,links,external){
+    if(!links.length)return "";
+    return '<div class="coverage-resources"><h3>'+title+'</h3><ul>'+links.map(([name,href])=>'<li><a href="'+esc(href)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(name)+(external?icon("external"):'')+'</a></li>').join("")+'</ul></div>';
+  }
+  const groups=Map.groupBy(matches,row=>row.status);
+  document.querySelector("#link-rows").innerHTML=[...groups].map(([name,rows])=>'<section class="coverage-group"><h2>'+esc(name)+'</h2><div>'+rows.toSorted((a,b)=>a.title.localeCompare(b.title,"en")).map(row=>
+    '<details class="link-audit"'+(matches.length===1?' open':'')+'><summary><strong>'+esc(row.title)+'</strong>'+icon("right")+'</summary><div class="coverage-reading">'+row.scope.split("\n\n").map(paragraph=>'<p>'+esc(paragraph)+'</p>').join("")+resources("In the archive",row.local,false)+resources("Publisher links",row.refs,true)+'</div></details>'
+  ).join("")+'</div></section>').join("")||'<p class="empty">No links match your search.</p>';
 }
 function linkAudit() {
   FACollection.navigation("links","Source coverage");
-  field.placeholder="Search sources, URLs, and coverage";field.setAttribute("aria-label",field.placeholder);
-  const {date,entries}=window.formArchiveCatalog.requestedLinks;
+  searchPrompt("Search sources, URLs, and coverage");
+  const {entries,furtherCollections}=window.formArchiveCatalog.requestedLinks;
   const statuses=[...new Map(entries.map(row=>[row.status,row.statusKey])).entries()];
-  main.innerHTML='<header class="catalog-heading"><h1>Source coverage</h1><p>Explore the examples and original references available for each source. Coverage as of '+esc(date)+'.</p></header><div class="catalog-filters"><label>Coverage <select id="link-status"><option value="">All</option>'+statuses.map(([s,key])=>'<option value="'+esc(s)+'"'+([s,key].includes(current.params.get("status"))?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></label><span class="count" id="link-count" role="status"></span></div><div id="link-rows"></div>';
+  main.innerHTML='<header class="catalog-heading directory-heading"><h1>Source coverage</h1><p class="collection-intro">Find local examples, source files, and publisher links.</p></header><div class="catalog-filters coverage-filters"><label>Availability <select id="link-status" aria-label="Availability"><option value="">All</option>'+statuses.map(([s,key])=>'<option value="'+esc(s)+'"'+([s,key].includes(current.params.get("status"))?' selected':'')+'>'+esc(s)+'</option>').join("")+'</select></label><span class="index-count" id="link-count" role="status"></span></div><div id="link-rows"></div>';
   document.getElementById("link-status").onchange=event=>{
     const p=new URLSearchParams(current.params);
     if(event.target.value)p.set("status",event.target.value);else p.delete("status");
     navigate("#/links"+(p.size?"?"+p:""));
+    document.getElementById("link-status").focus({preventScroll:true});
   };
+  const further=document.createElement("details");
+  further.className="further-collections";
+  further.innerHTML='<summary>Examples on other sites'+icon("right")+'</summary><div>'+furtherCollections.map(row=>'<article><h3><a href="'+esc(row.url)+'" target="_blank" rel="noreferrer">'+esc(row.example)+icon("external")+'</a></h3><p>'+esc(row.detail)+'</p><small>'+esc(row.name)+' · <a href="'+esc(row.licenseUrl)+'" target="_blank" rel="noreferrer">'+esc(row.license)+'</a></small></article>').join("")+'</div>';
+  main.append(further);
   renderLinkRows();
 }
 function sourceList() {
   updateNav("sources");
   const requestedKind = current.params.get("kind");
   const kind = ["Local video", "로컬 영상"].includes(requestedKind) ? "Video glossary" : requestedKind;
-  activeSourceKind = sources.find(s=>s.kind===kind||s.kindKey===kind)?.kind || kind || "";
-  main.innerHTML = '<header class="lead"><h1>Source notes</h1><p>Libraries, design references, and glossaries linked to the examples.</p></header><section class="source-catalog" aria-label="Sources"><div class="filters" id="source-kinds">' + ["",...new Set(sources.map(s=>s.kind))].map(kind => '<button data-kind="' + esc(kind) + '" aria-pressed="' + (activeSourceKind === kind) + '">' + esc(kind || "All") + '</button>').join("") + '</div><p class="counts-line" id="source-count" role="status"></p><div class="source-list" id="source-results"></div></section>';
+  activeSourceKind = sources.find(s=>s.kind===kind||s.kindKey===kind)?.kind || "";
+  const options=[...new Set(sources.map(s=>s.kind))].map(kind=>'<option'+(activeSourceKind===kind?' selected':'')+'>'+esc(kind)+'</option>').join("");
+  main.innerHTML='<header class="catalog-heading directory-heading"><h1>Source notes</h1><p class="collection-intro">The libraries, references, and guides behind the examples.</p></header><div class="catalog-filters"><label>Type<select id="source-kinds" aria-label="Type"><option value="">All types</option>'+options+'</select></label><span class="index-count" id="source-count" role="status"></span></div><div id="source-results"></div>';
+  document.getElementById("source-kinds").onchange=event=>{
+    activeSourceKind=event.target.value;
+    if(activeSourceKind)current.params.set("kind",activeSourceKind);else current.params.delete("kind");
+    replaceViewParams(current.params);
+    renderSourceList();
+  };
   renderSourceList();
 }
 function sourceDetail(source) {
@@ -367,6 +432,11 @@ function renderRoute() {
   if (last && ["","saved","palettes"].includes(last.view)) listOffset = window.scrollY;
   current = route(); detailId = "";
   const {view,id} = current;
+  if (view === "asset" && ["browse","saved","palettes"].includes(last?.view)) {
+    const href = "#/" + last.view + (last.id ? "/" + last.id : "") + (last.params.size ? "?" + last.params : "");
+    collectionReturn = {href,scroll:window.scrollY};
+  }
+  const returning = last?.view === "asset" && location.hash === collectionReturn?.href;
   if (last && ["browse","saved","stories"].includes(view) && last.view===view && last.id===id && last.params.get("page")!==current.params.get("page")) {
     const filters = params => {const copy=new URLSearchParams(params); copy.delete("page"); copy.sort(); return copy.toString();};
     if (filters(last.params)===filters(current.params) && document.querySelector("#catalog-results")) {
@@ -378,14 +448,21 @@ function renderRoute() {
   else if (view === "source" && sourceById.has(id)) sourceDetail(sourceById.get(id));
   else if (view === "sources") sourceList();
   else if (view === "links") linkAudit();
-  else if (view === "palettes") { if (last?.view !== "s") paletteLimit = 18; paletteDirectory(); }
+  else if (view === "palettes" && ["create","convert"].includes(id)) FAPaletteTools.render(id,current.params);
+  else if (view === "palettes") { if (!(returning || (last?.view === "s" && location.hash === returnTo))) extraPalettes = 0; paletteDirectory(); }
   else if (view === "studio" || (!view && current.params.has("family"))) { gallery(); }
   else if ((!view && current.params.has("q")) || ["browse","asset","stories","saved",""].includes(view)) { FACollection.render(); }
   else {
     updateNav("all"); main.innerHTML = '<section class="lead"><h1>Item not found</h1><a class="link" href="#/">Browse all elements</a></section>';
   }
   document.title = (main.querySelector("h1")?.textContent || "Design element library") + " · Form Archive";
-  if (last) { main.focus({preventScroll:true}); window.scrollTo(0, last.view === "s" && (location.hash || "#/") === returnTo && ["","saved","palettes"].includes(view) ? listOffset : 0); }
+  if (last && !(view === "asset" && last.view === view && last.id === id)) {
+    const previousItem = returning && [...main.querySelectorAll('a[href^="#/asset/"]')].find(link => link.tabIndex >= 0 && link.hash.split("?")[0] === "#/asset/" + last.id);
+    (previousItem || main).focus({preventScroll:true});
+    const studioReturn = last.view === "s" && (location.hash || "#/") === returnTo && ["","saved","palettes"].includes(view);
+    window.scrollTo({top:returning ? collectionReturn.scroll : studioReturn ? listOffset : 0,behavior:"instant"});
+  }
+  if (view !== "asset") collectionReturn = undefined;
 }
 window.addEventListener("message", event => {
   if (!detailId || event.source !== document.querySelector("#live-frame")?.contentWindow || event.data?.type !== "form-archive:state") return;
@@ -423,17 +500,19 @@ document.addEventListener("click", async event => {
     let persistent = true;
     try { localStorage.setItem(shelf, JSON.stringify([...saved])); } catch { persistent = false; }
     document.querySelector("#saved-count").textContent = saved.size;
-    button.setAttribute("aria-pressed", !removing); button.setAttribute("aria-label", (removing ? "Save " : "Remove bookmark for ") + (byId.get(id)?.name || FACollection.index.get(id)?.title || id)); button.title = removing ? "Save" : "Remove bookmark";
+    button.setAttribute("aria-pressed", !removing);
+    button.setAttribute("aria-label", (removing ? "Save " : "Remove bookmark for ") + data.saveName);
+    button.title = removing ? "Save" : "Remove bookmark";
     if (current.view === "saved") { FACollection.libraryRows(); (document.querySelector("#catalog-results [data-save],#catalog-results a") || main).focus({preventScroll:true}); }
     announce(persistent ? (removing ? "Bookmark removed." : "Saved.") : "Saved for this window. Browser storage is unavailable.");
   } else if ("color" in data) {
     try { await copyText(data.color); announce(data.color + " copied"); }
     catch { announce("Color value " + data.color); }
   } else if ("paletteSource" in data || "paletteReset" in data) {
-    if (data.paletteSource) current.params.set("source",data.paletteSource); else current.params.delete("source");
     if ("paletteReset" in data) { current.params.delete("q"); field.value = ""; }
-    replaceViewParams(current.params); paletteLimit = 18; renderPalettes();
+    setPaletteSource(data.paletteSource, "paletteSource" in data);
     if ("paletteReset" in data) field.focus();
+    else document.getElementById("palette-source").focus();
   } else if ("view" in data) {
     if (data.view === "list") current.params.set("view","list"); else current.params.delete("view");
     replaceViewParams(current.params); updateNav(current.view === "saved" ? "saved" : "all",current.params.get("family") || ""); renderCards();
@@ -442,11 +521,6 @@ document.addEventListener("click", async event => {
     current.params.delete("q");
     if ("reset" in data) current.params.delete("family");
     replaceViewParams(current.params); gallery(); field.focus();
-  } else if ("kind" in data) {
-    activeSourceKind = data.kind;
-    if (data.kind) current.params.set("kind",data.kind); else current.params.delete("kind");
-    replaceViewParams(current.params);
-    document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", b === button)); renderSourceList();
   } else if ("tab" in data) {
     activeTab = data.tab; activePart = ""; syncPart(); showInspector();
   } else if ("partKey" in data) {
@@ -462,18 +536,19 @@ document.addEventListener("click", async event => {
   }
 });
 field.addEventListener("input", () => {
+  if(current.view==="palettes" && current.id){navigate("#/palettes"+(field.value?"?"+new URLSearchParams({q:field.value}):""));field.focus();return;}
   if (["browse","stories","saved"].includes(current.view) || (!current.view && !current.params.has("family"))) {
     if (!current.view) {navigate("#/browse"+(field.value?"?q="+encodeURIComponent(field.value):""));field.focus();return;}
     current.params.delete("page");if(field.value)current.params.set("q",field.value);else current.params.delete("q");
     history.replaceState(null,"","#/"+current.view+(current.id?"/"+current.id:"")+(current.params.size?"?"+ current.params:""));
-    if(current.view==="stories")FACollection.render();else FACollection.libraryRows();return;
+    FACollection.render();return;
   }
   if (!["","studio","sources","links","palettes"].includes(current.view)) return;
   if (field.value) current.params.set("q",field.value); else current.params.delete("q");
   replaceViewParams(current.params);
   if (current.view === "links") renderLinkRows();
   else if (current.view === "sources") renderSourceList();
-  else if (current.view === "palettes") { paletteLimit = 18; renderPalettes(); }
+  else if (current.view === "palettes") { extraPalettes = 0; renderPalettes(); }
   else renderCards();
 });
 document.querySelector("#find").onsubmit = event => {

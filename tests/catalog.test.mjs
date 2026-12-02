@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
+import { makeScale,convertCSS } from "../web/palette-tools.js";
 
 const root = new URL("../", import.meta.url);
 const read = file => readFile(new URL(file, root), "utf8");
@@ -11,7 +13,109 @@ const sources = await json("catalog/sources.json");
 const records = (await Promise.all(families.map(f => json("catalog/" + f.id + ".json")))).flat();
 const byId = new Map(records.map(item => [item.id, item]));
 const files = await readdir(new URL("specimens/", root));
+
+test("palette scales include the base, stay in gamut and distinguish lightness steps",()=>{
+  for(const seed of ["#000000","#ffffff","#635bce"])for(const space of ["srgb","p3"]){
+    const shades=makeScale(seed,11,space);
+    assert.deepEqual(shades.map(s=>s.step),[50,100,200,300,400,500,600,700,800,900,950]);
+    const base=shades.find(s=>s.base);
+    assert.equal(base.color.to("srgb").toString({format:"hex",collapse:false}),seed);
+    assert.ok(shades.every((s,i)=>s.color.inGamut(space,.0001) && (!i || s.color.coords[0]<shades[i-1].color.coords[0])));
+  }
+  assert.ok(makeScale("color(display-p3 1 0 0)",7,"p3").find(s=>s.base).color.inGamut("srgb")===false);
+  assert.throws(()=>makeScale("#fff8",11,"srgb"));
+  assert.throws(()=>makeScale("#fff",2,"srgb"));
+});
+
+test("CSS conversion preserves selectors, strings, URLs, scopes and translucent colors",()=>{
+  const css='#abc { /* #123 */ --ink: #abcd; content: "#123"; mask: url(#fff); }\n@media (prefers-color-scheme: dark) { .swatch { background: linear-gradient(rgb(0 0 0), var(--end, #fff)); } }';
+  const ok=convertCSS(css,"oklch");
+  assert.equal(ok.colors.size,3);
+  assert.match(ok.css,/--ink: oklch\([^;]+ \/ 0\.866667\)/);
+  assert.equal(convertCSS(ok.css,"hex").css,css.replace("#abcd;","#aabbccdd;").replace("rgb(0 0 0)","#000000").replace("--end, #fff","--end, #ffffff"));
+  assert.equal(convertCSS("a {color:var(--current);}", "hex").colors.size,0);
+  assert.throws(()=>convertCSS(":root {","oklch"));
+});
+
+test("every component card with a preview has a current local poster",async()=>{
+  const window={};
+  runInNewContext(await read("dist/library/index.js"),{window});
+  const files=new Set(await readdir(new URL("dist/library/component-previews/",root)));
+  for(const item of window.FAIndex.list.filter(row=>row.kind==="component")){
+    for(const ref of item.refs.filter(ref=>ref.preview)){
+      const poster=ref.preview.poster;
+      assert.ok(poster?.light,ref.p+"/"+ref.id+" needs npm run capture:components and a rebuild");
+      for(const image of Object.values(poster))assert.ok(files.has(image),image);
+    }
+  }
+});
 const privateSourceDetail = /~\/|\/(?:Users|home)\/[^/]+\/|[a-z]:\\Users\\|[\w.+%-]+@[\w.-]+\.[a-z]{2,}/i;
+
+test("all source files offered by the built file pickers resolve to readable local content",async()=>{
+  async function chunk(file){
+    let value;
+    runInNewContext(await read("dist/library/"+file+".js"),{FAData:(_,data)=>{value=data;}});
+    return value;
+  }
+  const needed=new Map();
+  const collect=(provider,files)=>{
+    if(!needed.has(provider))needed.set(provider,new Set());
+    for(const file of files.filter(Boolean))needed.get(provider).add(file);
+  };
+  for(const filename of await readdir(new URL("dist/library/data/",root))){
+    const provider=filename.replace(/-\d+\.js$/,"");
+    for(const row of await chunk("data/"+filename.slice(0,-3))){
+      collect(provider,row.sourceFiles||[]);
+      if(row.studyFile)collect("form-archive",[row.studyFile]);
+      for(const impl of row.implementations||[]){
+        collect(provider,[...(impl.files||[]),impl.docs]);
+        for(const ex of impl.examples||[])collect(provider,[ex.displayFile,ex.previewFile,ex.file,...(ex.files||[])]);
+      }
+      for(const item of row.registryCatalog?.items||[]){assert.ok(item.sourceFiles?.length,item.id);collect("7ovr",item.sourceFiles);}
+    }
+  }
+  for(const [provider,files] of needed){
+    if(!files.size)continue;
+    const index=await chunk("src/"+provider),shards=new Map();
+    for(const file of files){
+      const number=index[file];assert.ok(Number.isInteger(number),provider+"/"+file);
+      if(!shards.has(number))shards.set(number,await chunk("src/"+provider+"-"+number));
+      const body=shards.get(number)[file];
+      assert.ok(typeof body==="string" && body.trim(),provider+"/"+file);
+      if(provider==="form-archive")assert.equal(body,await read("dist/library/"+file),file+" must run the code offered by the reader");
+    }
+  }
+});
+
+test("NumberFlow and Vaul preview adaptations keep the publisher files available",async()=>{
+  for(const [provider,cases] of [
+    ["number-flow",new Set(["hero","suffix","motion-for-react","grouping","activity","countdown"])],
+    ["vaul",new Set(["different-directions","controlled","default-open","without-scaled-background"])]
+  ]){
+    const originals=await json("vendor/"+provider+"/files.json");
+    let rows;
+    runInNewContext(await read("dist/library/data/"+provider+"-0.js"),{FAData:(_,data)=>{rows=data;}});
+    const covered=new Set();
+    for(const row of rows)for(const impl of row.implementations||[])for(const example of impl.examples||[]){
+      if(impl.id!=="original" || !cases.has(example.id))continue;
+      assert.ok(originals[example.file],example.file);
+      assert.notEqual(example.file,example.previewFile);
+      assert.ok(example.previewFile && example.module,example.id);
+      covered.add(example.id);
+    }
+    assert.deepEqual(covered,cases);
+  }
+});
+
+test("the offline entry references the current build of each script and stylesheet", async () => {
+  const shell = await read("web/index.html"), entry = await read("dist/index.html");
+  const assets = [...shell.matchAll(/(?:src|href)="([\w./-]+\.(?:css|js))"/g)].map(match => match[1]);
+  assert.ok(assets.includes("library/examples.js"));
+  for (const file of assets) {
+    const digest = createHash("sha256").update(await readFile(new URL("dist/" + file, root))).digest("hex").slice(0,12);
+    assert.ok(entry.includes('"' + file + '?v=' + digest + '"'), file);
+  }
+});
 
 test("each standalone specimen belongs to one searchable record", () => {
   const html = files.filter(file => file.endsWith(".html")).map(file => file.slice(0, -5));
@@ -110,7 +214,7 @@ test("imports preserve the published inventories and keep each provider implemen
   const variants=astryx.records.flatMap(r=>r.implementations[0].examples);
   const publicExamples=new Set(variants.filter(e=>/^(example|showcase)-/.test(e.id)).map(e=>e.id));
   assert.equal(publicExamples.size,684);
-  assert.equal((await json("vendor/astryx/stories.json")).length,3292);
+  assert.equal((await json("vendor/astryx/stories.json")).length,3305);
   assert.equal(loading.records.length,36);const scales=oklch.records.filter(r=>r.kind==="palette");assert.equal(scales.length,37);
   assert.equal(oklch.records.find(r=>r.id==="gamut-visualizer").specimen,"oklch-gamut");
   for(const mode of ["light","dark"])assert.equal(scales.reduce((sum,r)=>sum+r[mode].length,0),355);
@@ -126,8 +230,13 @@ test("imports preserve the published inventories and keep each provider implemen
   assert.equal(new Set(allRefs).size,allRefs.length);
   for(const [p,meta] of Object.entries(index.providers)){
     const {records}=await json("catalog/providers/"+p+".json");
-    assert.equal(meta.count,records.length,p);
-    assert.equal(records.length,allRefs.filter(s=>s.startsWith(p+"/")).length,p);
+    const expected=new Set(records.map(r=>{
+      const target=index.assetAliases[p+"-"+r.id];
+      const ref=target?index.list.find(group=>group.id===target).refs.find(ref=>ref.p===p):r;
+      return p+"/"+ref.id;
+    }));
+    assert.equal(meta.count,expected.size,p);
+    assert.deepEqual([...allRefs.filter(s=>s.startsWith(p+"/"))].sort(),[...expected].sort(),p);
     if(!records.some(r=>r.implementations?.some(i=>i.files?.length||i.examples?.some(e=>e.file))))continue;
     const files=await json("vendor/"+p+"/files.json");
     for(const r of records)for(const i of r.implementations||[])for(const file of [...(i.files||[]),...i.examples.flatMap(e=>[e.file,e.entry].filter(Boolean))])assert.ok(Object.hasOwn(files,file),p+"/"+r.id+"/"+file);
@@ -153,7 +262,7 @@ test("source coverage links to public references and working examples", async ()
   });
   runInNewContext(await read("dist/library/index.js"),{window});
   const {providers,list}=window.FAIndex, units=new Map(list.map(item=>[item.id,item]));
-  const expected=["Astryx","Jakub Krehel","OKLCH Gamut Visualizer","OKLCH Color Palettes","loading.dev","shadcn/ui","Base UI","Radix UI","Sonner","Vaul","cmdk","NumberFlow","Emil Kowalski · pick-ui-library","Beautiful UI","RareUI → ShitUI","Magic UI","Aceternity UI","21st.dev","UI UX Pro Max","Griffin · AI for Designers","Griffin Wooldridge","Mobbin","Framer","Granola","Anything","디자인 가이드와 참고 저장소","UI 용어집","모션 용어집"];
+  const expected=["Astryx","Jakub Krehel","OKLCH Gamut Visualizer","OKLCH Color Palettes","loading.dev","shadcn/ui","Base UI","Radix UI","Sonner","Vaul","cmdk","NumberFlow","Emil Kowalski · pick-ui-library","Beautiful UI","RareUI → ShitUI","Magic UI","Aceternity UI","21st.dev","Motion","UI UX Pro Max","Griffin · AI for Designers","Griffin Wooldridge","Mobbin","Framer","Granola","Anything","디자인 가이드와 참고 저장소","UI 용어집","모션 용어집"];
   assert.deepEqual(audit.entries.map(r=>r.title),expected);
   for(const row of audit.entries){
     assert.ok((row.local.length || row.refs.length) && row.scope && row.status,row.title);
@@ -184,7 +293,7 @@ test("source coverage links to public references and working examples", async ()
         assert.ok(providers[p],link);
         if(searchParams.has("group"))assert.ok(list.some(r=>r.refs.some(f=>f.p===p&&f.group===searchParams.get("group"))),link);
       }
-      if(view==="palettes")assert.ok(["shadcn","oklch","radix"].includes(searchParams.get("source")),link);
+      if(view==="palettes")assert.ok(["create","convert"].includes(id) || ["shadcn","oklch","radix"].includes(searchParams.get("source")),link);
     }
   }
 });
@@ -207,6 +316,28 @@ test("Radix Icons and Colors retain each installed export and both gamut encodin
   }
   assert.deepEqual([...seen].sort(),Object.keys(colors).sort());
   assert.equal([...seen].reduce((n,key)=>n+Object.keys(colors[key]).length,0),3024);
+});
+
+test("Motion retains every public gallery ID and separates recordings from local repository examples",async()=>{
+  const {records}=await json("catalog/providers/motion.json");
+  const ids=records.map(row=>row.id).sort();
+  assert.equal(createHash("sha256").update(ids.join("\n")).digest("hex"),"ea20fbc44b5aaea26b038e205eb9eb41870dc9c7538776649745134a24eeb055");
+  const access={},platform={},files=await json("vendor/motion/files.json");
+  for(const row of records){
+    assert.equal(row.url,"https://motion.dev/examples/"+row.id);
+    const gallery=row.motionGallery;
+    assert.match(gallery.clip,/^https:\/\/images\.motion\.dev\/examples\/.+\.mp4$/);
+    access[gallery.access]=(access[gallery.access]||0)+1;
+    platform[gallery.platform]=(platform[gallery.platform]||0)+1;
+    for(const impl of row.implementations||[])for(const example of impl.examples){
+      assert.equal(gallery.access,"Free");
+      assert.ok(files[example.file]);
+      assert.equal(example.url.split("/blob/")[1].slice(41),example.file);
+    }
+  }
+  assert.deepEqual(access,{"Free":184,"Motion+":350,"Account demo":17});
+  assert.deepEqual(platform,{"JavaScript":131,"React":256,"Vue":164});
+  assert.equal(Object.keys(files).length,7);
 });
 
 test("extended public indexes retain named placements, source identity and upstream access distinctions", async () => {
@@ -235,7 +366,7 @@ test("extended public indexes retain named placements, source identity and upstr
   }
   const presets=Object.assign({},...Object.values(scopes.createPresets));
   for(const [id,url] of Object.entries(presets))assert.equal(shadcn.find(r=>r.id==="preset-"+id)?.url,url);
-  const directory=shadcn.filter(r=>r.group==="Registry Directory");assert.equal(directory.length,613);
+  const directory=shadcn.filter(r=>r.group==="Registry Directory");assert.equal(directory.length,631);
   assert.equal(digest(directory.map(r=>[r.title,r.url,r.fields["설치 URL 형식"]].join("\t"))),scopes.directory.identitySha256);
   const stories=await json("vendor/astryx/stories.json");assert.equal(digest(stories.map(x=>x.id)),baseline.astryx.storyIndex.identitySha256);
   const registry=(await json("catalog/providers/aceternity-ui.json")).records.flatMap(r=>r.registryEntries||[]);
@@ -248,10 +379,53 @@ test("extended public indexes retain named placements, source identity and upstr
   }
   const numberFlow=(await json("catalog/providers/number-flow.json")).records;
   const other=numberFlow.flatMap(r=>r.implementations.filter(i=>["vue","svelte","vanilla"].includes(i.id)).flatMap(i=>i.examples));
-  assert.equal(other.length,11);assert.ok(other.every(e=>e.file&&!e.entry));
+  assert.equal(other.length,11);assert.ok(other.every(e=>e.file && e.entry===e.file));
 });
 
-test("all browse topics and recorded source previews ship with the normal offline build", async () => {
+test("Aceternity registry blocks resolve to one described, searchable gallery item with an offline study", async () => {
+  const {records} = await json("catalog/providers/aceternity-ui.json");
+  const {aceternityBlocks} = await json("catalog/reading-sources.json");
+  const window = {};
+  runInNewContext(await read("dist/library/index.js"), {window});
+  const {assetAliases, list} = window.FAIndex;
+  const prefix = "aceternity-ui-";
+  const index = new Map(list.map(group => [group.id, group]));
+  const listings = records.filter(row => row.id.startsWith("registry-") && row.kind === "block");
+  assert.equal(listings.length, 11);
+  const standaloneStudies=["background-with-skewed-rectangles","background-with-skewed-lines","background-grid-with-dots"];
+  assert.equal(Object.keys(aceternityBlocks).length, listings.length+standaloneStudies.length);
+  for(const id of standaloneStudies){
+    const ref=index.get(prefix+id).refs[0];
+    assert.equal(ref.local,"Archive study");
+    assert.equal(ref.formerGroup,undefined);
+    assert.equal(assetAliases[prefix+"registry-"+id],undefined);
+  }
+  assert.equal(assetAliases[prefix+"registry-background-dots-masked"], prefix+"background-with-dots-masked");
+  for (const source of listings) {
+    const alias = prefix + source.id;
+    const group = index.get(assetAliases[alias]);
+    assert.ok(group && !index.has(alias), alias);
+    assert.ok(group.terms.includes(alias), alias);
+    const [ref] = group.refs;
+    const study = aceternityBlocks[ref.id];
+    const gallery = records.find(row => row.id === ref.id);
+    assert.equal(study.registryId, source.registryEntries[0].id);
+    assert.deepEqual([...ref.formerGroup], [source.group, "Registry · Installable items"]);
+    assert.equal(ref.local, "Archive study");
+    let item;
+    runInNewContext(await read("dist/library/data/aceternity-ui-"+ref.b+".js"), {FAData(_, rows) { item=rows.find(row=>row.id===ref.id); }});
+    assert.equal(item.title, gallery.title);
+    assert.equal(item.url, gallery.url);
+    assert.match(item.url, /^https:\/\/ui\.aceternity\.com\/blocks\//);
+    assert.equal(item.archiveStudy, study.study);
+    assert.equal(item.description, study.description);
+    assert.notEqual(item.description, source.description);
+    assert.equal(item.fields["Scope of use"], "paid");
+    assert.deepEqual(JSON.parse(JSON.stringify(item.registryEntries)),source.registryEntries);
+  }
+});
+
+test("browse topics, reference links and archived media ship with the offline build", async () => {
   const window = {};
   runInNewContext(await read("dist/library/index.js"), {window});
   const {list, topics} = window.FAIndex;
@@ -266,11 +440,45 @@ test("all browse topics and recorded source previews ship with the normal offlin
   const media = [...Object.values(reading.magicSections), ...items];
   assert.equal(items.length, 248);
   assert.equal(new Set(items.map(item=>item.id)).size, items.length);
-  assert.equal(Object.keys(reading.magicSections).length, 98);
+  const pro=list.filter(row=>row.refs.some(ref=>ref.p==="magic-ui" && reading.magicSections[ref.id]));
+  assert.equal(pro.length,98);
+  assert.equal(pro.filter(row=>row.refs[0].local==="Publisher demo").length,88);
+  for(const row of pro){
+    const ref=row.refs[0],study=reading.magicSections[ref.id].study;
+    assert.equal(ref.publisherPoster,reading.magicSections[ref.id].poster);
+    if(study){
+      assert.equal(ref.local,"Archive study");
+      assert.equal(ref.studyFile,"studies/"+study+".html");
+      assert.equal(ref.runnable,true);
+    }else assert.equal(ref.studyFile,undefined);
+  }
+  const motion=list.flatMap(row=>row.refs.filter(ref=>ref.p==="motion"));
+  const studies=motion.filter(ref=>ref.studyFile);
+  const variations=Object.values(await json("catalog/motion-patterns.json")).flat();
+  assert.equal(new Set(variations).size,variations.length);
+  const expectedPatterns=new Set([...variations,...Object.keys(reading.motionStudies)]);
+  const expected=motion.filter(ref=>ref.count===undefined && expectedPatterns.has(ref.id.replace(/^(js|react|vue)-/,"")));
+  assert.deepEqual(studies.map(ref=>ref.id).sort(),expected.map(ref=>ref.id).sort());
+  assert.equal(motion.filter(ref=>ref.runnable && !ref.studyFile && !["Related example","Motion example"].includes(ref.local)).length,7);
+  for(const asset of list.filter(asset=>asset.motion)){
+    const ref=asset.refs[0];
+    assert.ok(ref.runnable || asset.motion.access==="Free",ref.id);
+  }
+  for(const [pattern,file] of Object.entries(reading.motionStudies)){
+    const refs=studies.filter(ref=>ref.id.replace(/^(js|react|vue)-/,"")===pattern);
+    assert.ok(refs.length,pattern);
+    assert.ok(refs.every(ref=>ref.runnable && ref.studyFile==="studies/"+file.replace(/^studio\//,"")+".html"),pattern);
+    if(file.startsWith("studio/"))assert.equal(await read("dist/library/"+refs[0].studyFile),await read("dist/examples/"+file.slice(7)+".html"));
+  }
+  assert.equal(Object.keys(reading.magicSections).length,98);
   assert.equal(Object.keys(reading.guideNotes).length, 41);
   assert.equal(Object.keys(reading.landingPurposes).length, 34);
   const paths = media.flatMap(item => [item.poster, item.recording].filter(Boolean));
-  assert.equal(paths.length, 346);
+  assert.equal(paths.length, 347);
+  const cards=Object.values(reading.magicSections).filter(entry=>entry.slug.startsWith("animated-feature-card-"));
+  assert.equal(cards.length,10);
+  assert.ok(cards.every(entry=>entry.description && entry.description!==entry.heading));
+  assert.deepEqual(cards.filter(entry=>entry.recording).map(entry=>entry.slug).sort(),["animated-feature-card-2","animated-feature-card-3"]);
   for (const file of paths) {
     const source = await readFile(new URL("vendor/"+file,root));
     const bundled = await readFile(new URL("dist/library/"+file,root));

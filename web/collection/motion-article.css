@@ -1,0 +1,13 @@
+:root {
+  color-scheme:dark;
+  --background:#0b1011;--foreground:#f3f4f1;--text:var(--foreground);--feint-text:#a1acab;--foreground-feint:var(--feint-text);
+  --layer:#192122;--inset:#090c0c;--border:#3a4544;--divider:var(--border);--accent:#9ce8f5;
+  --paper:#fff;--ink:#111;--white:#fff;--black:#000;--font-sans:system-ui,sans-serif;--font-mono:ui-monospace,monospace;
+  --hue-0:#ffda32;--hue-1:#ff3f77;--hue-2:#ff168b;--hue-3:#9d52ff;--hue-4:#4785ff;--hue-5:#38caf4;--hue-6:#86ecd2;
+  --hue-1-transparent:#ff3f7733;--hue-2-transparent:#ff168b33;--hue-3-transparent:#9d52ff33;--hue-4-transparent:#4785ff33;--hue-5-transparent:#38caf433;--hue-6-transparent:#86ecd233;
+  font:15px/1.4 var(--font-sans);background:var(--background);color:var(--foreground);
+}
+* {box-sizing:border-box}
+body {margin:0;min-height:100vh;min-height:100dvh;display:grid;align-items:center;justify-items:center}
+#mount {width:100%;display:grid;place-items:center}
+button,input,select {font:inherit}

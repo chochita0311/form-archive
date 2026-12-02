@@ -1,0 +1,21 @@
+<style>
+  main { display: grid; justify-items: center; gap: 27px; }
+  .mark { width: 48px; height: 48px; background: var(--accent); border-radius: 7px; }
+  button { padding: 5px 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; font-size: 13px; }
+</style>
+<main><span class="mark" aria-hidden="true"></span><button type="button">Replay keyframes</button></main>
+<script>
+  const mark = document.querySelector(".mark");
+  function play() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    mark.getAnimations().forEach(animation => animation.cancel());
+    mark.animate([
+      { transform: "scale(1) rotate(0deg)", borderRadius: "7px" },
+      { transform: "scale(1.25) rotate(0deg)", borderRadius: "50%", offset: .32 },
+      { transform: "scale(1.25) rotate(90deg)", borderRadius: "7px", offset: .68 },
+      { transform: "scale(1) rotate(180deg)", borderRadius: "7px" }
+    ], { duration: 1250, easing: "ease-in-out" });
+  }
+  document.querySelector("button").onclick = play;
+  play();
+</script>

@@ -15,6 +15,9 @@ for p in core["providers"]:
     save(p["id"],dict(title=p["title"],url=p["indexUrl"],version=p.get("latestVersionObserved") or "2026-11-29",license=p.get("license"),source=p.get("repositoryUrl") or p["indexUrl"],coverage=p["coverage"]),rows)
 catalog=read_json(e/"additional-design.json"); sources=read_json(e/"additional-design/import-sources.json")["providers"]
 for pid,meta in catalog["providers"].items():
+    # The hand-curated 21st.dev directory belongs to catalog/providers/21st-dev.json.
+    if pid=="21st-dev":
+        continue
     rows=[]; files={}; owned=sources.get(pid,{}); support=owned.get("items",{})
     prefixes={"magic-ui":"additional-design/sources/magic/apps/www/","beautifului":"additional-design/sources/beautifului/"}
     def addFile(ref):
@@ -65,6 +68,4 @@ for pid,meta in catalog["providers"].items():
             rec["implementations"]=[imp]
         if any(r["id"]==rec["id"] for r in rows):rec["id"]=slug(original)+"-"+id
         rows.append(rec)
-    if not rows and pid=="21st-dev":
-        rows=[dict(id="community-directory",title="Community Components",kind="reference",group="Marketplace",description="커뮤니티 원본에서 탐색하는 디렉터리입니다. 개별 상품의 이용 조건은 제작자 페이지에 표시됩니다.",url=meta["catalogUrl"],fields={"이용 조건":"https://21st.dev/terms"})]
     save(pid,dict(title=meta["title"],url=meta["catalogUrl"],source=meta["catalogUrl"],license=meta["license"],version=meta.get("sourceTreeSha","2026-11-29"),coverage=meta["coverage"]),rows,files if files else None)

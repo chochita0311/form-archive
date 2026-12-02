@@ -160,7 +160,7 @@
     "typesetSourceOnly": 3,
     "createBuiltins": 24,
     "createShuffle": 25,
-    "directoryNamespaces": 613
+    "directoryNamespaces": 631
   },
   "publicAssets": {
     "/avatars/shadcn.jpg": "avatars/shadcn.jpg",
@@ -46470,6 +46470,276 @@
       "fields": {
         "레지스트리 이름": "@corsair-ui",
         "설치 URL 형식": "https://kevingirelli.github.io/corsair-ui/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-ashutoshdm1",
+      "title": "@ashutoshdm1",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://www.ashutoshtiwari.is-a.dev/labs",
+      "description": "Tactile UI experiments, crafted micro-interactions, canvas particle physics, command palettes, and design engineering primitives by Ashutosh Tiwari.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@ashutoshdm1",
+        "설치 URL 형식": "https://www.ashutoshtiwari.is-a.dev/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-calmui",
+      "title": "@calmui",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://calmui.dev",
+      "description": "Free, open source shadcn/ui blocks and components built on Base UI. Hero sections, pricing, features, testimonials, footers and more, ready to copy or install.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@calmui",
+        "설치 URL 형식": "https://calmui.dev/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-chartslibraryui",
+      "title": "@chartslibraryui",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://chartslibraryui.com",
+      "description": "React chart components for finance, SaaS and analytics dashboards. One dependency-free file each on a small shared core; 26 free under MIT.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@chartslibraryui",
+        "설치 URL 형식": "https://chartslibraryui.com/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-doto-ui",
+      "title": "@doto-ui",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://doto-ui.ahmadraza.cv",
+      "description": "Dot-matrix React components inspired by Nothing OS",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@doto-ui",
+        "설치 URL 형식": "https://doto-ui.ahmadraza.cv/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-kino",
+      "title": "@kino",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://kinoui.com",
+      "description": "Motion-first React components built on ui-sdk, with docs your coding agent can read and controls an agent in your app can use.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@kino",
+        "설치 URL 형식": "https://kinoui.com/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-klar",
+      "title": "@klar",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://klar.run",
+      "description": "110 hand-drawn React charts in plain SVG with no chart library underneath: candlestick, Kaplan–Meier, flame graph, Sankey, vol surface and the everyday ones, light and dark. Plus 12 complete example dashboards, an npm package and an MCP server for AI coding tools.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@klar",
+        "설치 URL 형식": "https://klar.run/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-mangacn",
+      "title": "@mangacn",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://mangacn.romain-sonnet.fr/",
+      "description": "shadcn/ui, inked like a manga. The whole set redrawn in ink and screentone, manga pieces (speech bubbles, panels, speed lines, SFX) and 14 full interfaces. Radix or Base UI.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@mangacn",
+        "설치 URL 형식": "https://mangacn.romain-sonnet.fr/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-mcpblocks",
+      "title": "@mcpblocks",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://mcpblocks.dev",
+      "description": "Claude-native React UI components and host tokens for MCP Apps, built on Tailwind CSS v4 with mobile safe areas and conformance checks.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@mcpblocks",
+        "설치 URL 형식": "https://mcpblocks.dev/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-ombak",
+      "title": "@ombak",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://ombakui.com",
+      "description": "Motion components, blocks and templates for React: scroll, GSAP and canvas effects that follow your shadcn theme.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@ombak",
+        "설치 URL 형식": "https://ombakui.com/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-react95-ui",
+      "title": "@react95-ui",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://react95-ui.hjjam100.workers.dev/",
+      "description": "Windows 95 components for Tailwind CSS v4: a port of React95 plus the rest of shadcn/ui in the same look, for Radix UI or Base UI. Bevel utilities, 59 themes and optional pixel fonts.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@react95-ui",
+        "설치 URL 형식": "https://react95-ui.hjjam100.workers.dev/r/{style}/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-reacthive",
+      "title": "@reacthive",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://reacthive.dev/components",
+      "description": "Interactions that make people stop scrolling. WebGL fabric, scroll galleries, sliders and cursor effects for Next.js and Tailwind CSS v4. Free, MIT.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@reacthive",
+        "설치 URL 형식": "https://reacthive.dev/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-riff",
+      "title": "@riff",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://sarthakmishra.com/riff-ui",
+      "description": "Standalone React 19 components with native CSS and microinteractions: a dock, video player, file tree, diagrams and more. Copy the source into your project and own it. MIT.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@riff",
+        "설치 URL 형식": "https://sarthakmishra.com/riff-ui/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-shipwithamir",
+      "title": "@shipwithamir",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://shipwithamir.com",
+      "description": "Interactive GitHub contribution activity graph with theme customization, tooltip inspection, and zero hydration mismatch.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@shipwithamir",
+        "설치 URL 형식": "https://shipwithamir.com/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-sunui",
+      "title": "@sunui",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://sunui.synvize.com",
+      "description": "Animated React and Tailwind blocks built with craft: real springs, a pressed state on everything, quiet layered shadows. Product pages, campaigns, feedback, navigation and free motion libraries under MIT, with Pro scenes behind a license key.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@sunui",
+        "설치 URL 형식": "https://sunui.synvize.com/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-themesdev",
+      "title": "@themesdev",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://www.themes.dev/ui/",
+      "description": "166 free shadcn/ui blocks and components for Tailwind CSS v4: heroes, pricing, forms, FAQs, tables, footers and more, light and dark. MIT licensed, installs with no account.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@themesdev",
+        "설치 URL 형식": "https://www.themes.dev/r/ui/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-ui-patterns",
+      "title": "@ui-patterns",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://ui-patterns.stereobooster.com",
+      "description": "Components and hooks focused on UX and interaction: the small details that make an interface feel right, not just work.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@ui-patterns",
+        "설치 URL 형식": "https://ui-patterns.stereobooster.com/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-uiloft",
+      "title": "@uiloft",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://uiloft.dev",
+      "description": "Animated React + Tailwind components, page sections and templates, each previewed live. Free items install with no key; paid ones need a UI Loft license key.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@uiloft",
+        "설치 URL 형식": "https://uiloft.dev/r/{name}.json"
+      },
+      "implementations": []
+    },
+    {
+      "id": "directory-zyx1121",
+      "title": "@zyx1121",
+      "kind": "reference",
+      "group": "Registry Directory",
+      "url": "https://ui.zyx.tw",
+      "description": "A terminal-style design system on Base UI: one monospace font, one soft white theme, five type sizes, one corner radius, page motion and a Next.js starter.",
+      "access": "link",
+      "linkLabel": "등록된 홈페이지",
+      "fields": {
+        "레지스트리 이름": "@zyx1121",
+        "설치 URL 형식": "https://ui.zyx.tw/r/{name}.json"
       },
       "implementations": []
     }

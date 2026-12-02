@@ -1,0 +1,18 @@
+<style>
+  main {height:12rem;justify-content:stretch;align-content:stretch;touch-action:none;overflow:hidden}
+  button {position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border:0;border-radius:3px;background:#ffdb26;cursor:grab;touch-action:none}
+  button:active {cursor:grabbing;translate:none}
+</style>
+<main data-pattern="{{pattern}}"><button aria-label="Drag the square or use the arrow keys"></button></main>
+<script>
+  const box=document.querySelector("button"),stage=document.querySelector("main");
+  let x=0,y=0,start;
+  function move(nx,ny){
+    const dx=(stage.clientWidth-box.offsetWidth)/2,dy=(stage.clientHeight-box.offsetHeight)/2;
+    x=Math.max(-dx,Math.min(dx,nx));y=Math.max(-dy,Math.min(dy,ny));box.style.transform="translate("+x+"px,"+y+"px)";
+  }
+  box.onpointerdown=e=>{start={x:e.clientX-x,y:e.clientY-y};box.setPointerCapture(e.pointerId);};
+  box.onpointermove=e=>{if(start)move(e.clientX-start.x,e.clientY-start.y);};
+  box.onlostpointercapture=()=>{start=null;};
+  box.onkeydown=e=>{const keys={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(keys[e.key]){e.preventDefault();move(x+keys[e.key][0],y+keys[e.key][1]);}};
+</script>

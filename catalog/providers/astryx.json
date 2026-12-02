@@ -1424,7 +1424,7 @@
       "useTypeahead"
     ],
     "deployment": "dpl_7kjwMwkoREJ1W9Zfr34pdtajrRoy",
-    "storyCount": 3292,
+    "storyCount": 3305,
     "themePresets": [
       "neutral",
       "butter",
@@ -23408,6 +23408,12 @@
               "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-timeinput--styling-parts&viewMode=story",
               "title": "Core/TimeInput",
               "id": "core-timeinput--styling-parts"
+            },
+            {
+              "name": "Option Layouts",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-selector--option-layouts&viewMode=story",
+              "title": "Core/Selector",
+              "id": "core-selector--option-layouts"
             }
           ],
           "reference": [
@@ -25654,6 +25660,12 @@
               "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-lightbox--open-viewer&viewMode=story",
               "title": "Core/Lightbox",
               "id": "core-lightbox--open-viewer"
+            },
+            {
+              "name": "Gallery With Clipped Inline Block Caption Fixture",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-lightbox--gallery-with-clipped-inline-block-caption-fixture&viewMode=story",
+              "title": "Core/Lightbox",
+              "id": "core-lightbox--gallery-with-clipped-inline-block-caption-fixture"
             }
           ],
           "reference": [
@@ -30731,6 +30743,12 @@
               "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-overflowlist--wide-row&viewMode=story",
               "title": "Core/OverflowList",
               "id": "core-overflowlist--wide-row"
+            },
+            {
+              "name": "Items With Tooltips",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-overflowlist--items-with-tooltips&viewMode=story",
+              "title": "Core/OverflowList",
+              "id": "core-overflowlist--items-with-tooltips"
             }
           ],
           "reference": [
@@ -35876,6 +35894,18 @@
               "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-selectablecard--disabled&viewMode=story",
               "title": "Core/SelectableCard",
               "id": "core-selectablecard--disabled"
+            },
+            {
+              "name": "Long Text",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-selectablecard--long-text&viewMode=story",
+              "title": "Core/SelectableCard",
+              "id": "core-selectablecard--long-text"
+            },
+            {
+              "name": "Narrow Width",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-selectablecard--narrow-width&viewMode=story",
+              "title": "Core/SelectableCard",
+              "id": "core-selectablecard--narrow-width"
             }
           ],
           "reference": [
@@ -36651,6 +36681,12 @@
               "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-selector--inside-tab-stop-container&viewMode=story",
               "title": "Core/Selector",
               "id": "core-selector--inside-tab-stop-container"
+            },
+            {
+              "name": "Option Layouts",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-selector--option-layouts&viewMode=story",
+              "title": "Core/Selector",
+              "id": "core-selector--option-layouts"
             }
           ],
           "reference": [
@@ -37084,6 +37120,18 @@
               "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-sidenav--inline-ref-collapse&viewMode=story",
               "title": "Core/SideNav",
               "id": "core-sidenav--inline-ref-collapse"
+            },
+            {
+              "name": "Collapse Button Outside",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-sidenav--collapse-button-outside&viewMode=story",
+              "title": "Core/SideNav",
+              "id": "core-sidenav--collapse-button-outside"
+            },
+            {
+              "name": "Collapsed Header with Menu",
+              "url": "https://astryx.atmeta.com/storybook/iframe.html?id=core-sidenav--collapsed-header-menu&viewMode=story",
+              "title": "Core/SideNav",
+              "id": "core-sidenav--collapsed-header-menu"
             }
           ],
           "reference": [

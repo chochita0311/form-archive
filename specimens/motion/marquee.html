@@ -1,0 +1,27 @@
+<style>
+ main {width:min(100%,26rem);display:grid;justify-items:center;gap:10px}
+ .window {position:relative;overflow:hidden;width:100%;padding:8px 0;touch-action:pan-y;mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent)}
+ .belt {display:flex;width:max-content;gap:12px;will-change:transform}
+ .set {display:flex;gap:12px}.set span {border:1px solid var(--rule);border-radius:5px;padding:9px 13px;white-space:nowrap;background:var(--paper);color:var(--ink)}
+ .vertical {height:95px;mask-image:linear-gradient(to bottom,transparent,#000 15% 85%,transparent)}.vertical .belt,.vertical .set {flex-direction:column;align-items:center;width:100%}
+ .hover span:hover {background:var(--ink);color:var(--paper)}
+ button {border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+</style>
+<main data-pattern="{{pattern}}"><div class="window" tabindex="0" aria-label="Scrolling index"><div class="belt"></div></div><button type="button">Pause</button></main>
+<script>
+  const main=document.querySelector("main"),mode=main.dataset.pattern,view=main.querySelector(".window"),belt=main.querySelector(".belt"),button=main.querySelector("button");
+  const vertical=mode==="ticker-y-axis";view.classList.toggle("vertical",vertical);view.classList.toggle("hover",mode==="ticker-text-hover-effect");
+  const titles=["Type","Objects","Print","Motion","Index","Studies"];
+  for(let n=0;n<3;n++){const set=document.createElement("div");set.className="set";if(n)set.setAttribute("aria-hidden","true");
+    titles.forEach(label=>{const span=document.createElement("span");span.textContent=label;set.append(span);});belt.append(set);}
+  let offset=0,last=0,run=0,velocity=mode==="ticker-rtl"?-32:32,drag=null,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function paint(){const extent=(vertical?belt.firstChild.offsetHeight:belt.firstChild.offsetWidth)+12,normalized=((offset%extent)+extent)%extent;belt.style.transform="translate"+(vertical?"Y":"X")+"("+(-normalized)+"px)";
+    if(mode==="ticker-use-ticker-item"){const bounds=view.getBoundingClientRect();for(const el of belt.querySelectorAll("span")){const r=el.getBoundingClientRect();el.style.opacity=String(Math.max(.25,1-Math.abs(r.left+r.width/2-bounds.left-bounds.width/2)/bounds.width*1.6));}}}
+  function tick(time){const dt=last?Math.min(64,time-last):0;last=time;if(drag===null)offset+=dt*velocity/1000;paint();run=requestAnimationFrame(tick);}
+  function toggle(){cancelAnimationFrame(run);last=0;if(!paused)run=requestAnimationFrame(tick);button.textContent=paused?"Play":"Pause";}
+  button.onclick=()=>{paused=!paused;toggle();};view.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();offset+=e.key==="ArrowRight"?40:-40;paint();}};
+  if(mode==="ticker-draggable"){view.style.cursor="grab";view.onpointerdown=e=>{drag=[e.clientX,offset];view.setPointerCapture(e.pointerId);};view.onpointermove=e=>{if(drag){offset=drag[1]+drag[0]-e.clientX;paint();}};view.onpointerup=view.onpointercancel=()=>drag=null;}
+  if(mode==="ticker-cursor")view.onpointermove=e=>{const r=view.getBoundingClientRect();velocity=(e.clientX-r.left-r.width/2)/r.width*160;};
+  if(mode==="ticker-scroll")view.addEventListener("wheel",e=>{offset+=e.deltaY+e.deltaX;paint();},{passive:true});
+  paint();toggle();
+</script>

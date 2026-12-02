@@ -1,4 +1,20 @@
 {
+  "motionStudies": {
+    "accordion": "accordion",
+    "add-to-basket": "add-to-basket",
+    "characters-remaining": "characters-remaining",
+    "drag-constraints": "drag-constraints",
+    "hold-to-confirm": "hold-to-confirm",
+    "image-reveal-slider": "image-reveal-slider",
+    "keyframes": "keyframes",
+    "path-drawing": "studio/path-study",
+    "split-text-mask": "split-text-mask",
+    "spring": "studio/spring-bounce",
+    "stagger": "studio/stagger-reveal",
+    "state-updates": "state-updates",
+    "tab-select": "tab-select",
+    "ticker": "studio/marquee-loop"
+  },
   "magicSections": {
     "pro-section-header-3": {
       "slug": "header-3",
@@ -495,65 +511,96 @@
       "heading": "Hero Section"
     },
     "pro-section-animated-feature-card-1": {
+      "study": "notification-layers",
+      "studyLabel": "Layered notifications",
       "slug": "animated-feature-card-1",
       "url": "https://pro.magicui.design/preview/animated-feature-card-1",
       "poster": "reading-media/magic/animated-feature-card-1.jpg",
-      "heading": "Notifications"
+      "heading": "Notifications",
+      "description": "Overlapping notification cards show the sender and a short message preview."
     },
     "pro-section-animated-feature-card-3": {
+      "study": "writing-suggestion",
+      "studyLabel": "Writing suggestion",
       "slug": "animated-feature-card-3",
       "url": "https://pro.magicui.design/preview/animated-feature-card-3",
       "poster": "reading-media/magic/animated-feature-card-3.jpg",
-      "heading": "Josh"
+      "heading": "Josh",
+      "description": "Hover over the message to reveal a writing suggestion above it.",
+      "recording": "reading-media/magic/card-3-hover.mp4"
     },
     "pro-section-animated-feature-card-2": {
+      "study": "notification-feed",
+      "studyLabel": "Scrolling notification feed",
       "slug": "animated-feature-card-2",
       "url": "https://pro.magicui.design/preview/animated-feature-card-2",
       "poster": "reading-media/magic/animated-feature-card-2.jpg",
       "heading": "Notifications",
-      "recording": "reading-media/magic/card-2-hover.mp4"
+      "recording": "reading-media/magic/card-2-hover.mp4",
+      "description": "A stack of notifications slides upward on hover to reveal the next message."
     },
     "pro-section-animated-feature-card-4": {
+      "study": "profile-spread",
+      "studyLabel": "Profile fan",
       "slug": "animated-feature-card-4",
       "url": "https://pro.magicui.design/preview/animated-feature-card-4",
       "poster": "reading-media/magic/animated-feature-card-4.jpg",
-      "heading": "Social"
+      "heading": "Social",
+      "description": "Three profile cards fan out around the person in front."
     },
     "pro-section-animated-feature-card-5": {
+      "study": "growth-chart",
+      "studyLabel": "Growth chart",
       "slug": "animated-feature-card-5",
       "url": "https://pro.magicui.design/preview/animated-feature-card-5",
       "poster": "reading-media/magic/animated-feature-card-5.jpg",
-      "heading": "Growth"
+      "heading": "Growth",
+      "description": "A percentage sits above a rising area chart."
     },
     "pro-section-animated-feature-card-6": {
+      "study": "share-cards",
+      "studyLabel": "Shared message cards",
       "slug": "animated-feature-card-6",
       "url": "https://pro.magicui.design/preview/animated-feature-card-6",
       "poster": "reading-media/magic/animated-feature-card-6.jpg",
-      "heading": "Share"
+      "heading": "Share",
+      "description": "A compact message preview illustrates sharing a result with someone else."
     },
     "pro-section-animated-feature-card-7": {
+      "study": "integrations",
+      "studyLabel": "Integration tiles",
       "slug": "animated-feature-card-7",
       "url": "https://pro.magicui.design/preview/animated-feature-card-7",
       "poster": "reading-media/magic/animated-feature-card-7.jpg",
-      "heading": "Integrations"
+      "heading": "Integrations",
+      "description": "Rows of app icons illustrate the available integrations."
     },
     "pro-section-animated-feature-card-9": {
+      "study": "payment-alerts",
+      "studyLabel": "Payment alerts",
       "slug": "animated-feature-card-9",
       "url": "https://pro.magicui.design/preview/animated-feature-card-9",
       "poster": "reading-media/magic/animated-feature-card-9.jpg",
-      "heading": "Notifications"
+      "heading": "Notifications",
+      "description": "A payment notification pairs the event with its sender and timestamp."
     },
     "pro-section-animated-feature-card-8": {
+      "study": "comment-reply",
+      "studyLabel": "Comment and reply",
       "slug": "animated-feature-card-8",
       "url": "https://pro.magicui.design/preview/animated-feature-card-8",
       "poster": "reading-media/magic/animated-feature-card-8.jpg",
-      "heading": "Mary"
+      "heading": "Mary",
+      "description": "A comment and its reply show how a conversation fits inside a card."
     },
     "pro-section-animated-feature-card-10": {
+      "study": "contributor-grid",
+      "studyLabel": "Contributor showcase",
       "slug": "animated-feature-card-10",
       "url": "https://pro.magicui.design/preview/animated-feature-card-10",
       "poster": "reading-media/magic/animated-feature-card-10.jpg",
-      "heading": "Magic UI let's you build amazing websites with all your friends."
+      "heading": "Magic UI let's you build amazing websites with all your friends.",
+      "description": "A group of contributor profiles links to their work."
     },
     "pro-section-carousel-1": {
       "slug": "carousel-1",
@@ -4368,5 +4415,77 @@
     "landing-32": "Keep the introductory visual and a single decision at the center of the page.",
     "landing-33": "Establish credibility with specific evidence before asking visitors to take the next step.",
     "landing-34": "Show an operational product through a live preview or status, followed by its metrics and workflow."
+  },
+  "aceternityBlocks": {
+    "background-with-skewed-rectangles": {
+      "registryId": "background-with-skewed-rectangles",
+      "study": "perspective-grid",
+      "description": "Two rectangular grids tilt toward a shared horizon. Adjust the angle and cell width to see how the depth changes."
+    },
+    "background-with-skewed-lines": {
+      "registryId": "background-with-skewed-lines",
+      "study": "diagonal-lines",
+      "description": "Diagonal rules fade toward the center, leaving a quiet area for text."
+    },
+    "background-grid-with-dots": {
+      "registryId": "background-grid-with-dots",
+      "study": "grid-dots",
+      "description": "A dot marks each intersection in a fine grid. Change the spacing or remove the radial fade."
+    },
+    "background-with-dots-masked-vertical": {
+      "registryId": "background-dots-masked-vertical",
+      "study": "vertical-dots",
+      "description": "Dots are most visible at the top and fade down the page. Use the transition where a hero section meets the content below."
+    },
+    "background-with-dots-masked": {
+      "registryId": "background-dots-masked",
+      "study": "radial-dots",
+      "description": "A field of dots is strongest at the center and fades toward every edge. A radial mask softens the background without fading the content above it."
+    },
+    "background-with-dots": {
+      "registryId": "background-dots",
+      "study": "dots",
+      "description": "An even field of dots adds texture behind a heading or a panel. The dots keep the same strength across the surface."
+    },
+    "background-with-noise-grid": {
+      "registryId": "background-noise-grid",
+      "study": "grain-strips",
+      "description": "Vertical bands catch alternating light and shade, with a fine grain across the surface. The band width determines how many strips fit."
+    },
+    "frequently-asked-questions-with-accordion": {
+      "registryId": "frequently-asked-questions-accordion",
+      "study": "faq",
+      "description": "A heading introduces the FAQ on the left. Each question on the right opens its answer underneath, keeping the other questions in view."
+    },
+    "huge-footer-with-grid": {
+      "registryId": "footer-with-grid",
+      "study": "footer",
+      "description": "Four columns of links sit alongside a brand area and a newsletter form. Grouping the destinations helps readers scan a long footer."
+    },
+    "symmetric-bento-grid": {
+      "registryId": "bento-grid-example-three",
+      "study": "feature-grid",
+      "description": "Five feature cards give more space to selected subjects. The original illustrates a deployment workflow with animated connections and a globe."
+    },
+    "text-animation-blur-fade-in": {
+      "registryId": "text-animation-blur-fade-in-demo",
+      "study": "blur",
+      "description": "Words sharpen and fade into view in sequence when a heading enters the viewport."
+    },
+    "text-animation-flipping-words": {
+      "registryId": "text-animation-flipping-words-demo",
+      "study": "flip",
+      "description": "A changing word turns into view with a short blur. Stable text around it keeps the sentence readable as the word changes."
+    },
+    "text-animation-typewriter-effect": {
+      "registryId": "text-animation-typewriter-effect-demo",
+      "study": "typewriter",
+      "description": "A cursor follows the text as letters appear one at a time. The original can also delete text before typing the next phrase."
+    },
+    "three-column-with-images": {
+      "registryId": "three-columns-with-images",
+      "study": "image-grid",
+      "description": "Five cards share three columns. Product images lead each card, and the captions shift on hover."
+    }
   }
 }

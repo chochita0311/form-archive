@@ -1,0 +1,25 @@
+<style>
+  .tools {padding:4px;display:flex;gap:3px;background:var(--surface);border-radius:7px}
+  button {display:grid;place-items:center;min-width:34px;height:32px;border:0;background:transparent;padding:5px}
+  button[aria-pressed=true] {background:#414651}
+  i {display:grid;gap:3px;width:14px}
+  i b {width:100%;height:1.5px;background:currentColor}i b:nth-child(2){width:60%}
+  [data-align=center] b {justify-self:center}[data-align=right] b {justify-self:end}
+  button.primary {background:var(--tint);padding-inline:.6rem}.tools output:not(:empty){align-self:center;font-size:.78rem}
+</style>
+<main data-pattern="{{pattern}}"><div class="tools" role="group" aria-label="Text alignment"></div></main>
+<script>
+  const tools=document.querySelector(".tools");
+  for(const align of ["left","center","right"]){
+    const b=document.createElement("button");b.dataset.align=align;b.setAttribute("aria-label","Align "+align);b.setAttribute("aria-pressed",String(align==="center"));
+    b.innerHTML="<i aria-hidden='true'><b></b><b></b><b></b></i>";tools.append(b);
+    b.onclick=()=>tools.querySelectorAll("[data-align]").forEach(other=>other.setAttribute("aria-pressed",String(other===b)));
+  }
+  if(document.querySelector("main").dataset.pattern.endsWith("toolbar")){
+    const bold=document.createElement("button");bold.textContent="B";bold.setAttribute("aria-label","Bold");bold.setAttribute("aria-pressed","false");
+    bold.onclick=()=>bold.setAttribute("aria-pressed",String(bold.getAttribute("aria-pressed")!=="true"));tools.prepend(bold);
+    const save=document.createElement("button");save.textContent="Save";save.className="primary";tools.append(save);
+    save.onclick=()=>{save.textContent="Saved";};
+    tools.addEventListener("click",event=>{if(!save.contains(event.target))save.textContent="Save";});
+  }
+</script>

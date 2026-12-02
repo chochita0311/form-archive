@@ -1,0 +1,12 @@
+<style>
+  .switch {position:relative;width:62px;height:34px;border-radius:20px;padding:3px;background:#263c35;transition:background .25s}
+  .switch[aria-checked=true] {background:var(--tint)}
+  .knob {display:block;width:26px;height:26px;border-radius:50%;background:#f4faf7;box-shadow:0 1px 5px #0006;transition:transform .3s cubic-bezier(.22,1.35,.4,1)}
+  .switch[aria-checked=true] .knob {transform:translateX(27px)}
+  [data-pattern="layout-animation"] {--tint:#168fa1}.switch[aria-checked=true] .knob {background:white}
+</style>
+<main data-pattern="{{pattern}}"><button class="switch" role="switch" aria-label="Enable setting" aria-checked="false"><span class="knob"></span></button></main>
+<script>
+  const toggle=document.querySelector(".switch");
+  toggle.onclick=()=>toggle.setAttribute("aria-checked",String(toggle.getAttribute("aria-checked")!=="true"));
+</script>

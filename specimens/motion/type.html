@@ -1,0 +1,44 @@
+<style>
+main {display:grid;justify-items:center;gap:16px;width:min(100%,28rem)}
+.line {min-height:2.5em;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;white-space:pre-wrap;font:600 clamp(1.3rem,5vw,2.4rem)/1.2 system-ui;letter-spacing:-.035em;text-align:center}
+.line span {display:inline-block}.line button {background:#275ee7;color:#fff;padding:10px 16px;border:0;overflow:hidden;font-size:1rem}
+button.replay {background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+</style>
+<main data-pattern="{{pattern}}"><div class="line"></div><button class="replay" type="button">Replay</button></main>
+<script>
+  const line=document.querySelector(".line"), replay=document.querySelector(".replay");
+  const mode=document.querySelector("main").dataset.pattern;
+  const phrases=mode==="split-text-japanese"?["文字がほどける"]:mode==="split-text-languages"?["안녕하세요 👋","こんにちは 🌏","Olá 👋"]:mode==="typewriter-explode"?["THREE","TWO","ONE"]:mode==="typewriter-change-content"?["Books","Posters","Editions"]:mode.includes("rolling-text")?["View collection"]:["Letters in motion"];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let pass=0;
+  function play(step=0){
+    const run=++pass, countdown=mode==="typewriter-explode";
+    const phrase=phrases[countdown?step:(run-1)%phrases.length];
+    const letters=[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(phrase)].map(s=>s.segment);
+    line.replaceChildren();line.setAttribute("aria-label",phrase);
+    const holder=mode.includes("rolling-text")?document.createElement("button"):line;
+    if(holder!==line){holder.type="button";holder.setAttribute("aria-label",phrase);holder.onclick=()=>play();line.append(holder);}
+    const chars=letters.map(letter=>{const span=document.createElement("span");span.textContent=letter===" "?"\u00a0":letter;span.setAttribute("aria-hidden","true");holder.append(span);return span;});
+    if(reduce.matches)return;
+    const nextWord=countdown && step+1<phrases.length;
+    if(nextWord)setTimeout(()=>{if(run===pass)play(step+1);},1000);
+    chars.forEach((span,i)=>{
+      const center=(chars.length-1)/2, distance=mode.endsWith("center")?Math.abs(i-center):i;
+      if(mode.startsWith("scramble")){
+        function scramble(step){if(run!==pass)return;span.textContent=step>4?letters[i]:String.fromCharCode(65+(i*13+step*7)%26);if(step<=4)setTimeout(()=>scramble(step+1),32);}
+        if(letters[i]!==" ")setTimeout(()=>scramble(0),distance*20);
+      }else if(mode.startsWith("typewriter")){
+        span.style.visibility="hidden";
+        setTimeout(()=>{if(run===pass)span.style.visibility="visible";},i*55+(mode.endsWith("natural-typing")?Math.sin(i*8)*40:0));
+        if(nextWord)span.animate([{transform:"none"},{transform:"translate("+((i-center)*9)+"px,-18px) scale(1.4)",opacity:0}],{duration:300,delay:680,fill:"forwards"});
+      }else{
+        const turn=mode.endsWith("scatter")?"translate("+((i-center)*11)+"px,"+Math.cos(i)*18+"px) rotate("+i*7+"deg)":
+          mode.endsWith("resize")?"scaleX(.35)":mode.endsWith("wavy")?"translateY(-.45em)":"translateY(.85em)";
+        span.animate([{opacity:0,transform:turn},{opacity:1,transform:"none"}],{duration:460,delay:mode==="rolling-text-button"?0:i*30,fill:"backwards",easing:"cubic-bezier(.2,.75,.25,1)"});
+      }
+    });
+  }
+  replay.onclick=()=>play();
+  if(mode.includes("hover")||mode.includes("rolling")||mode.endsWith("scatter"))line.addEventListener("pointerenter",()=>play());
+  play();
+</script>

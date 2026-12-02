@@ -1,0 +1,75 @@
+/* Locally drawn Aceternity block studies */
+.block-study{margin:0 0 22px;min-width:0}
+.block-surface,.block-mini{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--ink)}
+.block-study>.block-surface{min-height:clamp(200px,25vw,320px);border:1px solid var(--rule);border-radius:6px}
+.block-mini{width:100%;height:100%;pointer-events:none}
+.block-mini>.block-surface{width:100%;height:100%}
+.block-mini>.perspective-grid{min-height:0;--cell:30px}
+.block-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 0;font-size:13px}
+.block-controls label{display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.block-controls input{accent-color:var(--ink)}
+.block-controls input[type=range]{max-width:28vw;width:125px}
+.block-controls output{min-width:4ch;font:12px var(--mono);color:var(--sub);font-variant-numeric:tabular-nums}
+.block-controls .mask-control{margin-inline-start:6px}
+.block-study button{color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:4px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.block-study button:hover{background:var(--soft)}
+.block-study figcaption{margin:9px 0 0;color:var(--sub);font-size:12px}
+.block-css{border-block:1px solid var(--rule);padding:7px 0;font-size:13px}
+.block-css summary{width:fit-content;cursor:pointer}
+.block-css p{margin:10px 0 6px}
+.block-css pre{margin:0 0 8px;padding:12px;background:var(--soft);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 var(--mono)}
+.block-text,.block-layout{display:grid;place-items:center}
+.block-text{font-size:clamp(25px,4vw,64px);font-weight:560;letter-spacing:-.055em}
+.block-text i{font-style:normal}
+.block-words i{display:inline-block}
+.block-study .block-words i{animation:block-word-in .65s both}
+.block-study .block-words i:nth-child(2){animation-delay:.15s}
+.block-study .block-words i:nth-child(3){animation-delay:.3s}
+.block-flip{display:inline-grid;perspective:5em;vertical-align:baseline}
+.block-flip i{grid-area:1/1;justify-self:start;transform-origin:50% 75%}
+.block-flip i:first-child{opacity:0}
+.block-study .block-flip i:first-child{animation:block-word-out 1.35s both}
+.block-study .block-flip i:last-child{animation:block-turn-in 1.7s both}
+.block-typewriter{display:block;border-inline-end:2px solid currentColor;overflow:hidden;white-space:nowrap;width:14ch;font-family:var(--mono);letter-spacing:0}
+.block-study .block-typewriter{animation:block-type 1.45s steps(14,end) both}
+@keyframes block-word-in{from{opacity:0;filter:blur(.16em);transform:translateY(.22em)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes block-word-out{0%,64%{opacity:1;transform:rotateX(0)}100%{opacity:0;transform:rotateX(-82deg)}}
+@keyframes block-turn-in{0%,66%{opacity:0;transform:rotateX(85deg);filter:blur(.09em)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes block-type{from{width:0}to{width:14ch}}
+.block-layout{padding:clamp(12px,3vw,32px);background:var(--stage)}
+.block-bento{width:min(100%,530px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.block-bento>div{grid-column:span 2;background:var(--paper);border:1px solid var(--rule);border-radius:4px;overflow:hidden;min-width:0}
+.block-bento>div:nth-child(n+4){grid-column:span 3}
+.block-bento.feature-grid>div:nth-child(-n+2){grid-column:span 3}
+.block-bento.feature-grid>div:nth-child(n+3){grid-column:span 2}
+.block-bento span{display:block;font-size:12px;padding:4px 9px;font-weight:600}
+.image-grid>div span{transition:transform .2s ease}
+.image-grid>div:hover span{transform:translateX(6px)}
+.block-plate{height:clamp(35px,5vw,60px);display:block;background-color:var(--soft)}
+.plate-0{background-image:radial-gradient(ellipse at 32% 74%,var(--edge) 0 24%,transparent 25%),radial-gradient(ellipse at 65% 93%,var(--rule) 0 38%,transparent 39%)}
+.plate-1{background-image:repeating-linear-gradient(135deg,transparent 0 8px,var(--rule) 8px 10px)}
+.plate-2{background-image:radial-gradient(circle,var(--edge) 1px,transparent 1.4px);background-size:9px 9px}
+.plate-3{background-image:repeating-radial-gradient(ellipse at 12% 100%,transparent 0 7px,var(--edge) 8px 9px)}
+.plate-4{background-image:linear-gradient(90deg,transparent 20%,var(--rule) 20% 45%,transparent 45% 50%,var(--edge) 50% 72%,transparent 72%)}
+.block-faq,.block-footer{width:min(100%,640px);display:grid;grid-template-columns:1fr 1.8fr;gap:clamp(12px,3vw,35px);font-size:13px;align-items:start}
+.block-faq>strong,.footer-signature strong{font-size:clamp(18px,2.5vw,31px);line-height:1.15;letter-spacing:-.05em}
+.block-faq details{border-block-start:1px solid var(--edge)}
+.block-faq summary{padding:8px 0;cursor:pointer}
+.block-faq details p{margin:0 0 9px;color:var(--sub)}
+.footer-signature,.footer-columns>div{display:grid;gap:5px}
+.footer-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.footer-signature span,.footer-columns span{color:var(--sub);font-size:.9em}
+.footer-signature form{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.footer-signature input{min-width:50px;width:8em;max-width:100%;font:inherit;border:1px solid var(--edge);border-radius:3px;padding:4px 6px;background:var(--paper);color:var(--ink)}
+.footer-signature output{font-size:12px;color:var(--sub)}
+.block-mini .block-layout{padding:9px}
+.block-mini .block-text{font-size:clamp(14px,2vw,24px)}
+.block-mini .block-plate{height:17px}
+.block-mini .block-bento{gap:3px;width:min(90%,235px)}
+.block-mini .block-bento span,.block-mini .block-footer,.block-mini .block-faq{font-size:9px}
+.block-mini .block-bento span{padding:1px 3px}
+.block-mini .block-faq>strong,.block-mini .footer-signature strong{font-size:13px}
+.block-mini .block-faq>div>span{display:block;padding:3px 0;border-top:1px solid var(--edge)}
+.block-mini .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+@media(max-width:620px){.block-study .block-footer,.block-study .block-faq{grid-template-columns:1fr}.block-study .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.block-study .block-text *{animation:none!important}.block-study .replay-controls{display:none}.image-grid>div span{transition:none}}

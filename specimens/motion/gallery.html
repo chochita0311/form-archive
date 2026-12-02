@@ -1,0 +1,47 @@
+<style>
+  body {background:#111616;color:#f3f4ed}main {width:min(100%,31rem);display:grid;gap:7px}
+  .stage {position:relative;overflow:hidden;isolation:isolate;height:198px;perspective:530px;touch-action:pan-y;cursor:grab;border-radius:4px;background:#111616}
+  .stage:active {cursor:grabbing}.tile {position:absolute;inset:50% auto auto 50%;margin:-38px 0 0 -30px;width:60px;height:76px;display:grid;place-items:center;border:0;border-radius:2px;padding:0;backface-visibility:hidden;transition:transform .32s cubic-bezier(.2,.65,.35,1),filter .2s}
+  .tile img {width:100%;height:100%;object-fit:cover}.tile i {position:relative;display:block;width:20px;height:35px;border-radius:12px 12px 5px 5px;box-shadow:inset 4px -2px 0 #ffffff50,inset -2px 0 0 #0002}
+  .tile i::after {content:"";position:absolute;width:4px;height:8px;border-radius:0 0 3px 3px;left:8px;top:100%;background:#b7431f}
+  nav {display:flex;align-items:center;justify-content:center;gap:14px}
+  nav button {background:none;border:1px solid #53605d;padding:3px 10px;border-radius:3px;color:inherit}output {font-variant-numeric:tabular-nums;font-size:.8rem}
+</style>
+<main data-pattern="{{pattern}}"><div class="stage" tabindex="0" role="group" aria-label="Gallery, drag or use arrow keys"></div><nav aria-label="Gallery position"><button aria-label="Previous item">←</button><output></output><button aria-label="Next item">→</button></nav></main>
+<script>
+  const main=document.querySelector("main"), mode=main.dataset.pattern.replace("gallery-",""),stage=main.querySelector(".stage"),count=14,photos={{photos}};
+  const layouts={archive:"archive",backstage:"ring",barrel:"barrel",cards:"stack",coverflow:"coverflow","depth-of-field":"focus",detail:"grid",faces:"sphere",film:"coverflow",fittings:"barrel","fruit-drinks":"barrel",grid:"grid",helix:"helix","ice-lollies":"stack",list:"list",objects:"grid","odd-lights":"grid","odd-lights-coverflow":"coverflow",playground:"list",presence:"ring",reveal:"coverflow",ring:"ring",ripple:"ripple",runway:"helix",showcase:"diagonal",sphere:"sphere",stack:"stack",tilt:"tilt"};
+  const layout=layouts[mode], photographic=["archive","backstage","cards","depth-of-field","faces","film","fittings","objects","playground","runway","showcase","odd-lights","odd-lights-coverflow"].includes(mode);
+  const colors=["#f58b88","#89c1ff","#80d4ca","#f5bf67","#d4a6e1","#d6e67a"];let selected=0,start=null,moved=false;
+  const tiles=Array.from({length:count},(_,i)=>{const tile=document.createElement("button");tile.className="tile";tile.setAttribute("aria-label","Item "+(i+1));
+    if(photographic){const img=new Image();img.src=photos[i%photos.length];img.alt="";tile.append(img);}
+    else{tile.style.background=colors[i%6];const ice=document.createElement("i");ice.style.background=colors[(i+3)%6];tile.append(ice);}
+    tile.onclick=()=>{if(!moved){selected=i;render();}};stage.append(tile);return tile;});
+  function render(){
+    const w=Math.min(160,stage.clientWidth*.37);
+    tiles.forEach((el,i)=>{const d=((i-selected+count*1.5)%count)-count/2,angle=d*Math.PI*2/count,abs=Math.abs(d);let x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1;
+      switch(layout){
+        case "grid": x=((i%5)-2)*Math.min(63,w*.45);y=(Math.floor(i/5)-1)*52;rz=mode==="objects"?-7:0;s=i===selected?.79:.64;break;
+        case "archive": x=0;y=d*57;s=.74;break;
+        case "ring": x=Math.sin(angle)*w*.79;y=-Math.cos(angle)*67;rz=angle*180/Math.PI;s=.58;break;
+        case "sphere": {const latitude=Math.asin(2*(i+.5)/count-1),longitude=i*2.4+selected*.36;x=w*.76*Math.cos(latitude)*Math.sin(longitude);y=67*Math.sin(latitude);z=74*Math.cos(latitude)*Math.cos(longitude);ry=Math.sin(longitude)*50;s=.52;break;}
+        case "helix": x=w*.55*Math.sin(d*.72);y=d*15;z=48*Math.cos(d*.72);ry=Math.sin(d*.72)*43;s=.6;break;
+        case "barrel": x=w*Math.sin(angle);z=(Math.cos(angle)-1)*80;ry=angle*180/Math.PI;s=.95;break;
+        case "stack": x=d*5;y=-abs*3;z=-abs*24;rz=d*5;s=1.15;break;
+        case "coverflow": x=d*48;z=-abs*14;ry=-Math.sign(d)*Math.min(abs*24,58);s=1.05;break;
+        case "diagonal": x=d*53;y=-d*14;ry=-20;s=.95;break;
+        case "ripple": x=d*55;y=Math.sin(d*1.2)*12;rz=Math.sin(d*.7)*7;break;
+        case "tilt": x=d*53;ry=d*9;rz=d*5;break;
+        default: x=d*59;z=layout==="focus"?-abs*23:0;
+      }
+      el.style.transform="translate3d("+x+"px,"+y+"px,"+z+"px) rotateX("+rx+"deg) rotateY("+ry+"deg) rotateZ("+rz+"deg) scale("+s+")";
+      el.style.zIndex=String(Math.round(z+100-abs));el.style.filter=layout==="focus"?"blur("+Math.min(3,abs*.85)+"px)":"";
+      el.setAttribute("aria-current",String(i===selected));el.tabIndex=i===selected?0:-1;
+    });main.querySelector("output").value=(selected+1)+" / "+count;
+  }
+  function step(n){selected=(selected+n+count)%count;render();}
+  const [back,next]=main.querySelectorAll("nav button");back.onclick=()=>step(-1);next.onclick=()=>step(1);
+  stage.onkeydown=e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();step(e.key==="ArrowLeft"?-1:1);stage.focus();}};
+  stage.onpointerdown=e=>{moved=false;start=[e.clientX,selected];};stage.onpointermove=e=>{if(!start||!e.buttons)return;const dx=e.clientX-start[0];if(Math.abs(dx)>10){moved=true;stage.setPointerCapture(e.pointerId);selected=((start[1]-Math.round(dx/36))%count+count)%count;render();}};
+  stage.onpointerup=stage.onpointercancel=()=>{start=null;};new ResizeObserver(render).observe(stage);render();
+</script>

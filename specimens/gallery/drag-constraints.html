@@ -1,0 +1,30 @@
+<style>
+  main { height: 158px; width: min(100%, 20rem); border: 1px dashed var(--rule); border-radius: 12px; position: relative; }
+  button { position: absolute; left: 0; top: 0; width: 54px; height: 54px; border: 0; border-radius: 12px; background: var(--accent); color: var(--ground); cursor: grab; touch-action: none; user-select: none; font-size: 24px; }
+  button:active { cursor: grabbing; }
+  button::after { content: ""; display: block; margin: auto; width: 16px; height: 16px; background: radial-gradient(circle, currentColor 1px, transparent 1.4px) center/5px 5px; }
+</style>
+<main aria-label="Drag area"><button type="button" aria-label="Move tile by dragging or using the arrow keys"></button></main>
+<script>
+  const area = document.querySelector("main"), tile = document.querySelector("button");
+  let x = 12, y = 12, grip;
+  function move(left, top) {
+    x = Math.max(0, Math.min(area.clientWidth - tile.offsetWidth, left));
+    y = Math.max(0, Math.min(area.clientHeight - tile.offsetHeight, top));
+    tile.style.transform = "translate(" + x + "px, " + y + "px)";
+  }
+  tile.onpointerdown = event => {
+    if (event.button !== 0 || grip) return;
+    grip = { dx: event.clientX - x, dy: event.clientY - y, id: event.pointerId };
+    tile.setPointerCapture(event.pointerId);
+  };
+  tile.onpointermove = event => {
+    if (grip?.id === event.pointerId) move(event.clientX - grip.dx, event.clientY - grip.dy);
+  };
+  tile.onlostpointercapture = () => { grip = undefined; };
+  tile.onkeydown = event => {
+    const delta = { ArrowRight: [10,0], ArrowLeft: [-10,0], ArrowDown: [0,10], ArrowUp: [0,-10] }[event.key];
+    if (delta) { event.preventDefault(); move(x + delta[0], y + delta[1]); }
+  };
+  new ResizeObserver(() => move(x, y)).observe(area);
+</script>

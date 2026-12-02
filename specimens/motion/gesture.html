@@ -1,0 +1,35 @@
+<style>
+ main {width:min(100%,22rem);min-height:128px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
+ .trigger {position:relative;overflow:hidden;touch-action:manipulation;border:0;border-radius:7px;background:var(--ink);color:var(--paper);padding:9px 17px;min-width:92px}
+ output {font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted);min-height:1.4em}
+ .particle,.ring {position:absolute;pointer-events:none}.particle {width:6px;height:9px}.ring {border-radius:50%;background:currentColor;opacity:.25;width:12px;height:12px}
+ .actions {display:grid;place-items:end;width:min(100%,15rem);background:#975654;color:white;border-radius:7px;overflow:hidden}
+ .actions button {grid-area:1/1;border:0;background:transparent;color:inherit;padding-inline:10px;min-height:40px}
+ .actions .front {width:100%;text-align:left;padding-left:14px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;touch-action:pan-y;transition:transform .18s}
+</style>
+<main data-pattern="{{pattern}}"><button class="trigger" type="button"></button><output></output></main>
+<script>
+  const box=document.querySelector("main"), mode=box.dataset.pattern, button=box.querySelector(".trigger"), status=box.querySelector("output");
+  const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const caption={"material-design-ripple":"Press","confetti":"Celebrate","press-hold":"Press and hold","press-repeat":"Hold to count","dots-morph-button":"•••","copy-button":"Copy text","tap-double":"Double tap","swipe-actions":"Show actions"};
+  button.textContent=caption[mode];
+  let timer=0,count=0,start=0;
+  if(mode==="swipe-actions"){
+    const row=document.createElement("div");row.className="actions";const remove=document.createElement("button"),front=document.createElement("button");remove.textContent="Delete";front.textContent="Field notes";front.className="front";row.append(remove,front);box.prepend(row);let open=false;
+    function toggle(next){open=next;front.style.transform=open?"translateX(-68px)":"";remove.tabIndex=open?0:-1;button.textContent=open?"Hide actions":"Show actions";button.setAttribute("aria-expanded",String(open));}
+    button.onclick=()=>toggle(!open);front.onpointerdown=e=>{start=e.clientX;front.setPointerCapture(e.pointerId);};front.onpointerup=e=>{if(Math.abs(e.clientX-start)>15)toggle(e.clientX<start);};front.onclick=e=>{if(!e.detail)toggle(!open);};remove.onclick=()=>{row.hidden=true;row.style.display="none";button.textContent="Undo";button.onclick=()=>location.reload();};toggle(false);
+  }else if(mode==="press-repeat"||mode==="press-hold"){
+    function stop(){clearInterval(timer);timer=0;button.style.removeProperty("box-shadow");}
+    function hold(){if(timer)return;start=performance.now();timer=setInterval(()=>{if(mode==="press-repeat"){status.value=String(++count);}else{const progress=Math.min(1,(performance.now()-start)/850);button.style.boxShadow="inset "+button.offsetWidth*progress+"px 0 #58745c";if(progress===1){status.value="Confirmed";stop();}}},mode==="press-repeat"?160:20);}
+    button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);hold();};button.onpointerup=button.onpointercancel=button.onlostpointercapture=button.onblur=stop;
+    button.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();hold();}};button.onkeyup=stop;
+  }else if(mode==="tap-double"){let last=-1000;button.onclick=()=>{const now=performance.now();if(now-last<480){status.value="Double tap "+(++count);last=-1000;}else {status.value="Tap again";last=now;}};button.onkeydown=e=>{if(e.key==="Enter"&&e.repeat)e.preventDefault();};}
+  else if(mode==="copy-button"){const value="Field notes";status.value=value;button.onclick=async()=>{try{await navigator.clipboard.writeText(value);button.textContent="Copied";}catch{status.value="Select to copy: "+value;}clearTimeout(timer);timer=setTimeout(()=>button.textContent=caption[mode],1200);};}
+  else if(mode==="dots-morph-button"){button.setAttribute("aria-label","More options");button.setAttribute("aria-expanded","false");button.onclick=()=>{const open=button.getAttribute("aria-expanded")==="false";button.setAttribute("aria-expanded",String(open));button.textContent=open?"Close":"•••";status.value=open?"Edit · Duplicate · Share":"";if(motion)button.animate([{scale:".88"},{scale:"1"}],160);};}
+  else button.onclick=e=>{
+    if(!motion){status.value=mode==="confetti"?"Celebrated":"Pressed";return;}
+    if(mode==="confetti"){for(let i=0;i<30;i++){const chip=document.createElement("i");chip.className="particle";chip.style.background=["#fa976e","#af8ff1","#69c7c2","#eac85a"][i%4];box.append(chip);const a=i*2.4,r=35+(i%8)*8;
+      chip.animate([{transform:"scale(.3)",opacity:1},{transform:"translate("+Math.cos(a)*r+"px,"+(Math.sin(a)*r-12)+"px) rotate("+i*36+"deg)",opacity:0}],{duration:530+i*4,easing:"ease-out"}).onfinish=()=>chip.remove();}}
+    else{const circle=document.createElement("i"),rect=button.getBoundingClientRect();circle.className="ring";circle.style.left=(e.detail?e.clientX-rect.left:rect.width/2)-6+"px";circle.style.top=(e.detail?e.clientY-rect.top:rect.height/2)-6+"px";button.append(circle);circle.animate([{scale:".1"},{scale:"18",opacity:0}],440).onfinish=()=>circle.remove();}
+  };
+</script>

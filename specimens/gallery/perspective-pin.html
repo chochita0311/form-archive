@@ -1,0 +1,16 @@
+<style>
+main {width:min(100%,19rem);padding-block:26px}
+.pin {display:grid;position:relative;width:100%;perspective:750px;background:transparent;border:0;padding:0;text-align:left}
+.surface {grid-area:1/1;width:100%;padding:18px;background:#171b24;color:#f6f5f1;border:1px solid #455069;border-radius:12px;box-shadow:0 8px 18px #0002;transform-origin:50% 76%;transition:transform 280ms ease}
+.surface strong {font-size:1.12rem}.surface small {display:block;color:#c2c8d4;margin:.25rem 0 .8rem}
+.image {display:block;height:4rem;border-radius:4px;background:repeating-linear-gradient(155deg,transparent 0 7px,#b6a6fb66 8px 9px),linear-gradient(115deg,#283a50,#7c6ba3)}
+.pin-label {position:absolute;top:3%;left:50%;translate:-50% 0;padding:4px 10px;border-radius:20px;background:var(--ink);color:var(--paper);font:600 .75rem/1.5 system-ui;opacity:0;transition:opacity 200ms;z-index:1;white-space:nowrap}
+.pin-label::after {content:"";position:absolute;left:50%;top:100%;width:2px;height:38px;background:linear-gradient(var(--ink),#8692e9)}
+.pin:is(:hover,:focus-visible,[aria-pressed="true"]) .surface {transform:rotateX(42deg) scale(.94)}
+.pin:is(:hover,:focus-visible,[aria-pressed="true"]) .pin-label {opacity:1}
+</style>
+<main><button type="button" class="pin" aria-label="Pin or release Atlas field notes" aria-pressed="false"><span class="pin-label">Atlas field notes</span><span class="surface"><strong>Atlas No. 04</strong><small>Field notes from the ridgeline</small><span class="image"></span></span></button></main>
+<script>
+  const pin = document.querySelector(".pin");
+  pin.addEventListener("click", () => pin.setAttribute("aria-pressed", String(pin.getAttribute("aria-pressed") !== "true")));
+</script>

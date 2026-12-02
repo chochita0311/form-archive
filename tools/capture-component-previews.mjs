@@ -11,7 +11,9 @@ const indexFile=path.join(output,"index.json");
 const data={window:{}};
 vm.runInNewContext(await readFile(path.join(library,"index.js"),"utf8"),data);
 const jobs=data.window.FAIndex.list.filter(group=>group.kind==="component").flatMap(group=>group.refs.filter(ref=>ref.preview));
-const themes=new Set(["shadcn","astryx","radix-themes"]);
+const themes=new Set(["shadcn","astryx","radix-themes","base-ui","number-flow"]);
+// Give entrance and typing demos time to show a readable state in a still image.
+const revealTime={"blur-fade":1400,"ai-message-feedback":1400,"vapor-smoke-text":2400,"streaming-text":1650,"terminal":1700,"typing-animation":1400};
 const loadCache=()=>readFile(indexFile,"utf8").then(JSON.parse).catch(error=>{
   if(error.code!=="ENOENT")throw error;
   return {};
@@ -120,6 +122,7 @@ try{
         for(const mode of (themes.has(ref.p)||ref.preview.skin==="slider"?["light","dark"]:["light"])){
           await page.mouse.up();await page.mouse.move(0,0);
           await page.goto("about:blank");
+          await page.emulateMedia({colorScheme:mode});
           await page.goto(previewAddress(ref,mode==="dark"));
           await page.locator("#demo > *").first().waitFor({state:"attached"});
           if(await page.locator("[data-preview-error]").count())throw Error("Preview did not mount");
@@ -129,7 +132,14 @@ try{
             await page.waitForFunction(()=>document.querySelector("video")?.readyState>=2);
           if(ref.p==="magic-ui" && ref.id==="text-reveal")
             await page.evaluate(()=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*.3));
-          await page.waitForTimeout(["blur-fade","ai-message-feedback"].includes(ref.id)?1400:180);
+          if(ref.p==="rareui" && ref.id==="liquid-wave"){
+            const canvas=page.locator("#demo canvas");
+            await canvas.waitFor();
+            const area=await canvas.boundingBox();
+            await page.mouse.move(area.x+area.width*.2,area.y+area.height*.5);
+            await page.mouse.move(area.x+area.width*.8,area.y+area.height*.5,{steps:16});
+          }
+          await page.waitForTimeout(revealTime[ref.id]??180);
           const filename=key.replace(/[^a-z0-9-]+/gi,"--")+"-"+ref.preview.signature+"-"+mode;
           images[mode]=filename+".jpg";
           await page.screenshot({path:path.join(staging,images[mode]),type:"jpeg",quality:90,timeout:6500});

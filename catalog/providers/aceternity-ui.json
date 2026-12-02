@@ -167,7 +167,8 @@
       "url": "https://ui.aceternity.com/components/glowing-stars-effect",
       "access": "link",
       "fields": {
-        "설치 ID": "glowing-stars-demo, glowing-stars"
+        "설치 ID": "glowing-stars-demo, glowing-stars",
+        "이용 범위": "public"
       },
       "legacyUrl": "https://ui.aceternity.com/components/glowing-stars",
       "linkLabel": "원본 문서",
@@ -353,6 +354,7 @@
     },
     {
       "id": "3d-pin",
+      "archivePattern": "perspective-pin",
       "title": "3D Animated Pin",
       "kind": "component",
       "group": "card",
@@ -653,7 +655,8 @@
       "url": "https://ui.aceternity.com/components/lamp-effect",
       "access": "link",
       "fields": {
-        "설치 ID": "lamp-demo, lamp"
+        "설치 ID": "lamp-demo, lamp",
+        "이용 범위": "public"
       },
       "legacyUrl": "https://ui.aceternity.com/components/lamp",
       "linkLabel": "원본 문서",
@@ -954,7 +957,8 @@
       "url": "https://ui.aceternity.com/components/3d-card-effect",
       "access": "link",
       "fields": {
-        "설치 ID": "3d-card-demo, 3d-card-demo-2, 3d-card"
+        "설치 ID": "3d-card-demo, 3d-card-demo-2, 3d-card",
+        "이용 범위": "public"
       },
       "legacyUrl": "https://ui.aceternity.com/components/3d-card",
       "linkLabel": "원본 문서",
@@ -1309,7 +1313,8 @@
       "url": "https://ui.aceternity.com/components/github-globe",
       "access": "link",
       "fields": {
-        "설치 ID": "globe-demo, globe"
+        "설치 ID": "globe-demo, globe",
+        "이용 범위": "public"
       },
       "legacyUrl": "https://ui.aceternity.com/components/globe",
       "linkLabel": "원본 문서",
@@ -1795,7 +1800,8 @@
       "url": "https://ui.aceternity.com/components/container-cover",
       "access": "link",
       "fields": {
-        "설치 ID": "cover-demo, cover"
+        "설치 ID": "cover-demo, cover",
+        "이용 범위": "public"
       },
       "legacyUrl": "https://ui.aceternity.com/components/cover",
       "linkLabel": "원본 문서",
@@ -8790,7 +8796,8 @@
       "url": "https://ui.aceternity.com/components/expandable-card",
       "access": "link",
       "fields": {
-        "설치 ID": "expandable-card-demo-standard, expandable-card-demo-grid"
+        "설치 ID": "expandable-card-demo-standard, expandable-card-demo-grid",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {
@@ -8812,7 +8819,8 @@
       "url": "https://ui.aceternity.com/components/feature-sections-free",
       "access": "link",
       "fields": {
-        "설치 ID": "features-section-demo-3, features-section-demo-1, features-section-demo-2"
+        "설치 ID": "features-section-demo-3, features-section-demo-1, features-section-demo-2",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {
@@ -8855,7 +8863,8 @@
       "url": "https://ui.aceternity.com/components/hero-sections-free",
       "access": "link",
       "fields": {
-        "설치 ID": "hero-section-demo-1"
+        "설치 ID": "hero-section-demo-1",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {
@@ -8873,7 +8882,8 @@
       "url": "https://ui.aceternity.com/components/cards-free",
       "access": "link",
       "fields": {
-        "설치 ID": "cards-demo-3, cards-demo-1, cards-demo-2"
+        "설치 ID": "cards-demo-3, cards-demo-1, cards-demo-2",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {
@@ -8916,7 +8926,8 @@
       "url": "https://ui.aceternity.com/components/grid-and-dot-backgrounds",
       "access": "link",
       "fields": {
-        "설치 ID": "grid-background-demo, grid-small-background-demo, dot-background-demo"
+        "설치 ID": "grid-background-demo, grid-small-background-demo, dot-background-demo",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {
@@ -8942,7 +8953,8 @@
       "url": "https://ui.aceternity.com/components/shooting-stars-and-stars-background",
       "access": "link",
       "fields": {
-        "설치 ID": "shooting-stars-and-stars-background-demo, shooting-stars"
+        "설치 ID": "shooting-stars-and-stars-background-demo, shooting-stars",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {
@@ -8964,7 +8976,8 @@
       "url": "https://ui.aceternity.com/components/signup-form",
       "access": "link",
       "fields": {
-        "설치 ID": "signup-form-demo"
+        "설치 ID": "signup-form-demo",
+        "이용 범위": "public"
       },
       "publicLinks": [
         {

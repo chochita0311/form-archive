@@ -1,0 +1,12 @@
+<style>
+  .share { position: absolute; width: 153px; padding: 11px; display: flex; align-items: center; gap: 8px; font-size: 12px; transition: transform .3s; }
+  .share small { display: block; color: var(--muted); }
+  .copy { transform: translate(-4px,-4px); } .original { transform: translate(3px,3px); }
+  [data-active] .copy { transform: translate(-14px,-10px) rotate(4deg); }
+  [data-active] .original { transform: translate(14px,11px) rotate(-3deg); box-shadow: 0 5px 11px #264a451c; }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Separate the shared result cards">
+  <span class="face"><span class="share copy slip"><span class="avatar">A</span><span>Original<small>Cover proof</small></span></span>
+  <span class="share original slip"><span class="avatar" style="--tint:#c4d6a4">M</span><span>Shared with Mia<small>Cover proof</small></span></span></span>
+  <span class="caption">Share</span>
+</button></main>

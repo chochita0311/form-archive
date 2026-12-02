@@ -1,0 +1,25 @@
+<style>
+ main {display:grid;justify-items:center;width:min(100%,18rem);gap:10px}
+ button,input {border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink);padding:5px 9px}
+ .folder {display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-radius:15px;background:var(--rule);padding:9px}.app {width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#161922;font-size:10px}.open .app {width:39px;height:39px;font-size:18px}.open {gap:8px;padding:15px}
+ ul {list-style:none;margin:0;padding:0;width:100%}li {display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);padding:6px 0}li button {margin-inline-start:auto}li:has(:checked) span {text-decoration:line-through;color:var(--muted)}
+ form {display:flex;gap:5px;width:100%}form input {min-width:0;flex:1}.player {width:min(100%,180px);display:grid;gap:6px}.player img {width:100%;height:85px;object-fit:cover}.player progress {width:100%;height:4px}
+</style>
+<main data-pattern="{{pattern}}"></main>
+<script>
+ const main=document.querySelector("main"),mode=main.dataset.pattern;
+ if(mode==="ios-app-folder"){
+   const folder=document.createElement("button");folder.className="folder";folder.setAttribute("aria-label","Applications");folder.setAttribute("aria-expanded","false");
+   ["↗","♪","✿","▨","☼","●","✎","◎","⌁"].forEach((label,i)=>{const tile=document.createElement("span");tile.className="app";tile.textContent=label;tile.style.background=["#f99f71","#82d0ee","#b8e67c","#bc95ff"][i%4];folder.append(tile);});main.append(folder);
+   folder.onclick=()=>{const open=folder.classList.toggle("open");folder.setAttribute("aria-expanded",String(open));if(!matchMedia("(prefers-reduced-motion: reduce)").matches)folder.animate([{scale:open?".78":"1.15"},{scale:"1"}],180);};
+ }else if(mode==="todo-list"){
+   const list=document.createElement("ul"),form=document.createElement("form");form.innerHTML='<input aria-label="New task" placeholder="New task" required><button>Add</button>';
+   function row(name){const li=document.createElement("li"),check=document.createElement("input"),span=document.createElement("span"),remove=document.createElement("button");check.type="checkbox";check.setAttribute("aria-label","Complete "+name);span.textContent=name;remove.textContent="×";remove.setAttribute("aria-label","Remove "+name);remove.onclick=()=>li.remove();li.append(check,span,remove);list.append(li);}
+   form.onsubmit=e=>{e.preventDefault();const input=form.firstChild;if(input.value.trim()){row(input.value.trim());input.value="";}};main.append(form,list);["Collect references","Review proofs"].forEach(row);
+ }else{
+   const player=document.createElement("div");player.className="player";player.innerHTML='<img alt="Landscape cover"><strong>Field recording</strong><progress max="8" value="0" aria-label="Playback progress"></progress><button>Play tones</button>';player.querySelector("img").src=({{photos}})[0];main.append(player);
+   const b=player.querySelector("button"),progress=player.querySelector("progress");let audio,tone,gain,timer,started;
+   async function stop(){clearInterval(timer);if(tone){tone.stop();tone=null;}progress.value=0;b.textContent="Play tones";}
+   b.onclick=async()=>{if(tone){stop();return;}audio??=new AudioContext();await audio.resume();tone=audio.createOscillator();gain=audio.createGain();gain.gain.value=.035;tone.connect(gain).connect(audio.destination);started=audio.currentTime;[220,261.63,329.63,293.66].forEach((v,i)=>tone.frequency.setValueAtTime(v,started+i*2));tone.start();b.textContent="Stop";timer=setInterval(()=>{progress.value=audio.currentTime-started;if(progress.value>=8)stop();},80);};
+ }
+</script>

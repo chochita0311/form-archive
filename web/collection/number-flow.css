@@ -1,0 +1,43 @@
+/* Site-scoped utilities from NumberFlow's Tailwind 3 examples. The archive
+   builds Tailwind 4, so the publisher's fluid utility plugin isn't present. */
+@custom-variant dark (&:where(.dark, .dark *));
+html[data-provider="number-flow"] {font-size:16px}
+:is(number-flow, number-flow-react, number-flow-vue, number-flow-svelte) {
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: .85;
+}
+[class~="~text-5xl/7xl"] {font-size:clamp(3rem, 1.93rem + 5.36vw, 4.5rem)}
+[class~="~text-3xl/4xl"] {font-size:clamp(1.875rem, 1.607rem + 1.339vw, 2.25rem)}
+[class~="~text-2xl/4xl"] {font-size:clamp(1.5rem, .96rem + 2.68vw, 2.25rem)}
+[class~="~text-lg/2xl"] {font-size:clamp(1.125rem, .857rem + 1.339vw, 1.5rem)}
+[class~="~size-4/5"] {width:clamp(1rem, .82rem + .89vw, 1.25rem);height:clamp(1rem, .82rem + .89vw, 1.25rem)}
+[class~="~w-20/40"] {width:clamp(5rem, 1.43rem + 17.86vw, 10rem)}
+[class~="~px-0/16"] {padding-inline:clamp(0rem, -2.86rem + 14.29vw, 4rem)}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1.25rem;border-radius:99px;font-size:.875rem;font-weight:500;cursor:pointer}
+.btn-primary {background:#18181b;color:#fafafa}
+.dark .btn-primary {background:#f4f4f5;color:#18181b}
+.text-muted {color:#62626b}
+.dark .text-muted {color:#aaaab2}
+.text-primary {color:inherit}
+.spin-hide {appearance:textfield}
+.spin-hide::-webkit-inner-spin-button,.spin-hide::-webkit-outer-spin-button {appearance:none}
+@media (hover:hover) {
+  [class~="can-hover:inline"] {display:inline}
+  [class~="can-hover:hidden"] {display:none}
+}
+/* The publisher supplies a document column around .Demo. Use the archive
+   stage for this boundary so changes to a number never resize its hit area. */
+#demo:has(> .Demo) {padding:0;align-content:stretch;justify-items:stretch}
+#demo > .Demo {display:grid;align-content:center;width:100%;border:0;border-radius:0}
+.Demo [role="tabpanel"] > div {min-height:min(20rem, 100svh)}
+.Demo [role="tabpanel"] > div:has(> span.absolute) {cursor:pointer}
+#demo > header {width:100%;margin:0;padding-inline:.75rem}
+#demo > header [class~="~mt-6/8"] {margin-top:.75rem}
+.flow-activity {width:min(100%,34rem)}
+.flow-input,.flow-countdown,.flow-cycle,.flow-sample {display:grid;place-items:center}
+.flow-cycle {inline-size:min(100%,15rem);min-height:3.25rem;padding:.375rem;border:0;background:transparent;color:inherit;cursor:pointer}
+.flow-cycle:focus-visible,.btn:focus-visible {outline:2px solid currentColor;outline-offset:3px;border-radius:.4rem}
+.flow-sample {inline-size:min(100%,20rem);gap:.65rem}
+.flow-sample output {font:12px/1.5 system-ui;color:var(--color-zinc-600)}
+.dark .flow-sample output {color:var(--color-zinc-400)}
+@media (prefers-contrast:more) {.flow-cycle .text-white:is(.bg-emerald-400,.bg-red-500) {color:#111}}

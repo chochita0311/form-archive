@@ -17,7 +17,12 @@
       "url": "https://mobbin.com/explore/web",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Browse web product screens and flows on Mobbin.",
+      "archiveLink": {
+        "route": "browse",
+        "label": "Browse the archive"
+      }
     },
     {
       "id": "mobbin-explore-mobile",
@@ -27,7 +32,12 @@
       "url": "https://mobbin.com/explore/mobile",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Browse mobile screens and flows on Mobbin.",
+      "archiveLink": {
+        "route": "asset/vaul-drawer",
+        "label": "Try a touch drawer"
+      }
     },
     {
       "id": "mobbin-web-screens",
@@ -37,7 +47,12 @@
       "url": "https://mobbin.com/explore/web/screens",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Screens from published web products, grouped by task.",
+      "archiveLink": {
+        "route": "browse/block",
+        "label": "Browse layouts"
+      }
     },
     {
       "id": "mobbin-web-ui-elements",
@@ -47,7 +62,12 @@
       "url": "https://mobbin.com/explore/web/ui-elements",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Mobbin groups product screenshots by interface element.",
+      "archiveLink": {
+        "route": "browse/component",
+        "label": "Browse components"
+      }
     },
     {
       "id": "mobbin-web-flows",
@@ -57,7 +77,12 @@
       "url": "https://mobbin.com/explore/web/flows",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Follow a task across successive web screens.",
+      "archiveLink": {
+        "route": "asset/component-stepper",
+        "label": "Try a stepper"
+      }
     },
     {
       "id": "mobbin-mobile-flows",
@@ -67,7 +92,12 @@
       "url": "https://mobbin.com/explore/mobile/flows",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Follow a task across successive mobile screens.",
+      "archiveLink": {
+        "route": "asset/vaul-drawer",
+        "label": "Try a touch drawer"
+      }
     },
     {
       "id": "mobbin-web-accordion",
@@ -77,7 +107,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/accordion",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Expand a heading to reveal its content.",
+      "relatedAsset": "component-accordion"
     },
     {
       "id": "mobbin-web-accordion-table",
@@ -87,7 +119,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/accordion-table",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Expand a row to inspect its details while keeping the table in view.",
+      "archivePattern": "accordion-table"
     },
     {
       "id": "mobbin-web-breadcrumbs",
@@ -97,7 +131,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/breadcrumbs",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Follow the path from the current page back to a parent.",
+      "relatedAsset": "component-breadcrumb"
     },
     {
       "id": "mobbin-web-avatar",
@@ -107,7 +143,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/avatar",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Identify a person with an image or a fallback initial.",
+      "relatedAsset": "component-avatar"
     },
     {
       "id": "mobbin-web-icon",
@@ -117,7 +155,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/icon",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Recognizable symbols for controls and navigation.",
+      "relatedAsset": "component-icon"
     },
     {
       "id": "mobbin-web-illustration",
@@ -127,7 +167,12 @@
       "url": "https://mobbin.com/explore/web/ui-elements/illustration",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Illustrations in product screens on Mobbin.",
+      "archiveLink": {
+        "route": "asset/component-empty-state",
+        "label": "See illustrated empty states"
+      }
     },
     {
       "id": "mobbin-web-coach-marks",
@@ -137,7 +182,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/coach-marks",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "A cue anchored to a control introduces its purpose.",
+      "relatedAsset": "component-tooltip"
     },
     {
       "id": "mobbin-web-context-menu",
@@ -147,7 +194,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/context-menu",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Open actions for a particular item.",
+      "relatedAsset": "component-context-menu"
     },
     {
       "id": "mobbin-web-dialog",
@@ -157,7 +206,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/dialog",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "A focused window for a task or decision.",
+      "relatedAsset": "component-dialog"
     },
     {
       "id": "mobbin-web-calendar-saas",
@@ -167,7 +218,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/calendar-saas",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Date selection in web applications.",
+      "relatedAsset": "component-calendar"
     },
     {
       "id": "mobbin-web-checkout-card",
@@ -177,7 +230,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/checkout-card",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Payment summaries and checkout cards in product screens.",
+      "relatedAsset": "component-card"
     },
     {
       "id": "mobbin-web-components-examples",
@@ -187,7 +242,12 @@
       "url": "https://mobbin.com/explore/web/ui-elements/components-examples",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "A directory of components found in published products.",
+      "archiveLink": {
+        "route": "browse/component",
+        "label": "Explore working components"
+      }
     },
     {
       "id": "mobbin-web-admin-badge",
@@ -197,7 +257,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/admin-badge",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "A role label identifies people with administrative access.",
+      "relatedAsset": "component-badge"
     },
     {
       "id": "mobbin-web-badge",
@@ -207,7 +269,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/badge",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Short labels identify a role, category, or status.",
+      "relatedAsset": "component-badge"
     },
     {
       "id": "mobbin-web-banner",
@@ -217,7 +281,9 @@
       "url": "https://mobbin.com/explore/web/ui-elements/banner",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "A notice calls attention to a change or an action.",
+      "relatedAsset": "component-banner"
     },
     {
       "id": "e2f807a4-acd9-4ca5-9a23-b692ad2770eb",
@@ -227,7 +293,12 @@
       "url": "https://mobbin.com/explore/screens/e2f807a4-acd9-4ca5-9a23-b692ad2770eb",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "An individual product screen in Mobbin’s web library.",
+      "archiveLink": {
+        "route": "browse?from=mobbin",
+        "label": "Browse the Mobbin index"
+      }
     },
     {
       "id": "mobbin-mobile-deleting-deactivating-account",
@@ -237,7 +308,9 @@
       "url": "https://mobbin.com/explore/mobile/flows/deleting-deactivating-account",
       "access": "link",
       "linkLabel": "원본에서 열기",
-      "implementations": []
+      "implementations": [],
+      "description": "Mobile account closure flows on Mobbin.",
+      "relatedAsset": "component-alert-dialog"
     }
   ]
 }

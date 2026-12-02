@@ -1,0 +1,72 @@
+<style>
+  main {width:min(100%,28rem);display:grid;gap:12px}
+  .rail {display:flex;gap:9px;scroll-snap-type:x mandatory;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;align-items:center}
+  figure {margin:0;flex:0 0 84%;scroll-snap-align:center;overflow:hidden;border-radius:5px;transition:transform .23s}
+  figure:first-child {margin-inline-start:8%}figure:last-child {margin-inline-end:8%}
+  figure img, dialog img {width:100%;height:142px;object-fit:cover;display:block}
+  main[data-pattern="carousel-vertical"] .rail {display:grid;max-height:150px;scroll-snap-type:y mandatory}main[data-pattern="carousel-vertical"] figure {margin:0}
+  main[data-pattern="carousel-free-scroll"] .rail {scroll-snap-type:none}
+  main[data-pattern="carousel-coverflow"] figure:not([aria-current]) {transform:perspective(440px) rotateY(-24deg) scale(.82)}
+  main[data-pattern="carousel-item-offset"] figure:not([aria-current]) {transform:translateY(16px) scale(.88)}
+  nav,.pages {display:flex;align-items:center;justify-content:center;gap:12px}
+  button {min-height:30px;background:none;border:1px solid var(--rule);border-radius:4px;padding:2px 10px}
+  .pages button {min-height:22px;width:22px;padding:0;border:0;background:none}.pages button::before {content:"";display:block;margin:auto;width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.4}
+  .pages [aria-current]::before {background:var(--ink);opacity:1;transform:scale(1.25)}
+  .pages .thumb {width:35px;height:24px}.pages .thumb::before {display:none}.thumb img {width:100%;height:100%;object-fit:cover}.thumb[aria-current] {outline:2px solid var(--ink);outline-offset:2px}
+  dialog {max-width:90vw;border:none;padding:8px;color:var(--ink);background:var(--paper)}dialog img {height:auto;max-height:60vh}dialog button {margin-top:8px}
+</style>
+<main data-pattern="{{pattern}}"><div class="rail" tabindex="0" aria-label="Photographs"></div><nav aria-label="Gallery"><button class="back" aria-label="Previous photograph">←</button><div class="pages"></div><button class="next" aria-label="Next photograph">→</button></nav></main>
+<script>
+  const main=document.querySelector("main"), mode=main.dataset.pattern, rail=main.querySelector(".rail"), pages=main.querySelector(".pages");
+  const photos={{photos}}, names=["Landscape","Workspace","House","Studio"];
+  const vertical=mode==="carousel-vertical", reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current=0,auto,pageButtons=[];
+  if(mode==="carousel-rtl") rail.dir="rtl";
+  let lightbox, enlarged;
+  if(mode==="carousel-lightbox"){
+    lightbox=document.createElement("dialog");lightbox.setAttribute("aria-label","Enlarged photograph");
+    enlarged=new Image();enlarged.src=photos[0];enlarged.alt=names[0];
+    const close=document.createElement("button");close.textContent="Close";close.onclick=()=>lightbox.close();
+    lightbox.append(enlarged,close);main.append(lightbox);
+  }
+  const frames=photos.map((source,i)=>{
+    const figure=document.createElement("figure"), image=new Image();image.src=source;image.alt=names[i];figure.append(image);rail.append(figure);
+    if(mode==="carousel-lightbox"){
+      figure.tabIndex=0;figure.setAttribute("role","button");figure.setAttribute("aria-label","Enlarge "+names[i]);
+      const enlarge=()=>{enlarged.src=source;enlarged.alt=names[i];lightbox.showModal();};
+      figure.onclick=enlarge;figure.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();enlarge();}};}
+    return figure;
+  });
+  function select(i,smooth=true){
+    const wrap=["carousel-autoplay","carousel-loop"].includes(mode);
+    i=wrap?(i+frames.length)%frames.length:Math.max(0,Math.min(frames.length-1,i));
+    const rect=frames[i].getBoundingClientRect(), box=rail.getBoundingClientRect(), behavior=smooth&&!reduced?"smooth":"instant";
+    rail.scrollBy(vertical?{top:rect.top-box.top+(rect.height-box.height)/2,behavior}:{left:rect.left-box.left+(rect.width-box.width)/2,behavior});highlight(i);
+  }
+  function highlight(i){
+    current=i;
+    for(const items of [frames,pageButtons])items.forEach((item,index)=>{
+      if(index===i)item.setAttribute("aria-current","true");
+      else item.removeAttribute("aria-current");
+    });
+    if(mode==="carousel-pagination-page-count")pages.textContent=(i+1)+" / "+frames.length;
+    if(mode==="carousel-progress-scrubber")pages.firstChild.value=i;
+    const wrap=["carousel-autoplay","carousel-loop"].includes(mode);
+    main.querySelector(".back").disabled=!wrap && i===0;main.querySelector(".next").disabled=!wrap && i===frames.length-1;
+  }
+  if(mode==="carousel-progress-scrubber"){const range=document.createElement("input");range.type="range";range.min=0;range.max=frames.length-1;range.setAttribute("aria-label","Photograph");range.oninput=()=>select(Number(range.value),false);pages.append(range);}
+  else if(mode!=="carousel-pagination-page-count" && mode!=="carousel-pagination-arrows"){
+    pageButtons=photos.map((source,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Show "+names[i]);b.onclick=()=>select(i);if(mode==="carousel-thumbnail-gallery"){b.className="thumb";const img=new Image();img.src=source;img.alt="";b.append(img);}pages.append(b);return b;});
+  }
+  rail.onscroll=()=>{const box=rail.getBoundingClientRect();let nearest=Infinity,index=0;
+    frames.forEach((f,i)=>{const r=f.getBoundingClientRect(), distance=vertical?r.top+r.height/2-box.top-box.height/2:r.left+r.width/2-box.left-box.width/2;
+      if(Math.abs(distance)<nearest){nearest=Math.abs(distance);index=i;}if(mode==="carousel-parallax")f.firstChild.style.transform="scale(1.12) translateX("+Math.max(-5,Math.min(5,-distance*.026))+"%)";});
+    highlight(index);};
+  main.querySelector(".back").onclick=()=>select(current-1);main.querySelector(".next").onclick=()=>select(current+1);
+  rail.onkeydown=e=>{if(["ArrowRight","ArrowDown","ArrowLeft","ArrowUp"].includes(e.key)){e.preventDefault();select(current+(["ArrowRight","ArrowDown"].includes(e.key)?1:-1));}};
+  if(mode==="carousel-autoplay"){
+    const b=document.createElement("button");b.textContent="Play";main.querySelector("nav").append(b);
+    b.onclick=()=>{if(auto){clearInterval(auto);auto=null;b.textContent="Play";}else{auto=setInterval(()=>select(current+1),2300);b.textContent="Pause";}};if(!reduced)b.click();
+  }
+  highlight(0);
+</script>

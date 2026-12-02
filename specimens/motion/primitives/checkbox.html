@@ -1,0 +1,9 @@
+<style>
+  label {display:grid;place-items:center;position:relative;width:46px;height:46px;cursor:pointer}
+  input {appearance:none;width:32px;height:32px;margin:0;border:1px solid var(--border);border-radius:7px;background:var(--surface);cursor:pointer;transition:background .18s,scale .18s}
+  input:checked {background:var(--tint);scale:1.05}
+  svg {pointer-events:none;position:absolute;width:22px;color:#102018}
+  path {stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .24s ease}
+  input:checked+svg path {stroke-dashoffset:0}
+</style>
+<main data-pattern="{{pattern}}"><label><input type="checkbox" aria-label="Mark complete"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></label></main>

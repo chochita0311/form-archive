@@ -1,0 +1,13 @@
+/* A pointer can preview the card. Pressing the card keeps the preview open. */
+.feature {
+  display: block; width: 100%; text-align: start; padding: 0; overflow: hidden;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 11px;
+}
+.face { position: relative; display: grid; place-items: center; isolation: isolate; height: 9.3rem; overflow: hidden; }
+.caption { display: block; border-top: 1px solid var(--rule); padding: 10px 16px; font-size: 14px; font-weight: 620; }
+.slip { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); box-shadow: 0 3px 9px #0000000a; }
+.avatar { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--tint,#ead6ad); color: #25302a; font-size: 10px; font-weight: 650; }
+html:target body { padding: 4px; }
+html:target .feature { border: 0; background: transparent; }
+html:target .face { height: calc(100dvh - 8px); }
+html:target .caption { display: none; }

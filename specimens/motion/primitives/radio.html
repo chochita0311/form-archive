@@ -1,0 +1,12 @@
+<style>
+  fieldset {border:0;margin:0;padding:0;display:grid;gap:.45rem}
+  label {font-size:.94rem;display:flex;align-items:center;gap:.5rem;cursor:pointer}
+  input {appearance:none;width:19px;height:19px;margin:0;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center}
+  input::after {content:"";width:9px;height:9px;border-radius:50%;background:var(--tint);transform:scale(0);transition:transform .2s cubic-bezier(.2,1.55,.48,1)}
+  input:checked {border-color:var(--tint)} input:checked::after {transform:scale(1)}
+</style>
+<main data-pattern="{{pattern}}"><fieldset aria-label="List density">
+  <label><input type="radio" name="density" checked>Default</label>
+  <label><input type="radio" name="density">Comfortable</label>
+  <label><input type="radio" name="density">Compact</label>
+</fieldset></main>

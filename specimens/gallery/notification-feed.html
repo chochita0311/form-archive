@@ -1,0 +1,16 @@
+<style>
+  .feed { display: grid; gap: 7px; width: min(88%,17rem); align-self: start; padding-top: 8px; transition: transform .42s cubic-bezier(.18,.72,.2,1); }
+  [data-active] .feed { transform: translateY(-48px); }
+  .notice { display: grid; grid-template-columns: 18px 1fr; align-items: center; gap: 8px; min-height: 41px; padding: 5px 10px; font-size: 12px; }
+  .notice i { border: 1.5px solid var(--accent); width: 9px; aspect-ratio: 1; justify-self: center; border-radius: 50%; }
+  .notice:nth-child(2n) i { border-radius: 1px; transform: rotate(45deg); }
+  .notice small { display: block; color: var(--muted); }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Show the next notification">
+  <span class="face"><span class="feed">
+    <span class="notice slip"><i></i><span>Print uploaded<small>Cover proof</small></span></span>
+    <span class="notice slip"><i></i><span>Changes saved<small>Interior pages</small></span></span>
+    <span class="notice slip"><i></i><span>Edition approved<small>Ready for press</small></span></span>
+    <span class="notice slip"><i></i><span>Pickup arranged<small>Studio desk</small></span></span>
+  </span></span><span class="caption">Activity feed</span>
+</button></main>

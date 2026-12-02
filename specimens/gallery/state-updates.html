@@ -1,0 +1,24 @@
+<style>
+  main { display: grid; grid-template-columns: minmax(90px,1fr) minmax(105px,1.1fr); gap: 15px; align-items: center; }
+  .field { display: grid; place-items: center; height: 140px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+  .tile { width: 32px; height: 32px; border-radius: 6px 12px 6px 6px; background: var(--accent); transition: transform .42s cubic-bezier(.22,1.4,.46,1); }
+  label { display: grid; grid-template-columns: 1fr auto; align-items: baseline; font-size: 12px; margin: 8px 0; }
+  input { grid-column: 1/-1; width: 100%; margin: 3px 0; accent-color: var(--accent); }
+  output { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+<main>
+  <div class="field" aria-hidden="true"><span class="tile"></span></div>
+  <div>
+    <label>Horizontal <output for="x">0 px</output><input id="x" type="range" min="-24" max="24" value="0"></label>
+    <label>Vertical <output for="y">0 px</output><input id="y" type="range" min="-36" max="36" value="0"></label>
+    <label>Rotation <output for="rotation">0°</output><input id="rotation" type="range" min="-180" max="180" value="0"></label>
+  </div>
+</main>
+<script>
+  const tile = document.querySelector(".tile");
+  const x = document.getElementById("x"), y = document.getElementById("y"), rotation = document.getElementById("rotation");
+  document.querySelector("main").addEventListener("input", ({ target }) => {
+    document.querySelector('output[for="' + target.id + '"]').value = target.value + (target === rotation ? "°" : " px");
+    tile.style.transform = "translate(" + x.value + "px, " + y.value + "px) rotate(" + rotation.value + "deg)";
+  });
+</script>

@@ -7507,8 +7507,8 @@
     },
     "directory": {
       "url": "https://ui.shadcn.com/r/registries.json",
-      "count": 613,
-      "identitySha256": "099e10e2a2a588ada5cdf2a4168c681e53507ab3ba11e91de5dc76467d9592c4"
+      "count": 631,
+      "identitySha256": "b51a2f13c46ce718f8f241c733896699baf0decfe18ea5f91f9587bb35c91062"
     },
     "legacySourceSha256": {
       "block-dashboard-01": "042f13bbb8c0033e4546232b6767f83349ec29db3b2bcd93a07291ff549b6a65",
@@ -8569,8 +8569,8 @@
     },
     "storyIndex": {
       "url": "https://astryx.atmeta.com/storybook/index.json",
-      "count": 3292,
-      "identitySha256": "867359d9c922856865deeb78be85090a6b1e54634536aa1b152b9836468e060e"
+      "count": 3305,
+      "identitySha256": "96b084d669e5daccd373febed3ca94b214eef800e361cbbbde94120a84b37aa0"
     }
   },
   "loading": {

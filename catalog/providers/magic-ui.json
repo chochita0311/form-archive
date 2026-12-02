@@ -566,7 +566,11 @@
               "id": "backlight-video-demo-1",
               "file": "registry/example/backlight-video-demo.tsx",
               "label": "Preview",
-              "entry": "registry/example/backlight-video-demo.tsx"
+              "embeddedResource": {
+                "label": "Original video on YouTube",
+                "url": "https://www.youtube.com/watch?v=9CJLtzzUphU",
+                "only": true
+              }
             },
             {
               "id": "backlight-image-demo-2",
@@ -587,7 +591,8 @@
           ],
           "docs": "content/docs/components/backlight.mdx"
         }
-      ]
+      ],
+      "defaultExample": "backlight-svg-demo-3"
     },
     {
       "id": "bento-grid",
@@ -1522,13 +1527,23 @@
               "id": "hero-video-dialog-demo-1",
               "file": "registry/example/hero-video-dialog-demo.tsx",
               "label": "Preview",
-              "entry": "registry/example/hero-video-dialog-demo.tsx"
+              "entry": "registry/example/hero-video-dialog-demo.tsx",
+              "embeddedResource": {
+                "label": "Original video on YouTube",
+                "url": "https://www.youtube.com/watch?v=qh3NGpYRG3I",
+                "only": false
+              }
             },
             {
               "id": "hero-video-dialog-demo-top-in-bottom-out-2",
               "file": "registry/example/hero-video-dialog-demo-top-in-bottom-out.tsx",
               "label": "Top-in-bottom-out",
-              "entry": "registry/example/hero-video-dialog-demo-top-in-bottom-out.tsx"
+              "entry": "registry/example/hero-video-dialog-demo-top-in-bottom-out.tsx",
+              "embeddedResource": {
+                "label": "Original video on YouTube",
+                "url": "https://www.youtube.com/watch?v=qh3NGpYRG3I",
+                "only": false
+              }
             }
           ],
           "url": "https://magicui.design/docs/components/hero-video-dialog",
@@ -2427,6 +2442,13 @@
             "npx shadcn@latest add https://magicui.design/r/pixel-image.json"
           ],
           "docs": "content/docs/components/pixel-image.mdx"
+        }
+      ],
+      "previewAsset": "pixel-image-demo.jpg",
+      "publicLinks": [
+        {
+          "label": "Demo image",
+          "url": "https://github.com/magicuidesign/magicui/blob/1278d872938a718a27fd026da314f3c0f48d85e6/apps/www/public/pixel-image-demo.jpg"
         }
       ]
     },

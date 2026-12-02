@@ -1,0 +1,39 @@
+<style>
+  body {background:#0d1416;color:#f4f6f7}
+  main {position:relative;width:min(100%,26rem);display:grid;justify-items:center;gap:6px;padding:12px 0 6px}
+  .product {width:78px;aspect-ratio:1;display:grid;place-items:center;border:1px solid #4b5456;font-size:37px}
+  .basket {position:absolute;inset:0 0 auto auto;display:flex;gap:4px;align-items:center;padding:5px;color:#9decfb;font-size:12px}
+  .basket svg { width: 22px; height: 22px; }
+  .order {display:grid;gap:5px;width:9rem}
+  .order small {display:flex;justify-content:space-between}.order small span {color:#9decfb}
+  button {border:0;padding:6px 10px;background:#96e9fa;color:#10282d;font-size:13px;font-weight:600}
+</style>
+<main>
+  <div class="product" aria-hidden="true">👟</div>
+  <div class="basket"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h18l-2 10H5zM7 10l5-7 5 7"/></svg><output aria-label="Items in basket">0</output></div>
+  <div class="order"><small>Campus 00s <span>£128</span></small><button type="button">Add to basket</button></div>
+</main>
+<script>
+  const button = document.querySelector("button");
+  const product = document.querySelector(".product"), basket = document.querySelector(".basket");
+  const count = basket.querySelector("output");
+  button.addEventListener("click", () => {
+    count.value = String(Number(count.value) + 1);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = product.getBoundingClientRect(), end = basket.getBoundingClientRect();
+    const dx = end.x + end.width / 2 - start.x - start.width / 2;
+    const dy = end.y + end.height / 2 - start.y - start.height / 2;
+    const sheet = product.cloneNode(true);
+    Object.assign(sheet.style, { position: "fixed", left: start.x + "px", top: start.y + "px", pointerEvents: "none" });
+    document.body.append(sheet);
+    const flight = sheet.animate([
+      { transform: "translate(0, 0) scale(1)" },
+      { transform: "translate(" + dx * .43 + "px," + (dy - 24) + "px) rotate(-14deg) scale(.55)", offset: .55 },
+      { transform: "translate(" + dx + "px," + dy + "px) scale(.12)", opacity: .1 }
+    ], { duration: 440, easing: "ease-in-out" });
+    flight.onfinish = () => {
+      sheet.remove();
+      basket.animate([{ transform: "scale(.91)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], 220);
+    };
+  });
+</script>

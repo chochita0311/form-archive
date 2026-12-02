@@ -1,0 +1,25 @@
+<style>
+  label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+  .entry { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 7px; padding: 9px 12px; background: var(--paper); }
+  .entry:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; }
+  output { flex: none; min-width: 3ch; text-align: end; color: var(--muted); font-variant-numeric: tabular-nums; }
+  output[data-near] { color: light-dark(#a43824,#ffac96); }
+</style>
+<main>
+  <label for="caption">Print caption</label>
+  <div class="entry"><input id="caption" value="" placeholder="Add a caption" aria-describedby="remaining"><output id="remaining" for="caption" aria-label="Characters remaining">12</output></div>
+</main>
+<script>
+  const input = document.getElementById("caption"), count = document.getElementById("remaining");
+  const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  input.addEventListener("input", () => {
+    const remaining = 12 - Array.from(characters.segment(input.value)).length;
+    count.value = String(remaining);
+    count.toggleAttribute("data-near", remaining <= 3);
+    if (remaining <= 5 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      count.getAnimations().forEach(animation => animation.cancel());
+      count.animate([{ transform: "scale(1.23)" }, { transform: "scale(.96)" }, { transform: "scale(1)" }], 230);
+    }
+  });
+</script>

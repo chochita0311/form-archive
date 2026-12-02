@@ -1,0 +1,33 @@
+<style>
+  main {width:min(100%,19rem);display:grid;justify-items:center;gap:16px;padding:12px}
+  output {font:600 clamp(2.1rem,8vw,3.2rem)/1.12 system-ui;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .controls {display:flex;align-items:center;justify-content:center;gap:7px}
+  button,select {padding:5px 11px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px}
+  button[aria-pressed=true] {background:var(--ink);color:var(--paper)}main[data-pattern="number-trend"] output {color:var(--accent)}
+</style>
+<main data-pattern="{{pattern}}"><output aria-live="off"></output><div class="controls"></div></main>
+<script>
+  const main=document.querySelector("main"), mode=main.dataset.pattern, result=main.querySelector("output"), controls=main.querySelector(".controls");
+  let value=mode==="number-price-switcher"?15:mode==="number-engagement-stats"?482:mode==="number-trend"?2.4:42;
+  let format="decimal",running=0,target=value;
+  function display(n){
+    const currency=mode==="number-price-switcher"||format==="currency";
+    const options={maximumFractionDigits:mode==="number-trend"||format==="percent"?1:0};
+    if(currency)Object.assign(options,{style:"currency",currency:"USD"});else if(format==="percent")options.style="percent";
+    const pre=mode==="number-trend"?(n<0?"↓ ":"↑ "):"", suffix=mode==="number-trend"?"%":mode==="number-price-switcher"?(target===144?"/yr":"/mo"):"";
+    result.value=pre+new Intl.NumberFormat("en-US",options).format(format==="percent"?n/100:mode==="number-trend"?Math.abs(n):n)+suffix;
+  }
+  function setValue(next){
+    target=next;cancelAnimationFrame(running);const start=value,t0=performance.now(),delay=matchMedia("(prefers-reduced-motion: reduce)").matches?0:420;
+    function frame(now){const t=delay?Math.min(1,(now-t0)/delay):1;value=start+(next-start)*(1-(1-t)**3);display(value);if(t<1)running=requestAnimationFrame(frame);}
+    frame(t0);
+  }
+  function button(label,action){const el=document.createElement("button");el.textContent=label;el.onclick=action;controls.append(el);return el;}
+  if(mode==="number-radix-slider"){const input=document.createElement("input");input.type="range";input.setAttribute("aria-label","Value");input.value=value;input.oninput=()=>setValue(+input.value);controls.append(input);}
+  else if(mode==="number-formatting"){const sel=document.createElement("select");sel.setAttribute("aria-label","Number format");for(const v of ["decimal","currency","percent"])sel.add(new Option(v[0].toUpperCase()+v.slice(1),v));sel.onchange=()=>{format=sel.value;display(value);};controls.append(sel);}
+  else if(mode==="number-price-switcher"){for(const [label,price] of [["Monthly",15],["Yearly",144]]){const b=button(label,()=>{for(const tab of controls.children)tab.setAttribute("aria-pressed",String(tab===b));setValue(price);});b.setAttribute("aria-pressed",String(price===15));}}
+  else if(mode==="number-engagement-stats"){const b=button("Like",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));setValue(on?483:482);});b.setAttribute("aria-pressed","false");}
+  else if(mode==="number-trend")button("Change value",()=>setValue(target>0?-1.8:2.4));
+  else {button("−",()=>setValue(target-1)).setAttribute("aria-label","Decrease");button("+",()=>setValue(target+1)).setAttribute("aria-label","Increase");}
+  display(value);
+</script>

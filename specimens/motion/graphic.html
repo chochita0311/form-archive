@@ -1,0 +1,30 @@
+<style>
+  main {width:min(100%,22rem);display:grid;justify-items:center;gap:10px}
+  .picture {height:145px;width:min(100%,15rem);overflow:hidden;display:grid;place-items:center;touch-action:none}
+  .picture img {width:104px;height:114px;object-fit:cover;user-select:none;pointer-events:none}
+  button,label {font-size:.87rem}button {padding:5px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+  svg {width:106px;height:106px}.layout-box {display:grid;place-items:center;background:#af7afb;width:64px;height:64px;border-radius:12px;transition:width .42s,height .42s;position:relative}
+  .layout-box b {width:18px;height:18px;background:#f4f2ff;border-radius:50%}.wide {width:min(195px,70vw);height:88px}.corner {position:absolute;right:10px;bottom:10px}
+  .swatch {width:84px;height:84px;border-radius:50%;border:1px solid var(--rule)}
+</style>
+<main data-pattern="{{pattern}}"></main>
+<script>
+  const main=document.querySelector("main"),mode=main.dataset.pattern;
+  function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;main.append(b);return b;}
+  if(mode.startsWith("pinch-")){
+    const area=document.createElement("div"),img=new Image(),rotate=mode.endsWith("rotate");area.className="picture";img.src=({{photos}})[0];img.alt="Landscape";area.append(img);main.append(area);
+    const slider=document.createElement("input"),label=document.createElement("label");slider.type="range";slider.min=rotate?-180:100;slider.max=rotate?180:280;slider.value=rotate?0:100;label.append(rotate?"Rotation ":"Zoom ",slider);main.append(label);
+    function draw(value){slider.value=value;img.style.transform=rotate?"rotate("+slider.value+"deg)":"scale("+slider.value/100+")";}slider.oninput=()=>draw(slider.value);draw(slider.value);
+    const pointers=new Map();let initial;
+    function measure(){const [a,b]=pointers.values();return rotate?Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y));}
+    area.onpointerdown=e=>{area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2)initial=[measure(),+slider.value];};
+    area.onpointermove=e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const d=measure();draw(rotate?initial[1]+d-initial[0]:initial[1]*d/initial[0]);}};
+    area.onpointerup=area.onpointercancel=e=>pointers.delete(e.pointerId);area.ondblclick=()=>draw(rotate?(+slider.value?0:45):(+slider.value>100?100:180));
+  }else if(mode==="color-picker"){
+    const swatch=document.createElement("div"),picker=document.createElement("input"),label=document.createElement("label"),output=document.createElement("output");swatch.className="swatch";picker.type="color";picker.value="#9681ef";label.append("Color ",picker);main.append(swatch,label,output);picker.oninput=()=>{swatch.style.background=picker.value;output.value=picker.value.toUpperCase();};picker.oninput();
+  }else if(mode.includes("morphing")){
+    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),shape=document.createElementNS(ns,"polygon");svg.setAttribute("viewBox","-55 -55 110 110");svg.setAttribute("aria-label","Interpolated shape");shape.setAttribute("fill","#f3c546");svg.append(shape);main.append(svg);
+    let t=0,end=0,frame;function draw(){shape.setAttribute("points",Array.from({length:60},(_,i)=>{const a=i*Math.PI/30-Math.PI/2,point=(1-Math.cos(i*Math.PI/6))*.5,rad=40*(1-t)+t*(45-point*25);return Math.cos(a)*rad+","+Math.sin(a)*rad;}).join(" "));}
+    button("Morph shape",()=>{end=1-end;cancelAnimationFrame(frame);if(matchMedia("(prefers-reduced-motion: reduce)").matches){t=end;draw();return;}function advance(){t+=(end-t)*.13;if(Math.abs(end-t)<.005)t=end;draw();if(t!==end)frame=requestAnimationFrame(advance);}advance();});draw();
+  }else{const wrap=document.createElement("div"),dot=document.createElement("b");wrap.className="layout-box";if(mode==="layout-anchor")dot.className="corner";wrap.append(dot);main.append(wrap);button("Resize",()=>wrap.classList.toggle("wide"));}
+</script>

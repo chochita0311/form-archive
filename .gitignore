@@ -1,4 +1,5 @@
 node_modules/
 dist/
+vendor/motion/public-source.local.json
 .DS_Store
 __pycache__/

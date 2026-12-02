@@ -1,0 +1,46 @@
+<style>
+ main {width:min(100%,25rem);display:grid;justify-items:center;gap:10px}.gallery {width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px}.gallery button {padding:0;overflow:hidden;border-radius:5px}
+ img {width:100%;height:63px;object-fit:cover;display:block}button {background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;padding:6px 12px}
+ dialog {position:fixed;border:1px solid var(--rule);border-radius:9px;padding:13px;max-width:90vw;width:17rem;background:var(--paper);color:var(--ink)}
+ dialog::backdrop {background:#0007}dialog img {height:100px;border-radius:4px}dialog h2 {font:600 1rem/1.3 system-ui;margin:9px 0}dialog p {margin:5px 0 12px;color:var(--muted);font-size:.86rem}
+ .sheet {top:auto;bottom:0;margin-bottom:0;border-radius:12px 12px 0 0;min-height:110px}
+ .card {display:grid;gap:9px;align-items:center;width:min(100%,15rem);background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:12px}
+ .card img {height:90px}.stack {position:relative;box-shadow:5px 5px var(--rule),9px 9px var(--paper);margin:8px 9px 7px 0}
+ .loading {display:grid;gap:8px;padding-block:7px}.loading i {width:88%;height:8px;background:var(--rule);border-radius:2px}.loading i:last-child {width:56%}
+ .actionbar {display:flex;gap:8px;justify-content:center}
+</style>
+<main data-pattern="{{pattern}}"></main>
+<script>
+ const main=document.querySelector("main"),mode=main.dataset.pattern,photos={{photos}},names=["Hillside","Workspace","Street elevation","Studio"];
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;return b;}
+ function photo(i){const img=new Image();img.src=photos[i];img.alt=names[i];return img;}
+ function reveal(node,frames){if(!reduce)node.animate(frames,{duration:270,easing:"cubic-bezier(.2,.7,.2,1)"});}
+ const same=["app-store","app-store-layout","modal-shared-layout","lightbox","animate-activity"].includes(mode);
+ function dialog(i,anchor){
+   const d=document.createElement("dialog");if(mode==="sheet-modal"||mode==="family-dialog")d.className="sheet";
+   if(same || mode==="pokopia-modal")d.append(photo(i));const title=document.createElement("h2");title.textContent=same?names[i]:mode==="family-dialog"?"Choose a size":mode==="pokopia-modal"?"Return to camp?":"Collection details";d.append(title);
+   if(mode==="family-dialog"){const options=document.createElement("select");options.setAttribute("aria-label","Size");["Small","Medium","Large"].forEach(v=>options.add(new Option(v)));d.append(options);}
+   else if(!same){const info=document.createElement("p");info.textContent=mode==="pokopia-modal"?"Your current location will be saved.":"An edition from the archive.";d.append(info);}
+   d.append(button("Close",()=>d.close()));main.append(d);d.showModal();
+   const from=anchor.getBoundingClientRect(),to=d.getBoundingClientRect();
+   const transform=same?"translate("+(from.x+from.width/2-to.x-to.width/2)+"px,"+(from.y+from.height/2-to.y-to.height/2)+"px) scale(.45)":d.className==="sheet"?"translateY(100%)":"scale(.9)";
+   reveal(d,[{transform,opacity:.2},{transform:"none",opacity:1}]);d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}};d.onclose=()=>{d.remove();anchor.focus();};
+ }
+ if(["app-store","app-store-layout","modal-shared-layout","lightbox"].includes(mode)){
+   const grid=document.createElement("div");grid.className="gallery";main.append(grid);photos.forEach((_,i)=>{const b=button("",()=>dialog(i,b));b.append(photo(i));grid.append(b);});
+ }else if(mode.startsWith("animate-suspense")||mode==="card-stack"||mode==="animate-activity"){
+   let index=0,busy=false;const card=document.createElement("div");card.className="card"+(mode==="card-stack"?" stack":"");main.append(card);
+   function show(){card.replaceChildren(photo(index),document.createTextNode(names[index]));reveal(card,[{translate:mode==="card-stack"?"15px 0":"0 6px",opacity:.45},{translate:"0",opacity:1}]);}
+   const next=button(mode==="card-stack"?"Next card":mode==="animate-activity"?"Next photograph":"Load next",()=>{
+     if(busy)return;index=(index+1)%photos.length;
+     if(mode.startsWith("animate-suspense")){busy=true;next.disabled=true;card.setAttribute("aria-busy","true");
+       const loader=document.createElement("div");loader.className="loading";loader.innerHTML="<i></i><i></i>";loader.setAttribute("aria-label","Loading");
+       if(mode.endsWith("wait")){reveal(card,[{opacity:1},{opacity:.3}]);}else if(mode.endsWith("pop-layout"))card.prepend(loader);else card.replaceChildren(loader);
+       setTimeout(()=>{busy=false;next.disabled=false;card.removeAttribute("aria-busy");show();},540);
+     }else show();
+   });main.append(next);show();
+ }else if(mode==="warp-overlay"){
+   const img=photo(0);img.style.height="145px";main.append(img,button("Switch view",()=>{img.src=img.src===photos[0]?photos[1]:photos[0];reveal(img,[{filter:"blur(11px)",transform:"perspective(250px) rotateX(15deg) scale(.85)"},{filter:"blur(0)",transform:"none"}]);}));
+ }else{const b=button(mode==="sheet-modal"?"Open sheet":mode==="family-dialog"?"Select size":mode==="pokopia-modal"?"Return to camp":"Open dialog",()=>dialog(0,b));main.append(b);}
+</script>

@@ -1,0 +1,12 @@
+<style>
+  button {position:relative;display:grid;place-items:center;border:0;background:transparent;padding:0;width:90px;height:90px;font-variant-numeric:tabular-nums}
+  svg {width:100%;height:100%;transform:rotate(-90deg)}
+  circle {fill:none;stroke:#24352f;stroke-width:6}
+  .value {stroke:var(--tint);stroke-linecap:round;transition:stroke-dasharray .5s ease}
+  output {position:absolute;font-size:13px}
+</style>
+<main data-pattern="{{pattern}}"><button aria-label="Advance progress"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="value" pathLength="100" cx="50" cy="50" r="40" stroke-dasharray="25 100"/></svg><output>25%</output></button></main>
+<script>
+  const button=document.querySelector("button");let value=25;
+  button.onclick=()=>{value=(value+25)%125;button.querySelector("output").value=value+"%";button.querySelector(".value").setAttribute("stroke-dasharray",value+" 100");};
+</script>

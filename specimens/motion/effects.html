@@ -1,0 +1,38 @@
+<style>
+  body {background:#f4f5f7;color:#202326}
+  main {width:min(100%,26rem);display:grid;gap:8px;justify-items:center}
+  .scene {height:150px;width:100%;position:relative;overflow:hidden;perspective:500px;display:grid;align-items:center}
+  .scene img {position:absolute;left:50%;top:50%;width:74px;height:98px;object-fit:cover;box-shadow:0 1px 4px #1112;transform-origin:center;transition:transform .38s,filter .38s}
+  .scene.list img {width:110px;height:36px}.scene.grid img {width:47px;height:45px}
+  .dial {position:absolute;inset:12px auto auto 50%;width:120px;height:120px;border-radius:50%;margin-left:-60px;border:9px dotted #47525c;display:grid;place-items:center;color:#182024}
+  .dial i {position:absolute;top:-12px;background:#eeba32;width:5px;height:15px}
+  label {display:flex;gap:12px;align-items:center;font-size:.8rem}input {width:128px}
+</style>
+<main data-pattern="{{pattern}}"><div class="scene"></div><label><span></span><input type="range" min="0" max="100" value="40"></label></main>
+<script>
+ const main=document.querySelector("main"),mode=main.dataset.pattern.slice(3),sc=main.querySelector(".scene"),input=main.querySelector("input");
+ const labels={"deep-list":"List depth","depth-deck":"Card position",fallback:"Card position","layout-shuffle":"Shuffle","motion-blur":"Velocity","rack-focus":"Focus","spin-blur":"Rotation","tilt-shift":"Focal plane"};
+ main.querySelector("label span").textContent=labels[mode];const photos={{photos}},cards=[];
+ const grid=mode==="tilt-shift"||mode==="layout-shuffle";sc.classList.toggle("grid",grid);sc.classList.toggle("list",mode==="deep-list");
+ const quantity=grid?15:mode==="deep-list"?5:4;
+ if(mode==="spin-blur")sc.innerHTML='<div class="dial"><i></i></div><output style="position:relative;text-align:center"></output>';
+ else for(let i=0;i<quantity;i++){const img=new Image();img.alt="";img.src=photos[i%photos.length];sc.append(img);cards.push(img);}
+ let last=+input.value,release;
+ function draw(){
+   const v=+input.value/100,middle=v*(cards.length-1);if(mode==="spin-blur"){const dial=sc.querySelector(".dial");dial.style.transform="rotate("+Math.round(v*330)+"deg)";dial.style.filter="blur("+Math.min(2,Math.abs(+input.value-last)*.15)+"px)";sc.querySelector("output").value=Math.round(v*330)+"°";}
+   cards.forEach((img,i)=>{const d=i-middle;let x=d*45,y=0,z=0,rot=0,blur=0;
+     switch(mode){
+       case "deep-list":x=0;y=d*28;z=-Math.abs(d)*20;break;
+       case "depth-deck":x=d*26;z=-Math.abs(d)*42;rot=d*7;break;
+       case "fallback":x=d*53;z=-Math.abs(d)*70;img.style.transition="none";break;
+       case "tilt-shift":x=(i%5-2)*49;y=(Math.floor(i/5)-1)*46;blur=Math.abs(Math.floor(i/5)-v*2)*2.4;break;
+       case "layout-shuffle":{const index=(i+(Math.round(v*3)*7))%quantity;x=(index%5-2)*49;y=(Math.floor(index/5)-1)*46;break;}
+       case "rack-focus":x=(i-1.5)*61;blur=Math.abs(d)*2.6;break;
+       case "motion-blur":x=(i-1.5)*36+(v-.5)*88;rot=(v-.5)*22;blur=Math.min(4,Math.abs(+input.value-last)*.36);break;
+     }
+     img.style.zIndex=String(60-Math.round(Math.abs(d)*8));img.style.filter="blur("+blur+"px)";img.style.transform="translate(-50%,-50%) translate3d("+x+"px,"+y+"px,"+z+"px) rotate("+rot+"deg)";
+   });
+   last=+input.value;
+ }
+ input.oninput=()=>{draw();clearTimeout(release);if(mode.includes("blur"))release=setTimeout(draw,150);};draw();
+</script>

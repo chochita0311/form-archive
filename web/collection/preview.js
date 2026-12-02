@@ -33,13 +33,14 @@
   if (provider==="shadcn")sheet("shadcn.css");
   if (p.get("sheet")==="1" && /^e-[0-9a-f]{16}$/.test(id))sheet("js/"+id+".css");
   if (provider==="radix-primitives")sheet("radix-primitives.css");
-  if (["base-ui","number-flow"].includes(provider))sheet("primitives.css");
+  if (provider==="base-ui")sheet("primitives.css");
+  if (provider==="number-flow")sheet("number-flow.css");
   if(provider==="radix-themes")sheet("radix-themes.css");
   if (provider==="loading")sheet("loading.css");
   const doc=document.documentElement;
   doc.dataset.provider=provider;
   if(p.get("skin")==="contrast")doc.dataset.canvas="contrast";
-  const themeable=["shadcn","astryx","radix-themes","loading"].includes(provider) || (provider==="radix-primitives" && p.get("skin")==="slider");
+  const themeable=["shadcn","astryx","radix-themes","base-ui","loading","number-flow"].includes(provider) || (provider==="radix-primitives" && p.get("skin")==="slider");
   const appearance=dark=>{
     if(!themeable)return;
     doc.classList.toggle("dark",dark);

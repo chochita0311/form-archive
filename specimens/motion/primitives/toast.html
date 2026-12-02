@@ -1,0 +1,11 @@
+<style>
+  .toast {position:absolute;bottom:0;right:0;display:flex;align-items:center;gap:1rem;font-size:.85rem;padding:.4rem .6rem;background:#23312a;border:1px solid var(--border);border-radius:5px;animation:appear .22s both}
+  .toast button {border:0;padding:.2rem;background:transparent}
+</style>
+<main data-pattern="{{pattern}}"><button class="primary">Show toast</button><div class="toast" hidden><span role="status"></span><button aria-label="Dismiss notification">×</button></div></main>
+<script>
+  const toast=document.querySelector(".toast"), show=document.querySelector(".primary");let timer;
+  function dismiss(){toast.hidden=true;clearTimeout(timer);}
+  show.onclick=()=>{clearTimeout(timer);toast.hidden=false;toast.querySelector("span").textContent="Changes saved";timer=setTimeout(dismiss,4500);};
+  toast.querySelector("button").onclick=()=>{dismiss();show.focus();};
+</script>

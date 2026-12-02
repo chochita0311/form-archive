@@ -1,0 +1,29 @@
+<style>
+  main {width:min(100%,19rem);display:grid;justify-items:center;gap:13px}
+  .messages {width:100%;min-height:48px;display:grid;gap:6px;align-content:end;list-style:none;margin:0;padding:0}
+  .messages li {background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:7px;min-height:43px;padding:7px 9px 7px 13px;display:flex;align-items:center;justify-content:space-between;font-size:.88rem}
+  .pile {position:relative;height:93px}.pile li {position:absolute;bottom:0;inset-inline:0;transform-origin:center bottom;transition:transform .24s;box-shadow:0 1px 3px #0001}
+  button {border:1px solid var(--rule);border-radius:5px;background:var(--paper);padding:5px 11px}
+  li button {border:none;background:none;color:var(--muted);font-size:1.1rem}
+  output {border:1px solid var(--rule);border-radius:20px;padding:7px 14px;display:flex;align-items:center;gap:8px}output::before {content:"";background:var(--dot,#aeada6);width:8px;height:8px;border-radius:50%}
+</style>
+<main data-pattern="{{pattern}}"><ul class="messages" aria-label="Notifications"></ul><button class="action"></button></main>
+<script>
+  const mode=document.querySelector("main").dataset.pattern,list=document.querySelector(".messages"), action=document.querySelector(".action");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(mode==="multi-state-badge"){
+    const badge=document.createElement("output"),states=[["Draft","#979797"],["In review","#dd923b"],["Published","#469a65"]];list.replaceWith(badge);let index=0;
+    function render(){const [name,color]=states[index];badge.value=name;badge.style.setProperty("--dot",color);if(!reduced)badge.animate([{transform:"scale(.94)",opacity:.6},{transform:"scale(1)",opacity:1}],180);}
+    action.textContent="Change status";action.onclick=()=>{index=(index+1)%states.length;render();};render();
+  }else{
+    const messages=["File saved","Comment received","Export complete","Link copied"],stack=mode.includes("stack");let next=0;
+    if(stack)list.classList.add("pile");
+    function arrange(){const items=[...list.children];items.forEach((li,i)=>{const behind=items.length-i-1;li.style.transform=stack?"translateY("+(-10*behind)+"px) scale("+(1-behind*.045)+")":"";li.inert=stack && behind>0;});}
+    function add(){
+      const row=document.createElement("li"),remove=document.createElement("button");row.append(messages[next++%messages.length]);remove.textContent="×";remove.setAttribute("aria-label","Dismiss "+row.textContent);
+      remove.onclick=()=>{row.remove();arrange();};row.append(remove);if(list.children.length===4)list.firstChild.remove();list.append(row);arrange();
+      if(!reduced)row.animate([{translate:"0 10px",opacity:0},{translate:"0 0",opacity:1}],210);
+    }
+    action.textContent=mode==="toast-stack"?"Show toast":"Add notification";action.onclick=add;add();if(stack)add();
+  }
+</script>

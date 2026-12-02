@@ -1,0 +1,22 @@
+<style>
+  .grid {display:grid;grid-template-columns:repeat(2,46px);gap:5px}
+  .grid button {border:0;height:46px;padding:0;touch-action:none;cursor:grab}
+  button[data-tile="1"]{background:#ff1688}button[data-tile="2"]{background:#c20df0}button[data-tile="3"]{background:#9d13ff}button[data-tile="4"]{background:#1468f1}
+</style>
+<main data-pattern="{{pattern}}"><div class="grid" role="group" aria-label="Reorder tiles by dragging or pressing the arrow keys"></div></main>
+<script>
+  const grid=document.querySelector(".grid");
+  let drag;
+  function relocate(tile,index){
+    const previous=[...grid.children],from=previous.indexOf(tile);index=Math.max(0,Math.min(index,previous.length-1));if(index===from)return;
+    const positions=new Map(previous.map(child=>[child,child.getBoundingClientRect()]));
+    grid.insertBefore(tile,from<index?previous[index].nextSibling:previous[index]);tile.focus({preventScroll:true});
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)for(const child of previous){const before=positions.get(child),after=child.getBoundingClientRect();child.animate([{transform:"translate("+(before.x-after.x)+"px,"+(before.y-after.y)+"px)"},{transform:"none"}],{duration:220,easing:"ease-out"});}
+  }
+  for(let i=1;i<=4;i++){const tile=document.createElement("button");tile.dataset.tile=i;tile.setAttribute("aria-label","Tile "+i);grid.append(tile);
+    tile.onpointerdown=e=>{drag=tile;tile.setPointerCapture(e.pointerId);};
+    tile.onpointerup=e=>{const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-tile]");if(target&&drag===tile)relocate(tile,[...grid.children].indexOf(target));drag=null;};
+    tile.onpointercancel=()=>{drag=null;};
+    tile.onkeydown=e=>{const steps={ArrowRight:1,ArrowLeft:-1,ArrowUp:-2,ArrowDown:2};if(steps[e.key]){e.preventDefault();relocate(tile,[...grid.children].indexOf(tile)+steps[e.key]);}};
+  }
+</script>

@@ -256,36 +256,36 @@
           "examples": [
             {
               "id": "vue-input",
-              "label": "Vue · Input",
+              "label": "Input",
               "file": "site/src/pages/[...framework]/examples/_Input/vue/index.vue",
               "url": "https://number-flow.barvian.me/vue/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Input/vue/index.vue",
                 "site/src/pages/[...framework]/examples/_Input/vue/Component.vue"
               ],
-              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Input/vue/index.vue"
             },
             {
               "id": "vue-activity",
-              "label": "Vue · Activity",
+              "label": "Activity",
               "file": "site/src/pages/[...framework]/examples/_Activity/vue/index.vue",
               "url": "https://number-flow.barvian.me/vue/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Activity/vue/index.vue",
                 "site/src/pages/[...framework]/examples/_Activity/vue/Component.vue"
               ],
-              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Activity/vue/index.vue"
             },
             {
               "id": "vue-countdown",
-              "label": "Vue · Countdown",
+              "label": "Countdown",
               "file": "site/src/pages/[...framework]/examples/_Countdown/vue/index.vue",
               "url": "https://number-flow.barvian.me/vue/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Countdown/vue/index.vue",
                 "site/src/pages/[...framework]/examples/_Countdown/vue/Component.vue"
               ],
-              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Countdown/vue/index.vue"
             }
           ]
         },
@@ -297,36 +297,36 @@
           "examples": [
             {
               "id": "svelte-input",
-              "label": "Svelte · Input",
+              "label": "Input",
               "file": "site/src/pages/[...framework]/examples/_Input/svelte/index.svelte",
               "url": "https://number-flow.barvian.me/svelte/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Input/svelte/index.svelte",
                 "site/src/pages/[...framework]/examples/_Input/svelte/Component.svelte"
               ],
-              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Input/svelte/index.svelte"
             },
             {
               "id": "svelte-activity",
-              "label": "Svelte · Activity",
+              "label": "Activity",
               "file": "site/src/pages/[...framework]/examples/_Activity/svelte/index.svelte",
               "url": "https://number-flow.barvian.me/svelte/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Activity/svelte/index.svelte",
                 "site/src/pages/[...framework]/examples/_Activity/svelte/Component.svelte"
               ],
-              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Activity/svelte/index.svelte"
             },
             {
               "id": "svelte-countdown",
-              "label": "Svelte · Countdown",
+              "label": "Countdown",
               "file": "site/src/pages/[...framework]/examples/_Countdown/svelte/index.svelte",
               "url": "https://number-flow.barvian.me/svelte/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Countdown/svelte/index.svelte",
                 "site/src/pages/[...framework]/examples/_Countdown/svelte/Component.svelte"
               ],
-              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Countdown/svelte/index.svelte"
             }
           ]
         },
@@ -338,24 +338,24 @@
           "examples": [
             {
               "id": "vanilla-activity",
-              "label": "Vanilla · Activity",
+              "label": "Activity",
               "file": "site/src/pages/[...framework]/examples/_Activity/vanilla/index.astro",
               "url": "https://number-flow.barvian.me/vanilla/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Activity/vanilla/index.astro",
                 "site/src/pages/[...framework]/examples/_Activity/vanilla/Component.astro"
               ],
-              "adaptation": "Vanilla 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Activity/vanilla/index.astro"
             },
             {
               "id": "vanilla-countdown",
-              "label": "Vanilla · Countdown",
+              "label": "Countdown",
               "file": "site/src/pages/[...framework]/examples/_Countdown/vanilla/index.astro",
               "url": "https://number-flow.barvian.me/vanilla/examples",
               "files": [
                 "site/src/pages/[...framework]/examples/_Countdown/vanilla/index.astro"
               ],
-              "adaptation": "Vanilla 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Countdown/vanilla/index.astro"
             }
           ]
         }
@@ -411,14 +411,14 @@
           "examples": [
             {
               "id": "vue-grouping",
-              "label": "Vue · Grouping",
+              "label": "Grouping",
               "file": "site/src/pages/[...framework]/examples/_Group/vue/index.vue",
               "url": "https://number-flow.barvian.me/vue",
               "files": [
                 "site/src/pages/[...framework]/examples/_Group/vue/index.vue",
                 "site/src/pages/[...framework]/examples/_Group/vue/Component.vue"
               ],
-              "adaptation": "Vue 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Group/vue/index.vue"
             }
           ]
         },
@@ -430,14 +430,14 @@
           "examples": [
             {
               "id": "svelte-grouping",
-              "label": "Svelte · Grouping",
+              "label": "Grouping",
               "file": "site/src/pages/[...framework]/examples/_Group/svelte/index.svelte",
               "url": "https://number-flow.barvian.me/svelte",
               "files": [
                 "site/src/pages/[...framework]/examples/_Group/svelte/index.svelte",
                 "site/src/pages/[...framework]/examples/_Group/svelte/Component.svelte"
               ],
-              "adaptation": "Svelte 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Group/svelte/index.svelte"
             }
           ]
         },
@@ -449,13 +449,13 @@
           "examples": [
             {
               "id": "vanilla-grouping",
-              "label": "Vanilla · Grouping",
+              "label": "Grouping",
               "file": "site/src/pages/[...framework]/examples/_Group/vanilla/index.astro",
               "url": "https://number-flow.barvian.me/vanilla",
               "files": [
                 "site/src/pages/[...framework]/examples/_Group/vanilla/index.astro"
               ],
-              "adaptation": "Vanilla 원본 코드입니다. 해당 프레임워크의 실행 화면은 원본에서 열 수 있습니다."
+              "entry": "site/src/pages/[...framework]/examples/_Group/vanilla/index.astro"
             }
           ]
         }

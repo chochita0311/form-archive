@@ -1,0 +1,42 @@
+<style>
+  .board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; width: 90%; transform: translateY(15px); transition: transform .4s; }
+  .showcase:hover .board, .showcase:focus-within .board { transform: translateY(0); }
+  .credit { display: grid; justify-items: center; gap: 6px; padding: 12px 3px; color: var(--ink); font-size: 11px; text-decoration: none; }
+  .credit .avatar { width: 29px; height: 29px; }
+  .credit:nth-child(2) .avatar { --tint: #c2d7c6; }
+  .credit:nth-child(3) .avatar { --tint: #cfbfd9; }
+  .credit small { text-decoration: underline; text-underline-offset: 2px; color: var(--muted); }
+  .project { display: grid; align-content: center; gap: 5px; min-height: 9.3rem; padding: 20px; }
+  .project h2, .project p { margin: 0; }
+  .project h2 { font-size: 17px; }
+  .project p { color: var(--muted); font-size: 13px; }
+  .project button { width: fit-content; margin-top: 6px; padding: 0; border: 0; background: transparent; color: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
+  [hidden] { display: none; }
+</style>
+<main><article class="feature showcase">
+  <div class="face"><div class="board" aria-label="Contributors">
+    <button type="button" class="credit slip" aria-controls="fold"><span class="avatar">J</span>Jules<small>View project</small></button>
+    <button type="button" class="credit slip" aria-controls="grove"><span class="avatar">K</span>Kai<small>View project</small></button>
+    <button type="button" class="credit slip" aria-controls="offset"><span class="avatar">R</span>Rae<small>View project</small></button>
+  </div></div>
+  <section class="project" id="fold" hidden><h2 tabindex="-1">Fold</h2><p>A print series by Jules.</p><button>All contributors</button></section>
+  <section class="project" id="grove" hidden><h2 tabindex="-1">Grove</h2><p>A field journal by Kai.</p><button>All contributors</button></section>
+  <section class="project" id="offset" hidden><h2 tabindex="-1">Offset</h2><p>A type specimen by Rae.</p><button>All contributors</button></section>
+  <span class="caption">Contributor showcase</span>
+</article></main>
+<script>
+  const overview = document.querySelector(".face");
+  for (const credit of overview.querySelectorAll("button")) {
+    const project = document.getElementById(credit.getAttribute("aria-controls"));
+    credit.onclick = () => {
+      overview.hidden = true;
+      project.hidden = false;
+      project.querySelector("h2").focus({preventScroll: true});
+    };
+    project.querySelector("button").onclick = () => {
+      project.hidden = true;
+      overview.hidden = false;
+      credit.focus({preventScroll: true});
+    };
+  }
+</script>

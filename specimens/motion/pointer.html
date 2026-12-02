@@ -1,0 +1,65 @@
+<style>
+  main {position:relative;overflow:hidden;isolation:isolate;width:min(100%,26rem);height:175px;display:grid;place-items:center;background:light-dark(#eaece9,#141718);border-radius:6px;touch-action:none}
+  .point {position:absolute;top:0;left:0;width:24px;height:24px;margin:-12px;border-radius:50%;pointer-events:none;background:#9c83ff}
+  .field {width:100%;height:100%;display:grid;grid-template-columns:repeat(12,1fr);place-items:center}
+  .field i {width:13px;height:3px;border-radius:2px;background:var(--ink)}
+  .grid i {width:13px;height:13px;border-radius:50%;background:#59b7a4}
+  .card {width:122px;height:82px;display:grid;place-items:center;border-radius:8px;background:#b4a5ff;color:#241b44;border:1px solid #9287c7;font-weight:600}
+  .magnet {border:none;border-radius:99px;padding:10px 17px;background:var(--ink);color:var(--paper)}
+  .ghost {opacity:.3;scale:.68}.hint {position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--muted);pointer-events:none}
+  .prints {display:flex;gap:10px;align-items:center}.prints img {width:74px;height:92px;object-fit:cover;filter:grayscale(1);border-radius:2px}
+  .prints img+img {transform:translateY(8px) rotate(4deg)}
+  [data-pattern="cursor-custom-content"] .point {width:auto;min-width:18px;height:18px;margin:-9px;border-radius:12px;display:grid;place-items:center;padding-inline:6px;font:600 10px system-ui;background:#ff3184;color:#1b0013}
+  .city {font-size:clamp(1.6rem,9vw,2.6rem);font-weight:750;letter-spacing:-.06em}
+  [data-pattern="cursor-floating-target"] .point {width:66px;height:66px;margin:-33px;border:1px dashed #b8c6bb;background:transparent}
+</style>
+<main data-pattern="{{pattern}}" tabindex="0" aria-label="Pointer interaction, use the arrow keys"><span class="hint">Move pointer</span></main>
+<script>
+  const pad=document.querySelector("main"), mode=pad.dataset.pattern, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let x=pad.clientWidth/2,y=pad.clientHeight/2,loop=0;
+  const segments=[],followers=[];
+  const magnetic=mode.includes("magnetic") && !mode.includes("filings"), grid=mode.includes("grid"), filings=mode.includes("filings");
+  const card=mode==="tilt-card"||mode==="bobble-hover", color=mode==="conic-gradient-pointer";
+  let item;
+  if(grid||filings){
+    item=document.createElement("div");item.className=grid?"field grid":"field";pad.append(item);
+    for(let i=0;i<60;i++){const mark=document.createElement("i");item.append(mark);segments.push(mark);}
+  }else if(card||magnetic){
+    item=document.createElement(magnetic?"button":"div");item.className=magnetic?"magnet":"card";item.textContent=magnetic?"Follow":"Move to tilt";pad.append(item);
+  }else if(!color){
+    if(mode==="cursor-custom-content"){
+      const group=document.createElement("div");group.className="prints";
+      for(const src of getPointerPhotos().slice(0,2)){const image=new Image();image.src=src;image.alt="";group.append(image);}
+      pad.append(group);
+    }
+    if(mode==="cursor-floating-target"){const city=document.createElement("strong");city.className="city";city.textContent="AMSTERDAM";pad.append(city);}
+    const count=/multi|trail/.test(mode)?(mode.includes("multi")?4:11):1;
+    for(let i=0;i<count;i++){const dot=document.createElement("i");dot.className="point"+(i?" ghost":"");dot.style.opacity=String(1-i/(count+.3));pad.append(dot);followers.push({dot,x,y});}
+  }
+  function paint(){
+    loop=0;
+    const w=pad.clientWidth,h=pad.clientHeight,dx=x-w/2,dy=y-h/2;
+    if(color){pad.style.background="conic-gradient(from "+(Math.atan2(dy,dx)*180/Math.PI)+"deg at "+x+"px "+y+"px,#ec926e,#a377ed,#76c2d1,#ec926e)";return;}
+    if(grid||filings){
+      segments.forEach((bar,i)=>{const bx=(i%12+.5)*w/12,by=(Math.floor(i/12)+.5)*h/5,ax=x-bx,ay=y-by;
+        if(grid){const distance=Math.max(1,Math.hypot(ax,ay)),push=Math.max(0,42-distance);bar.style.transform="translate("+(-push*ax/distance)+"px,"+(-push*ay/distance)+"px)";}
+        else bar.style.transform="rotate("+Math.atan2(ay,ax)+"rad)";});return;
+    }
+    if(card||magnetic){item.style.transform=card?"perspective(380px) rotateX("+(-dy/h*21)+"deg) rotateY("+(dx/w*30)+"deg)":"translate("+dx*.16+"px,"+dy*.22+"px)";return;}
+    let nextX=x,nextY=y,more=false;
+    for(const f of followers){const sx=nextX-f.x,sy=nextY-f.y,rate=reduce||mode==="ios-pointer"?1:.26;
+      f.x+=sx*rate;f.y+=sy*rate;more=more||Math.abs(sx)+Math.abs(sy)>.25;
+      const stretch=mode==="cursor-trail-velocity"?Math.min(1.7,1+Math.hypot(sx,sy)/60):1;
+      f.dot.style.transform="translate("+f.x+"px,"+f.y+"px) scaleX("+stretch+")";nextX=f.x;nextY=f.y;}
+    if(more)loop=requestAnimationFrame(paint);
+  }
+  function target(nx,ny){x=Math.max(0,Math.min(pad.clientWidth,nx));y=Math.max(0,Math.min(pad.clientHeight,ny));if(!loop)loop=requestAnimationFrame(paint);}
+  pad.onpointermove=pad.onpointerdown=e=>{
+    if(mode==="cursor-custom-content")followers[0].dot.textContent=e.target.tagName==="IMG"?"View":"";
+    const r=pad.getBoundingClientRect();target(e.clientX-r.left,e.clientY-r.top);
+  };
+  pad.onpointerleave=()=>target(pad.clientWidth/2,pad.clientHeight/2);
+  pad.onkeydown=e=>{const dir={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(dir){e.preventDefault();target(x+dir[0],y+dir[1]);}};
+  if(magnetic)item.onclick=()=>{if(!reduce)item.animate([{scale:"1"},{scale:".9"},{scale:"1"}],225);};
+  paint();
+</script>

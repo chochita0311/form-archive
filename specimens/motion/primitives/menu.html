@@ -1,0 +1,39 @@
+<style>
+  .area {width:100%;min-height:8rem;display:grid;place-items:center;background:var(--surface);border:1px dashed var(--border)}
+  [role=menu] {position:absolute;z-index:1;min-width:8.6rem;padding:4px;background:#202b28;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px #0005;animation:appear .15s both}
+  [role=menuitem] {display:block;width:100%;padding:.3rem .6rem;text-align:left;border:0;background:transparent}
+  [role=menuitem]:is(:hover,:focus) {background:#34433e}
+  output {font-size:.82rem;color:#b9c8c1;position:absolute;bottom:1px}
+</style>
+<main data-pattern="{{pattern}}"><button id="trigger" aria-haspopup="menu" aria-expanded="false">Options ▾</button>
+  <div role="menu" aria-label="Actions" hidden><button role="menuitem">Rename</button><button role="menuitem">Duplicate</button><button role="menuitem">Share</button></div><output></output>
+</main>
+<script>
+  const host=document.querySelector("main"), menu=host.querySelector('[role="menu"]'), trigger=document.getElementById("trigger");
+  const contextual=host.dataset.pattern.endsWith("context-menu");
+  if(contextual){trigger.className="area";trigger.textContent="Right-click here";}
+  function closeMenu(){menu.hidden=true;trigger.setAttribute("aria-expanded","false");}
+  function openMenu(x,y){
+    menu.hidden=false;trigger.setAttribute("aria-expanded","true");
+    menu.style.left=Math.min(Math.max(0,x),host.clientWidth-menu.offsetWidth)+"px";
+    menu.style.top=Math.min(Math.max(0,y),host.clientHeight-menu.offsetHeight)+"px";
+    menu.firstElementChild.focus();
+  }
+  function position(event){
+    const h=host.getBoundingClientRect(),t=trigger.getBoundingClientRect(),point=contextual && event?.clientX;
+    openMenu(point?event.clientX-h.left:t.left-h.left,point?event.clientY-h.top:contextual?t.height/2:t.bottom-h.top+4);
+  }
+  trigger.onclick=event=>{if(menu.hidden)position(event);else closeMenu();};
+  if(contextual)trigger.oncontextmenu=event=>{event.preventDefault();position(event);};
+  trigger.onkeydown=event=>{if(event.key==="ArrowDown"||event.key==="ContextMenu"||(event.shiftKey&&event.key==="F10")){event.preventDefault();position();}};
+  menu.onclick=event=>{if(!event.target.matches("button"))return;host.querySelector("output").textContent=event.target.textContent;closeMenu();trigger.focus();};
+  menu.onkeydown=event=>{
+    if(event.key==="Escape"){event.preventDefault();closeMenu();trigger.focus();return;}
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(event.key))return;
+    event.preventDefault();const items=[...menu.children],current=items.indexOf(document.activeElement);
+    const n=event.key==="Home"?0:event.key==="End"?items.length-1:current+(event.key==="ArrowUp"?-1:1);
+    items[(n+items.length)%items.length].focus();
+  };
+  host.addEventListener("focusout",event=>{if(event.relatedTarget&&!host.contains(event.relatedTarget))closeMenu();});
+  document.addEventListener("pointerdown",event=>{if(!menu.contains(event.target)&&event.target!==trigger)closeMenu();});
+</script>

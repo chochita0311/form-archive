@@ -1,0 +1,56 @@
+<style>
+  main {width:min(100%,24rem);position:relative}
+  .viewport {height:184px;overflow:auto;overscroll-behavior:contain;position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:7px;scrollbar-width:thin}
+  header,footer {padding:6px 13px;background:var(--ink);color:var(--paper);font-size:.75rem}header {position:sticky;top:0;z-index:2;transition:translate .15s}
+  header[hidden],footer[hidden] {display:none}
+  article {position:relative;z-index:1;background:var(--paper);padding:15px;display:grid;gap:9px}
+  section {position:relative}.image {height:114px;overflow:hidden;border-radius:3px}img {width:100%;height:100%;object-fit:cover;display:block}
+  p {margin:6px 0;font-weight:550}.progress {position:absolute;inset:0 0 auto;height:3px;background:#a081ef;z-index:3;transform-origin:left;transform:scaleX(0)}
+  .footer {position:sticky;bottom:0;padding-block:26px;text-align:center}.pinned {position:sticky;top:0;z-index:1}
+  .horizontal {height:525px;display:block;padding:0}.horizontal .track {position:sticky;top:0;overflow:hidden;display:grid;align-items:center;height:180px}.horizontal .belt {display:flex;width:max-content}
+  .horizontal section {width:155px;padding:6px}.horizontal .image {height:104px}
+</style>
+<main data-pattern="{{pattern}}"><div class="progress"></div><div class="viewport" tabindex="0" aria-label="Scrollable photo sequence"><header>Field notes</header><article></article><footer>End of the collection</footer></div></main>
+<script>
+  const main=document.querySelector("main"),mode=main.dataset.pattern,view=main.querySelector(".viewport"),article=view.querySelector("article");
+  const photos={{photos}},names=["Hillside","Inside the studio","Street elevation","Corner desk"],reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const header=view.querySelector("header"),footer=view.querySelector("footer"),progress=main.querySelector(".progress");
+  let destination=0,smoothing=0;
+  if(mode==="lenis-smooth-scroll" && !reduced){
+    view.addEventListener("wheel",event=>{
+      event.preventDefault();
+      destination=Math.max(0,Math.min(view.scrollHeight-view.clientHeight,(smoothing?destination:view.scrollTop)+event.deltaY));
+      if(smoothing)return;
+      function advance(){const remaining=destination-view.scrollTop;if(Math.abs(remaining)<2){view.scrollTop=destination;smoothing=0;return;}view.scrollTop+=Math.sign(remaining)*Math.max(1,Math.abs(remaining)*.18);smoothing=requestAnimationFrame(advance);}
+      smoothing=requestAnimationFrame(advance);
+    },{passive:false});
+  }
+  header.hidden=mode!=="scroll-hide-header";footer.hidden=mode!=="footer-reveal";footer.className="footer";
+  progress.hidden=!["scroll-linked","scroll-linked-with-spring","svelte-scroll"].includes(mode);
+  if(mode==="scroll-linked-with-spring"&&!reduced)progress.style.transition="transform .28s cubic-bezier(.2,1.4,.4,1)";
+  let sectionContainer=article;
+  if(mode==="scroll-horizontal"){article.className="horizontal";const track=document.createElement("div");track.className="track";sectionContainer=document.createElement("div");sectionContainer.className="belt";track.append(sectionContainer);article.append(track);}
+  const sections=photos.map((source,i)=>{const section=document.createElement("section"),image=new Image(),wrap=document.createElement("div"),p=document.createElement("p");wrap.className="image";image.src=source;image.alt=names[i];wrap.append(image);p.textContent=names[i];section.append(wrap,p);sectionContainer.append(section);return section;});
+  if(mode==="scroll-pinning"){sections[0].className="pinned";sections[0].style.background="var(--paper)";sections[0].style.top="-74px";}
+  let last=0;
+  function redraw(){
+    const box=view.getBoundingClientRect(),value=view.scrollTop,ratio=value/Math.max(1,view.scrollHeight-view.clientHeight);
+    progress.style.transform="scaleX("+ratio+")";
+    if(mode==="scroll-hide-header"&&value!==last)header.style.translate=value>last&&value>20?"0 -110%":"";
+    if(mode==="scroll-horizontal")sectionContainer.style.transform="translateX("+(-ratio*(sectionContainer.offsetWidth-view.clientWidth))+"px)";
+    for(const [i,section] of sections.entries()){
+      const r=section.getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(box.bottom-r.top)/Math.max(1,r.height))),img=section.querySelector("img"),p=section.querySelector("p");
+      if(mode==="scroll-highlight")p.style.color=fraction>.6?"var(--accent)":"var(--muted)";
+      if(mode==="scroll-fade")section.style.opacity=String(.18+.82*fraction);
+      if(mode==="scroll-image-reveal")img.style.clipPath="inset(0 0 "+(100-fraction*100)+"% 0)";
+      if(mode==="text-scroll-word-reveal"||mode==="scroll-text-lines")p.style.clipPath="inset(0 "+(100-fraction*100)+"% 0 0)";
+      if(reduced)continue;
+      if(mode==="parallax")img.style.transform="scale(1.18) translateY("+((fraction-.5)*14)+"%)";
+      if(mode==="scroll-zoom-hero"&&!i)img.style.transform="scale("+(1+ratio*1.4)+")";
+      if(mode==="scroll-triggered"&&fraction>.24&&!section.dataset.seen){section.dataset.seen="1";section.animate([{opacity:0,translate:"0 16px"},{opacity:1,translate:"0"}],320);}
+      if(mode==="scroll-velocity-linked-offset"){p.animate([{translate:Math.max(-28,Math.min(28,value-last))+"px 0"},{translate:"0"}],240);}
+    }
+    last=value;
+  }
+  view.addEventListener("scroll",redraw,{passive:true});redraw();
+</script>

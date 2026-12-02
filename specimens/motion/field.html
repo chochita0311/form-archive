@@ -1,0 +1,41 @@
+<style>
+ main {width:min(100%,22rem);display:grid;gap:9px;justify-items:center}
+ canvas {display:block;max-width:100%;width:100%;height:auto;aspect-ratio:16/9;background:#101516;border-radius:6px;touch-action:none}
+ label {font-size:.8rem;display:flex;align-items:center;gap:10px}
+</style>
+<main data-pattern="{{pattern}}"><canvas width="480" height="270" tabindex="0"></canvas><label><span></span><input type="range" min="0" max="100" value="50"></label></main>
+<script>
+ const main=document.querySelector("main"),mode=main.dataset.pattern,canvas=main.querySelector("canvas"),ctx=canvas.getContext("2d"),slider=main.querySelector("input");
+ const width=canvas.width,height=canvas.height,cx=width/2,cy=height/2,colors=["#ffcf53","#fc789c","#48d69d","#60b4fd","#9670e6","#f39257"];
+ const wash=mode.includes("watercolour");const label=wash?"Pigment":mode==="particle-orb"?"Rotation":mode==="apple-intelligence"?"Glow":mode==="staggered-grid"?"Ripple":"Magnification";
+ main.querySelector("label span").textContent=label;canvas.setAttribute("aria-label",wash?"Watercolour rendering study":mode.replaceAll("-"," ")+" interaction");
+ let x=cx,y=cy,phase=0,drag=null;const image=new Image();if(wash){image.onload=draw;image.src=({{photos}})[0];}
+ function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();}
+ function draw(){
+  const value=+slider.value/100;ctx.clearRect(0,0,width,height);ctx.fillStyle="#101516";ctx.fillRect(0,0,width,height);
+  if(wash){
+    if(!image.complete||!image.naturalWidth)return;
+    ctx.drawImage(image,0,0,width,height);const pixels=ctx.getImageData(0,0,width,height),data=pixels.data;
+    const levels=18-value*13,step=255/levels,rough=mode.startsWith("vgpu")?6:3;
+    for(let j=0;j<height;j++)for(let i=0;i<width;i++){const off=(j*width+i)*4,near=(j*width+Math.min(width-1,i+2))*4;
+      const grain=(((i*43+j*37)%29)/29-.5)*rough*value,edge=Math.abs(data[off]-data[near])*.18*value;
+      for(let c=0;c<3;c++){const channel=Math.round(data[off+c]/step)*step;data[off+c]=channel*(1-.13*value)+248*.13*value+grain-edge;}}
+    ctx.putImageData(pixels,0,0);return;
+  }
+  if(mode==="particle-orb"){const angle=phase+value*5+(x-cx)/width;
+   for(let i=0;i<370;i++){const a=i*2.39996,b=Math.acos(1-2*(i+.5)/370),ox=Math.sin(b)*Math.cos(a),oy=Math.cos(b),oz=Math.sin(b)*Math.sin(a),depth=ox*Math.sin(angle)+oz*Math.cos(angle);
+    dot(cx+(ox*Math.cos(angle)-oz*Math.sin(angle))*82,cy+oy*82,1.05+depth*.45,"rgba(105,230,219,"+(.38+depth*.3)+")");}return;}
+  if(mode==="apple-intelligence"){const left=cx-45,top=26;ctx.save();ctx.shadowBlur=4+24*value;ctx.shadowColor="#c458f8";ctx.lineWidth=4;const ring=ctx.createConicGradient(value*6+phase,cx,cy);colors.forEach((c,i)=>ring.addColorStop(i/(colors.length-1),c));ctx.strokeStyle=ring;ctx.beginPath();ctx.roundRect(left,top,90,height-52,14);ctx.stroke();ctx.restore();
+    for(let j=0;j<4;j++)for(let i=0;i<3;i++)dot(left+21+i*24,top+30+j*26,7,colors[(i+j*3)%6]);return;}
+  if(mode==="apple-watch-home-screen"){
+   ctx.save();ctx.beginPath();ctx.roundRect(cx-87,12,174,height-24,30);ctx.clip();ctx.fillStyle="#030504";ctx.fillRect(cx-87,12,174,height-24);
+   for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const px=cx+i*34+(j%2)*16+(x-cx)*.42,py=cy+j*31+(y-cy)*.4;
+    const d=Math.hypot((px-cx)/90,(py-cy)/128);dot(px,py,Math.max(2,(20+value*8)*(1-.62*d)),colors[Math.abs(i*3+j*5)%6]);}ctx.restore();return;}
+  for(let j=0;j<8;j++)for(let i=0;i<13;i++){const px=cx+(i-6)*14,py=cy+(j-3.5)*14,d=Math.hypot(px-x,py-y);const t=Math.max(0,1-Math.abs(d-value*115)/28);ctx.fillStyle=t>.25?"#efc93c":"#48504d";ctx.fillRect(px-5,py-5,9+t*5,9+t*5);}
+ }
+ function point(e){const r=canvas.getBoundingClientRect();x=(e.clientX-r.left)/r.width*width;y=(e.clientY-r.top)/r.height*height;draw();}
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=true;point(e);};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+ canvas.onpointermove=e=>{if(drag||mode==="particle-orb"||mode==="staggered-grid")point(e);};
+ slider.oninput=draw;canvas.onkeydown=e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(d){e.preventDefault();x=Math.max(0,Math.min(width,x+d[0]));y=Math.max(0,Math.min(height,y+d[1]));draw();}};
+ draw();
+</script>

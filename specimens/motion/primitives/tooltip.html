@@ -1,0 +1,10 @@
+<style>
+  .tip {position:relative} [role=tooltip] {position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(3px);white-space:nowrap;pointer-events:none;opacity:0;background:#27332e;color:#f1f7f4;padding:.35rem .6rem;border-radius:5px;transition:.15s}
+  .tip:is(:hover,:focus-within):not([data-dismissed]) [role=tooltip] {opacity:1;transform:translateX(-50%)}
+</style>
+<main data-pattern="{{pattern}}"><div class="tip"><button aria-describedby="tip">Hover or focus</button><span role="tooltip" id="tip">View shortcut</span></div></main>
+<script>
+  const tip=document.querySelector(".tip");
+  tip.onkeydown=e=>{if(e.key==="Escape")tip.dataset.dismissed="";};
+  tip.onpointerenter=tip.onfocusin=()=>delete tip.dataset.dismissed;
+</script>

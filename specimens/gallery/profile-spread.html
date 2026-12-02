@@ -1,0 +1,13 @@
+<style>
+  .person { grid-area: 1/1; width: 76px; padding: 10px 4px 8px; text-align: center; font-size: 11px; transform: translateX(var(--closed)) rotate(var(--turn)); transition: transform .33s cubic-bezier(.2,.8,.2,1); }
+  .person strong { display: block; margin-top: 4px; }
+  .left { --closed: -45px; --turn: -8deg; --open: -88px; } .center { --closed: 0px; --turn: 0deg; --open: 0px; z-index: 1; } .right { --closed: 45px; --turn: 8deg; --open: 88px; }
+  [data-active] .person { transform: translateX(var(--open)); }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Spread the three contributor cards">
+  <span class="face">
+    <span class="person slip left"><span class="avatar" style="--tint:#c4d6a4">L</span><strong>Lee</strong></span>
+    <span class="person slip center"><span class="avatar">A</span><strong>Alex</strong></span>
+    <span class="person slip right"><span class="avatar" style="--tint:#e6bcc6">R</span><strong>Rae</strong></span>
+  </span><span class="caption">Contributors</span>
+</button></main>

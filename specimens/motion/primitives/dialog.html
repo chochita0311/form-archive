@@ -1,0 +1,19 @@
+<style>
+  dialog {width:min(19rem,90vw);border:1px solid #42504b;border-radius:10px;padding:1.1rem;color:#f5faf8;background:#19221f;box-shadow:0 12px 55px #0007}
+  dialog[open] {animation:appear .22s both} dialog::backdrop {background:#030908b0}
+  h2 {font-size:1rem;margin:0 0 .3rem}p {font-size:.85rem;color:#bccac4;margin:0 0 1rem}
+  form {display:flex;gap:.4rem;align-items:end} label {flex:1;display:grid;gap:.28rem;font-size:.8rem}
+  input {width:100%;background:#101714;color:inherit;border:1px solid #47514b;padding:.35rem;border-radius:3px}
+</style>
+<main data-pattern="{{pattern}}"><button class="primary" id="open">Open dialog</button>
+  <dialog aria-labelledby="dialog-title"><h2 id="dialog-title">Edit profile</h2><p>Choose a display name.</p>
+    <form method="dialog"><label>Name<input name="displayName" autocomplete="off" value="Alex"></label><button type="submit">Done</button></form>
+  </dialog>
+</main><script>
+  const trigger=document.getElementById("open"), dialog=document.querySelector("dialog");
+  trigger.onclick=()=>dialog.showModal();
+  dialog.addEventListener("click",event=>{
+    const r=dialog.getBoundingClientRect();
+    if(event.target===dialog && (event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close();
+  });
+</script>

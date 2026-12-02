@@ -1,0 +1,14 @@
+<style>
+  .thread { display: grid; gap: 5px; width: min(77%,14rem); transform: translateY(17px); transition: transform .3s; }
+  .bubble { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 5px 10px; font-size: 11px; }
+  .bubble strong { display: block; }
+  .reply { opacity: 0; transform: translateY(-7px); transition: opacity .22s, transform .3s; margin-inline-start: 12px; }
+  [data-active] .thread { transform: translateY(0); }
+  [data-active] .reply { opacity: 1; transform: translateY(0); }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Reveal the reply">
+  <span class="face"><span class="thread">
+    <span class="bubble slip"><span class="avatar">M</span><span><strong>Mia</strong>Keep the wider margin?</span></span>
+    <span class="bubble slip reply"><span class="avatar" style="--tint:#c4d6a4">J</span><span><strong>Jo</strong>Yes, that reads better.</span></span>
+  </span></span><span class="caption">Replies</span>
+</button></main>

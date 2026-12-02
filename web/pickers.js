@@ -12,6 +12,7 @@
     list.remove();
     field.removeAttribute("aria-activedescendant");
     field.removeAttribute("aria-controls");
+    field.removeAttribute("data-pointer-open");
     field.setAttribute("aria-expanded", "false");
     field = list = null;
     typedPrefix = "";
@@ -40,7 +41,7 @@
     }
   }
 
-  function open(select) {
+  function open(select, pointer=false) {
     close();
     const height = Math.min(select.options.length * 36 + 8, 260, Math.floor(innerHeight * .45));
     const shift = Math.ceil(select.getBoundingClientRect().bottom + height + 14 - innerHeight);
@@ -50,27 +51,53 @@
       window.scrollBy({top:shift, behavior:"instant"});
     }
     field = select;
+    field.toggleAttribute("data-pointer-open",pointer);
     scrollAtOpen = {x:scrollX, y:scrollY};
     field.focus({preventScroll:true});
     const bounds = field.getBoundingClientRect();
     list = document.createElement("div");
     list.id = "archive-picker-list";
     list.className = "archive-picker";
+    list.classList.toggle("file-picker",select.matches("[data-source-file]"));
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", field.getAttribute("aria-label") || field.labels?.[0]?.firstChild?.textContent?.trim() || "Options");
-    Object.assign(list.style, {left:bounds.left+"px", top:(bounds.bottom+5)+"px", width:bounds.width+"px", maxHeight:Math.min(260,Math.max(36,innerHeight-bounds.bottom-12))+"px"});
+    const viewport = document.documentElement.clientWidth;
+    Object.assign(list.style, {
+      top:(bounds.bottom+5)+"px",
+      width:"max-content",
+      minWidth:Math.min(bounds.width,viewport-16)+"px",
+      maxWidth:Math.min(Math.max(384,bounds.width),viewport-16)+"px",
+      maxHeight:Math.min(260,Math.max(36,innerHeight-bounds.bottom-12))+"px"
+    });
     for (const option of field.options) {
       const row = document.createElement("div");
       row.id = "archive-option-" + option.index;
       row.setAttribute("role", "option");
       row.setAttribute("aria-selected", String(option.selected));
       row.setAttribute("aria-disabled", String(option.disabled));
-      row.textContent = option.label;
+      if(option.dataset.path){
+        const path=option.dataset.path, slash=path.lastIndexOf("/");
+        row.setAttribute("aria-label",path);
+        const name=document.createElement("span");
+        name.textContent=option.textContent;
+        row.append(name);
+        const sameName=[...field.options].filter(other=>other!==option && other.textContent===option.textContent);
+        if(sameName.length){
+          const parts=path.slice(0,Math.max(0,slash)).split("/").filter(Boolean);
+          let depth=1;
+          while(depth<parts.length && sameName.some(other=>other.dataset.path.split("/").slice(0,-1).slice(-depth).join("/")===parts.slice(-depth).join("/")))depth++;
+          const folder=document.createElement("small");
+          folder.textContent=parts.slice(-depth).join("/")+"/";
+          row.append(folder);
+        }
+      }else row.textContent=option.label;
+      row.addEventListener("pointermove", () => { if (Number(list.dataset.index)!==option.index) highlight(option.index); });
       row.addEventListener("pointerdown", event => event.preventDefault());
       row.addEventListener("click", () => choose(option.index));
       list.append(row);
     }
     document.body.append(list);
+    list.style.left = Math.max(8, Math.min(bounds.left,viewport-list.offsetWidth-8))+"px";
     field.setAttribute("aria-expanded","true");
     field.setAttribute("aria-controls",list.id);
     highlight(field.selectedIndex);
@@ -88,11 +115,12 @@
     if (!select) return;
     event.preventDefault();
     if (select === field) close();
-    else open(select);
+    else open(select,true);
   }, true);
   document.addEventListener("keydown", event => {
     const select = selectFor(event.target);
     if (!select) return;
+    select.removeAttribute("data-pointer-open");
     const key = event.key;
     if (key === "Tab" || key === "Escape") {
       if (list && key === "Escape") event.preventDefault();

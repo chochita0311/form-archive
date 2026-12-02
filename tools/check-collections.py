@@ -34,6 +34,9 @@ def directory_key(name, home, route):
 
 def sources():
     index = saved("catalog/upstream-index.json")
+    yield ("Motion gallery", "https://motion.dev/sitemap.xml",
+           [row["id"] for row in provider("motion")],
+           lambda body: sitemap("/examples", body))
     yield ("shadcn Registry Directory", index["shadcn"]["directory"]["url"],
            [directory_key(r["title"], r["url"], r["fields"]["설치 URL 형식"])
             for r in provider("shadcn") if r["group"] == "Registry Directory"],

@@ -1,0 +1,54 @@
+<style>
+ body {background:#0d1314;color:#f3f4f0}main {display:grid;gap:7px;justify-items:center;width:min(100%,26rem)}
+ canvas {display:block;width:100%;height:auto;aspect-ratio:2/1;touch-action:none}
+ .actions {display:flex;align-items:center;justify-content:center;gap:12px}button {border:1px solid #5f6967;color:inherit;background:transparent;border-radius:4px;padding:4px 10px}label {font-size:12px;display:flex;align-items:center;gap:7px}
+</style>
+<main data-pattern="{{pattern}}"><canvas width="440" height="220" tabindex="0"></canvas><div class="actions"><button type="button">Pause</button><label><span></span><input type="range" min="0" max="100" value="50"></label></div></main>
+<script>
+ const main=document.querySelector("main"),mode=main.dataset.pattern.replace(/^(three|vgpu)-?/,""),canvas=main.querySelector("canvas"),ctx=canvas.getContext("2d"),button=main.querySelector("button"),slider=main.querySelector("input");
+ const lens=["vectors","uniforms"].includes(mode), globe=["tsl","effect"].includes(mode),knot=mode==="motion-values",orbit=mode==="orbit",sequence=mode==="sequence",surface=mode==="shader-topography";
+ const cx=220,cy=110,color=["#61d8aa","#a98beb","#ffbc55","#5dbaf0","#f57ab1"];
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let paused=reduced,time=0,previous=0,frame=0,drag=null,yaw=.3,pitch=-.3,aim=[cx,cy],morph=0,held=false;
+ const label=lens?"Lens position":globe?"Globe":mode==="colours"?"Hue":surface?"Contour level":orbit||mode==="camera"?"Camera angle":mode==="scroll"?"Scroll position":sequence?"Sequence":"Rotation";
+ main.querySelector("label span").textContent=label;canvas.setAttribute("aria-label",label+" study, use the slider or arrow keys");
+ if(globe)slider.value=0;
+ const photo=new Image(),sample=document.createElement("canvas");sample.width=32;sample.height=20;
+ let pixels;photo.onload=()=>{const s=sample.getContext("2d");s.drawImage(photo,0,0,32,20);pixels=s.getImageData(0,0,32,20).data;draw();};
+ if(lens||globe)photo.src=({{photos}})[0];
+ const corners=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+ const sides=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[3,2,6,7],[0,3,7,4],[1,5,6,2]];
+ function project(v,a=yaw,b=pitch){const x=v[0]*Math.cos(a)-v[2]*Math.sin(a),z=v[0]*Math.sin(a)+v[2]*Math.cos(a),y=v[1]*Math.cos(b)-z*Math.sin(b),d=v[1]*Math.sin(b)+z*Math.cos(b);const k=1/(1-d/650);return [cx+x*k,cy+y*k,d];}
+ function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();}
+ function polygon(pts,fill){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+ function cube(a,x,y,size,hue){const pts=corners.map(v=>{const p=project(v.map(n=>n*size),a,pitch);p[0]+=x;p[1]+=y;return p;});
+   sides.map((f,i)=>({pts:f.map(j=>pts[j]),i})).sort((a,b)=>a.pts.reduce((s,p)=>s+p[2],0)-b.pts.reduce((s,p)=>s+p[2],0)).forEach(f=>{polygon(f.pts,hue);polygon(f.pts,"rgba(0,0,0,"+(f.i%3*.17)+")");});}
+ function draw(){
+   const v=+slider.value/100,a=time*.48+yaw+(v-.5)*4;ctx.fillStyle=surface?"#b7ac9e":"#0d1314";ctx.fillRect(0,0,440,220);
+   if(lens){if(!photo.naturalWidth)return;ctx.drawImage(photo,0,0,440,220);const x=aim[0],y=aim[1];ctx.save();ctx.beginPath();ctx.arc(x,y,38,0,Math.PI*2);ctx.clip();ctx.translate(x,y);ctx.scale(1.52,1.52);ctx.drawImage(photo,-x,-y,440,220);ctx.restore();ctx.strokeStyle="#f3f5ef99";ctx.stroke();return;}
+   if(globe){morph+=(Math.max(v,held?1:0)-morph)*(reduced?1:.18);if(!pixels)return;
+     for(let i=0;i<640;i++){const x=i%32,y=Math.floor(i/32),t=i*2.39996,h=1-2*(i+.5)/640,l=Math.sqrt(1-h*h),g=project([l*Math.cos(t)*70,h*70,l*Math.sin(t)*70],a);
+       circle((cx+(x-15.5)*5.8)*(1-morph)+g[0]*morph,(cy+(y-9.5)*5.8)*(1-morph)+g[1]*morph,2.5,"rgb("+pixels[i*4]+","+pixels[i*4+1]+","+pixels[i*4+2]+")");}return;}
+   if(surface){circle(cx,cy+26,39,"#242a41");circle(cx+24*Math.sin(a),cy-27,31,"#e44e43");
+     ctx.strokeStyle="#354985";ctx.lineWidth=.8;for(let n=0;n<17;n++){ctx.beginPath();for(let x=0;x<440;x+=3){const y=cy+n*4-(20+v*25)*Math.exp(-Math.pow((x-cx-22*Math.cos(a))/64,2))*Math.cos(n*.12+a*.3);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}return;}
+   if(mode==="colours"){ctx.fillStyle="hsl("+((v*360+time*22)%360)+" 80% 58%)";ctx.fillRect(cx-46,cy-46,92,92);return;}
+   if(knot){const pts=[];for(let i=0;i<250;i++){const t=i/250*Math.PI*2,r=42+16*Math.cos(3*t);pts.push(project([r*Math.cos(2*t),r*Math.sin(2*t),17*Math.sin(3*t)],a));}
+     pts.map((p,i)=>[p,pts[(i+1)%pts.length]]).sort((u,v)=>u[0][2]-v[0][2]).forEach(([p,q])=>{ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineWidth=10;ctx.lineCap="round";ctx.strokeStyle="hsl(262 58% "+(66+p[2]*.26)+"%)";ctx.stroke();});return;}
+   if(mode==="materials"){const tris=[],point=(row,col)=>{const t=row*Math.PI/6,k=col*Math.PI/5+(row%2)*.27;return project([56*Math.sin(t)*Math.cos(k),56*Math.cos(t),56*Math.sin(t)*Math.sin(k)],a);};
+     for(let j=0;j<6;j++)for(let i=0;i<10;i++){const u=point(j,i),r=point(j,i+1),d=point(j+1,i),f=point(j+1,i+1);tris.push([u,r,d],[r,f,d]);}
+     tris.sort((u,v)=>u.reduce((s,p)=>s+p[2],0)-v.reduce((s,p)=>s+p[2],0)).forEach(t=>polygon(t,"hsl("+(150+v*60)+" 50% "+(31+(cy-t[0][1])*.26+t[0][2]*.5)+"%)"));return;}
+   if(orbit){for(let j=0;j<5;j++)for(let i=0;i<12;i++){const s=13+j*3;ctx.fillStyle=(i+j)%2?"#55565b":"#80848b";ctx.fillRect(220+(i-6)*s*2,137+j*14,s*2,14);}}
+   const count=sequence?5:mode==="scene"?3:1;
+   for(let i=0;i<count;i++){const cycle=time*2+(v-.5)*6-i*.65,x=(i-(count-1)/2)*(sequence?46:60);
+     cube(a+(sequence?cycle*.55:i*.4),x,sequence?-Math.max(0,Math.sin(cycle))*22:mode==="scroll"?(v-.5)*86:0,count===1?35:16,orbit?"#9aa7b8":color[i%color.length]);}
+ }
+ function tick(now){time+=previous?Math.min(50,now-previous)/1000:0;previous=now;draw();frame=requestAnimationFrame(tick);}
+ function playback(){cancelAnimationFrame(frame);previous=0;button.textContent=paused?"Play":"Pause";if(!paused)frame=requestAnimationFrame(tick);else draw();}
+ button.onclick=()=>{paused=!paused;playback();};
+ function adjust(){if(lens)aim=[+slider.value*4.4,cy];if(globe&&paused)morph=+slider.value/100;draw();}slider.oninput=adjust;
+ canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];held=true;canvas.setPointerCapture(e.pointerId);if(globe&&paused){slider.value=100;adjust();}};
+ canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();if(lens)aim=[(e.clientX-r.left)*440/r.width,(e.clientY-r.top)*220/r.height];if(drag){yaw=drag[2]+(e.clientX-drag[0])*.014;pitch=drag[3]+(e.clientY-drag[1])*.009;}draw();};
+ canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;held=false;if(globe&&paused){slider.value=0;adjust();}};
+ canvas.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();slider.value=+slider.value+(e.key==="ArrowRight"?5:-5);adjust();}};
+ if(mode==="scroll")canvas.onwheel=e=>{e.preventDefault();slider.value=+slider.value+e.deltaY*.13;adjust();};
+ playback();
+</script>

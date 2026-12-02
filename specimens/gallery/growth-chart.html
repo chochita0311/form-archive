@@ -1,0 +1,12 @@
+<style>
+  .chart { position: relative; width: 80%; height: 74px; overflow: hidden; }
+  .chart strong { position: absolute; left: 12px; top: 8px; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .area { fill: #38835c; opacity: .43; transform: scaleY(.46); transform-origin: bottom; transition: transform .4s ease,opacity .35s; }
+  [data-active] .area { transform: scaleY(1); opacity: .92; }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Expand the growth chart">
+  <span class="face"><span class="chart slip"><strong>+24%</strong>
+    <svg aria-hidden="true" viewBox="0 0 220 76" preserveAspectRatio="none"><path class="area" d="M0 63C44 62 72 61 112 54S189 35 220 13V76H0Z"/></svg>
+  </span></span><span class="caption">Growth</span>
+</button></main>

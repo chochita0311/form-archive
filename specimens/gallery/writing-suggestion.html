@@ -1,0 +1,14 @@
+<style>
+  .message { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 8px; width: min(80%,14rem); padding: 12px; font-size: 12px; transition: transform .24s; }
+  .message strong, .message small { display: block; }
+  .message small { margin-top: 3px; color: var(--muted); font-size: 12px; }
+  .suggestion { position: absolute; bottom: calc(100% + 6px); left: 50%; white-space: nowrap; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 20px; background: var(--paper); opacity: 0; transform: translate(-50%,5px); transition: opacity .2s,transform .24s; }
+  [data-active] .suggestion { opacity: 1; transform: translate(-50%,0); }
+  [data-active] .message { transform: translateY(8px); }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Reveal a writing suggestion">
+  <span class="face"><span class="message slip">
+    <span class="suggestion">Tighten the opening</span>
+    <span class="avatar" style="--tint:#e2b9c5">J</span><span><strong>Jo</strong><small>The next edition arrives in spring.</small></span>
+  </span></span><span class="caption">Writing suggestion</span>
+</button></main>

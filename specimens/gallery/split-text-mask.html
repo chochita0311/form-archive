@@ -1,0 +1,24 @@
+<style>
+  main { width: fit-content; max-width: 100%; }
+  h1 { margin: 0 0 16px; font: 540 clamp(26px,7vw,42px)/1.12 Georgia, serif; letter-spacing: -.045em; }
+  .line { display: block; overflow: clip; }
+  .line span { display: inline-block; }
+  button { background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 5px 10px; font-size: 13px; }
+</style>
+<main>
+  <h1><span class="line"><span>Things in</span></span><span class="line"><span>motion.</span></span></h1>
+  <button type="button">Replay</button>
+</main>
+<script>
+  function reveal() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".line span").forEach((line, index) => {
+      line.getAnimations().forEach(animation => animation.cancel());
+      line.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], {
+        duration: 530, delay: index * 100, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards"
+      });
+    });
+  }
+  document.querySelector("button").addEventListener("click", reveal);
+  reveal();
+</script>

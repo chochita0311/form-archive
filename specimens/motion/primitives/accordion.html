@@ -1,0 +1,14 @@
+<style>
+  .questions {width:min(100%,19rem);border-radius:7px;background:var(--surface);padding:0 .8rem}
+  details+details {border-top:1px solid var(--border)}
+  summary {list-style:none;cursor:pointer;padding:.68rem 0;display:flex;align-items:center;justify-content:space-between;font-size:.92rem}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:"";width:.38rem;height:.38rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .2s}
+  details[open] summary::after {transform:rotate(225deg)}
+  details p {margin:0;padding:0 1rem .8rem 0;font-size:.86rem;color:#bdc9c4;animation:appear .2s both}
+</style>
+<main data-pattern="{{pattern}}"><div class="questions">
+  <details name="motion-questions"><summary>What is Motion?</summary><p>A library for animating interfaces on the web.</p></details>
+  <details name="motion-questions"><summary>What does Motion control?</summary><p>It can change position, opacity, and scale over time.</p></details>
+  <details name="motion-questions"><summary>How does the spring move?</summary><p>It settles as the distance to its target shrinks.</p></details>
+</div></main>

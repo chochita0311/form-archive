@@ -23,8 +23,9 @@ for r in rows:
         prefix=target+"/";code.extend(k for k in files if k.startswith(prefix))
     examples=[dict(id="demo",label="공식 예제",file=entry,entry=entry,files=list(dict.fromkeys(code)))]
     if r["id"]=="liquid-wave":
-        lazy=next((f for f in files if "LiquidWaveLazy" in f and f.endswith(("index.ts","index.tsx"))),None)
-        if lazy:examples.append(dict(id="lazy",label="Liquid Wave Lazy",file=lazy,entry=lazy))
+        code.extend(f for f in files if f.startswith("components/shitui/LiquidWave/"))
+        lazy="components/shitui/LiquidWaveLazy/LiquidWaveLazy.tsx"
+        examples.append(dict(id="lazy",label="Liquid Wave Lazy",file=lazy,entry=lazy))
     r["implementations"]=[dict(id="original",label="React",url=r["url"],files=list(dict.fromkeys(code)),docs=docs,examples=examples,install=["npx shadcn@latest add @shitui/"+r["id"]])]
 loc=ROOT/"vendor/rareui";loc.mkdir(parents=True,exist_ok=True);shutil.copyfile(src/"LICENSE",loc/"LICENSE")
 # Fumadocs imports style the upstream documentation shell.

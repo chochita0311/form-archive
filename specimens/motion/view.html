@@ -1,0 +1,33 @@
+<style>
+ main {width:min(100%,23rem);min-height:98px;display:grid;place-items:center;gap:10px}
+ button {background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--ink);padding:6px 12px}
+ .tiles {display:grid;grid-template-columns:repeat(2,1fr);gap:5px;width:100%}.tiles button {padding:0;overflow:hidden}.tiles img {display:block;object-fit:cover;width:100%;height:58px}
+ .tiles.expanded {display:block}.tiles.expanded button {width:100%}.tiles.expanded img {height:130px}
+ .switch {width:72px;border-radius:30px;display:flex;padding:4px;background:var(--rule)}.switch i {display:block;width:26px;height:26px;background:var(--paper);border-radius:50%;view-transition-name:thumb}
+ .switch[aria-checked=true] {justify-content:end;background:#506dc7}
+ .page {width:min(100%,14rem);border-radius:6px;text-align:center;display:grid;place-items:center;min-height:100px;background:#a4dac9;color:#142423;font-weight:bold;view-transition-name:page}
+ .page.alt {background:#dbb9ed}.skeleton {width:65%;height:8px;background:#ffffff80;box-shadow:0 12px #ffffff60;border-radius:3px}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+ main[data-pattern="animate-view-clip-path"] {view-transition-name:sheet}
+ @keyframes circle-in {from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(80% at 50% 50%)}}
+ ::view-transition-new(sheet){animation:circle-in .4s ease-out}
+</style>
+<main data-pattern="{{pattern}}"></main>
+<script>
+ const main=document.querySelector("main"),mode=main.dataset.pattern,photos={{photos}};
+ function change(fn){if(!document.startViewTransition||matchMedia("(prefers-reduced-motion: reduce)").matches){fn();return;}document.startViewTransition(fn);}
+ function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;return b;}
+ if(mode.endsWith("toggle")||mode==="svelte-animate-layout"){
+   const b=button("",()=>change(()=>b.setAttribute("aria-checked",String(b.getAttribute("aria-checked")!=="true"))));b.className="switch";b.setAttribute("role","switch");b.setAttribute("aria-checked","false");b.setAttribute("aria-label","Enabled");b.append(document.createElement("i"));main.append(b);
+ }else if(mode.endsWith("app-store")||mode.endsWith("reorder")||mode.endsWith("types")){
+   const list=document.createElement("div");list.className="tiles";main.append(list);const reorder=mode.endsWith("reorder");
+   const tiles=photos.map((src,i)=>{const b=button("",()=>change(()=>{
+     if(reorder){list.prepend(b);return;}const open=list.classList.toggle("expanded");tiles.forEach(item=>item.hidden=open&&item!==b);b.setAttribute("aria-expanded",String(open));
+   }));b.style.viewTransitionName="photo-"+i;const image=new Image();image.alt=["Hillside","Workspace","House","Studio"][i];image.src=src;b.append(image);list.append(b);return b;});
+   if(reorder) main.append(button("Reorder",()=>change(()=>list.append(list.firstChild))));
+ }else{
+   const page=document.createElement("div"),skeleton=mode.endsWith("skeleton");page.className="page";main.append(page);
+   let second=false;function render(){page.classList.toggle("alt",second);page.replaceChildren();if(skeleton&&!second){const lines=document.createElement("i");lines.className="skeleton";lines.setAttribute("aria-label","Loading");page.append(lines);}else page.textContent=second?"Second edition":"First edition";}
+   main.append(button(skeleton?"Toggle content":"Change view",()=>change(()=>{second=!second;render();})));render();
+ }
+</script>

@@ -1,0 +1,14 @@
+<style>
+  .stream { display: grid; gap: 6px; width: min(78%,14rem); }
+  .event { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 7px; font-size: 12px; padding: 8px 9px; }
+  .event small { font-size: 10px; color: var(--muted); }
+  .event:first-child { transform: translateY(-6px); opacity: 0; transition: opacity .28s,transform .28s; }
+  .event:last-child { transform: translateY(-20px); transition: transform .3s; }
+  [data-active] .event { opacity: 1; transform: translateY(0); }
+</style>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Reveal the latest activity">
+  <span class="face"><span class="stream">
+    <span class="event slip"><span class="avatar">+</span><strong>New account</strong><small>Now</small></span>
+    <span class="event slip"><span class="avatar" style="--tint:#b1d6bf">✓</span><strong>Payment received</strong><small>5 min</small></span>
+  </span></span><span class="caption">Recent activity</span>
+</button></main>

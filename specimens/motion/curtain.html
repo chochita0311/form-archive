@@ -1,0 +1,44 @@
+<style>
+main {width:min(100%,32rem);text-align:center}
+.scene {position:relative;display:grid;place-items:center;overflow:hidden;min-height:9.5rem;background:#191820;color:#d1bfff;font:650 clamp(1.6rem,7vw,3.4rem)/1 system-ui;isolation:isolate}
+.scene i {position:absolute;pointer-events:none;background:var(--curtain);z-index:1}
+nav {display:flex;justify-content:center;gap:12px;margin-top:10px}
+nav button {border:0;background:none;padding:5px;color:var(--muted)}nav [aria-current] {text-decoration:underline;color:var(--ink);text-underline-offset:4px}
+</style>
+<main data-pattern="{{pattern}}"><div class="scene" aria-live="polite">Index</div><nav aria-label="Pages"><button aria-current="page">Index</button><button>Work</button><button>Notes</button></nav></main>
+<script>
+  const scene = document.querySelector(".scene"), pages = [...document.querySelectorAll("nav button")];
+  const pattern = document.querySelector("main").dataset.pattern.replace("curtains-", "");
+  const colors = ["#191820", "#253e35", "#513047"];
+  function turn(page, event) {
+    if (page.hasAttribute("aria-current")) return;
+    const index = pages.indexOf(page), old = getComputedStyle(scene).backgroundColor;
+    pages.forEach(p => p.removeAttribute("aria-current")); page.setAttribute("aria-current", "page");
+    scene.replaceChildren(page.textContent); scene.style.background = colors[index]; scene.style.setProperty("--curtain", old);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mode = ["showcase","mixed"].includes(pattern) ? ["doors","blinds","iris"][index] : pattern;
+    const blocks = mode === "pixels" ? 48 : ["blinds","shutter","stagger-wipe"].includes(mode) ? 8 : mode === "doors" ? 2 : 1;
+    for (let i = 0; i < blocks; i++) {
+      const panel = document.createElement("i");
+      const columns = mode === "pixels" ? 8 : mode === "blinds" ? 1 : blocks;
+      const rows = blocks / columns;
+      Object.assign(panel.style, { left: (i % columns / columns*100)+"%", top: (Math.floor(i/columns)/rows*100)+"%", width: (100/columns+.2)+"%", height: (100/rows+.2)+"%" });
+      scene.append(panel);
+      let end = {transform:"translateX(101%)"};
+      if (mode === "doors") end.transform = "translateX("+ (i ? "101%" : "-101%") +")";
+      if (mode === "blinds" || mode === "shutter") end.transform = mode === "blinds" ? "scaleY(0)" : "scaleX(0)";
+      if (mode === "stagger-wipe") end.transform = "translateY(-101%)";
+      if (mode === "pixels") end.transform = "scale(0)";
+      if (mode === "fade") end = {opacity:0};
+      let start = {};
+      if (mode.startsWith("iris")) {
+        const origin = mode === "iris-click" && event.detail ? (index*35+15)+"% 75%" : "50% 50%";
+        start = {clipPath:"circle(140% at "+origin+")"}; end = {clipPath:"circle(0% at "+origin+")"};
+      }
+      if (["scope","clip-wipe"].includes(mode)) {start={clipPath:"inset(0)"};end={clipPath:mode==="scope"?"inset(50%)":"inset(0 0 0 100%)"};}
+      const cover=panel.animate([start,end], {duration:420,delay:mode==="pixels"?((i*17)%48)*4:i*22,easing:"cubic-bezier(.4,0,.2,1)",fill:"both"});
+      cover.onfinish=()=>panel.remove();
+    }
+  }
+  pages.forEach(page => page.addEventListener("click", event => turn(page,event)));
+</script>

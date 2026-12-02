@@ -1,0 +1,10 @@
+body {background:#0a1211;color:#f5faf8;color-scheme:dark}
+main {--tint:#a4f1ce;--surface:#15201e;--border:#374340;--accent:var(--tint);min-height:10rem;width:min(100%,24rem);display:grid;align-content:center;justify-items:center;position:relative}
+main[data-pattern^="radix-"] {--tint:#ff398b}
+button,select,input {font:inherit}
+button,select {background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:.48rem .8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+button:active {translate:0 1px}
+.primary {background:var(--tint);border-color:transparent;color:#111b17;font-weight:600}
+[hidden] {display:none!important}
+@keyframes appear {from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}

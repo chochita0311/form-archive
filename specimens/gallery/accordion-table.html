@@ -1,0 +1,33 @@
+<style>
+main {width:min(100%,33rem)}
+table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td {text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule)}
+thead th {color:var(--muted);font-size:.8rem;font-weight:500}
+th:last-child,td:last-child {text-align:right}
+th button {display:inline-flex;gap:10px;align-items:center;border:0;background:none;padding:3px 0;font-weight:600}
+th button::before {content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+th button[aria-expanded="true"]::before {transform:rotate(135deg)}
+tr.detail td {padding:10px 8px 14px 26px;font-size:.875rem;color:var(--muted);text-align:left;background:var(--paper)}
+</style>
+<main>
+  <table aria-label="Print orders">
+    <thead><tr><th scope="col">Edition</th><th scope="col">Quantity</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><button type="button" aria-expanded="false" aria-controls="proof">Proof set</button></th><td>3</td><td>$42</td></tr>
+      <tr class="detail" id="proof" hidden><td colspan="3">Three A5 proofs on uncoated paper. Ship flat.</td></tr>
+      <tr><th scope="row"><button type="button" aria-expanded="false" aria-controls="folio">Studio folio</button></th><td>1</td><td>$36</td></tr>
+      <tr class="detail" id="folio" hidden><td colspan="3">One sewn folio with 24 numbered pages.</td></tr>
+      <tr><th scope="row"><button type="button" aria-expanded="false" aria-controls="poster">Wall print</button></th><td>2</td><td>$60</td></tr>
+      <tr class="detail" id="poster" hidden><td colspan="3">Two A2 risograph prints. Packed in a tube.</td></tr>
+    </tbody>
+  </table>
+</main>
+<script>
+  for (const button of document.querySelectorAll("th button")) {
+    const detail = document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click", () => {
+      detail.hidden = !detail.hidden;
+      button.setAttribute("aria-expanded", String(!detail.hidden));
+    });
+  }
+</script>

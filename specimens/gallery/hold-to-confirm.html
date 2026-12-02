@@ -1,0 +1,40 @@
+<style>
+  main { display: grid; justify-items: center; gap: 14px; }
+  button { position: relative; isolation: isolate; border: 1px solid var(--rule); border-radius: 999px; padding: 13px 25px; background: var(--paper); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; font-weight: 600; }
+  svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); overflow: visible; pointer-events: none; }
+  rect { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  button[data-holding] rect { stroke-dashoffset: 0; transition: stroke-dashoffset .85s linear; }
+  output { min-height: 1.45em; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { button[data-holding] { border-color: var(--accent); } rect { display: none; } }
+</style>
+<main>
+  <button type="button" aria-describedby="result">Hold to confirm<svg aria-hidden="true"><rect x="1" y="1" width="99%" height="96%" rx="25" pathLength="100"/></svg></button>
+  <output id="result" aria-live="polite"></output>
+</main>
+<script>
+  const button = document.querySelector("button"), result = document.querySelector("output");
+  let timer;
+  function release() {
+    clearTimeout(timer);
+    button.removeAttribute("data-holding");
+  }
+  function start() {
+    if (button.hasAttribute("data-holding")) return;
+    result.value = "";
+    button.setAttribute("data-holding", "");
+    timer = setTimeout(() => { result.value = "Confirmed"; release(); }, 850);
+  }
+  button.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    button.setPointerCapture(event.pointerId);
+    start();
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) button.addEventListener(type, release);
+  button.addEventListener("keydown", event => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    if (!event.repeat) start();
+  });
+  button.addEventListener("keyup", event => { if (event.key === " " || event.key === "Enter") release(); });
+  window.addEventListener("blur", release);
+</script>

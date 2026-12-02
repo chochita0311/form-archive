@@ -1,5 +1,6 @@
 import { english } from "./display-english.mjs";
 import { build } from "esbuild";
+import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, readdir, copyFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,7 +54,7 @@ const licenseCache = new Map();
 async function licenses(inputs) {
   const notices = new Set();
   for (const input of Object.keys(inputs)) {
-    if (!input.includes("node_modules/")) continue;
+    if (!input.includes("node_modules/") || input.startsWith("(disabled):")) continue;
     let dir = dirname(resolve(root, input));
     while (dir.startsWith(root) && basename(dir) !== "node_modules") {
       if (!licenseCache.has(dir)) {
@@ -116,6 +117,7 @@ for (const palette of palettes) {
 const coverage = await json("catalog/requested-links.json");
 const requestedLinks = {
   date: coverage.date,
+  furtherCollections: coverage.furtherCollections,
   entries: coverage.entries.map(({title, status, scope, local, refs}) => ({
     ...english({title, status, scope, local, refs}),
     statusKey: status
@@ -124,11 +126,27 @@ const requestedLinks = {
 const catalog = { families, sources, specimens, palettes, rolePalettes, requestedLinks };
 await writeFile(join(out, "catalog.js"), "window.formArchiveCatalog = " + JSON.stringify(catalog) + ";\n");
 await writeFile(join(out, "inspect.js"), "window.formArchiveInspector = " + JSON.stringify(inspector) + ";\n");
-for (const file of ["index.html", "appearance.js", "pickers.js", "app.js", "library.css"]) await copyFile(path("web", file), join(out, file));
+for (const file of ["appearance.js", "pickers.js", "preview-editor.js", "app.js", "library.css"]) await copyFile(path("web", file), join(out, file));
+const paletteTools=await build({
+  absWorkingDir:root,entryPoints:["web/palette-tools.js"],format:"iife",globalName:"FAPaletteTools",
+  platform:"browser",bundle:true,minify:true,write:false,metafile:true,
+  define:{"process.env.NODE_ENV":'"production"'}
+});
+await writeFile(join(out,"palette-tools.js"),paletteTools.outputFiles[0].text+"\n/*\n"+(await licenses(paletteTools.metafile.inputs)).replaceAll("*/","* /")+"\n*/\n");
 const font = path("node_modules", "@fontsource-variable/dm-sans");
 await copyFile(join(font, "files", "dm-sans-latin-wght-normal.woff2"), join(out, "fonts", "dm-sans.woff2"));
 await copyFile(join(font, "LICENSE"), join(out, "fonts", "dm-sans.woff2.LICENSE.txt"));
-console.log(specimens.length + " specimens, " + sources.length + " sources. Open dist/index.html.");
 
 const { buildLibrary } = await import("./build-library.mjs");
 await buildLibrary();
+
+// Reloading the local entry opens a matching set of scripts and styles after a rebuild.
+const shell=await read("web/index.html");
+const shellAsset=/\b(?:src|href)="([\w./-]+\.(?:css|js))"/g;
+const assetVersions=new Map();
+for(const [,file] of shell.matchAll(shellAsset)){
+  const digest=createHash("sha256").update(await readFile(join(out,file))).digest("hex");
+  assetVersions.set(file,digest.slice(0,12));
+}
+await writeFile(join(out,"index.html"),shell.replace(shellAsset,(attribute,file)=>attribute.replace(file,file+"?v="+assetVersions.get(file))));
+console.log(specimens.length + " specimens, " + sources.length + " sources. Open dist/index.html.");

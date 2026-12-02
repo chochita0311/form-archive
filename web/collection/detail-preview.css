@@ -1,0 +1,34 @@
+/* Give intrinsic grids a real viewport. Wide tables and desktop layouts can still scroll. */
+:where(body:not(.compact)) #demo {
+  grid-template-columns:minmax(0,1fr);
+  justify-items:safe center;
+}
+body:not(.compact) #demo > div {min-inline-size:0}
+
+/* A compact resting stage keeps its anchor in place when the menu opens below. */
+:where(body:not(.compact)) #demo:where([data-layout="field"],[data-layout="control"],[data-layout="suggestions"],[data-layout="chart"]) {
+  min-height:0;
+  padding:2rem 1rem;
+}
+#demo:is([data-layout="field"],[data-layout="suggestions"]) {min-block-size:9rem;align-content:center}
+#demo[data-layout="chart"] > :is([data-slot="card"],[data-slot="chart"]) {width:min(100%,54rem)}
+@media(max-width:30rem){#demo[data-layout="chart"] {padding:12px 8px}}
+/* The standalone lazy renderer fills its host; the publisher demo supplies its own. */
+html[data-provider="rareui"] #demo:has(> .liquid-ether-container) {
+  height:100vh;
+  grid-template-rows:minmax(0,1fr);
+}
+
+/* The two publishers use the browser root size for their rem-based dimensions. */
+html:is([data-provider="astryx"],[data-provider="shadcn"]):has(body:not(.compact)) {font-size:100%}
+
+/* Let the component's Tailwind layer set its own maximum, including Carousel and Card. */
+html[data-provider="shadcn"] body:not(.compact) #demo > div {max-width:revert-layer}
+.hosted-video {display:grid;place-items:center;position:absolute;inset:0;margin:0;color:#f5f5f5;background:#171717;font:14px/1.5 system-ui,sans-serif}
+.command-study {width:min(100%,20rem);border:1px solid #c5c5c5;border-radius:7px;overflow:hidden}
+.command-study input {width:100%;box-sizing:border-box;padding:12px;border:0;border-bottom:1px solid #ccc;font:inherit}
+.command-study [cmdk-list] {padding:5px;min-height:6rem}
+.command-study :is([cmdk-item],[cmdk-empty],output) {display:block;padding:6px 9px}
+.command-study [cmdk-item] {cursor:pointer}
+.command-study [cmdk-item][aria-selected="true"] {background:#ececec;border-radius:3px;color:#171717}
+.command-study output {font-size:12px}

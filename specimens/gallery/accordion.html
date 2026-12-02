@@ -1,0 +1,35 @@
+<style>
+  .fold { border-block-end: 1px solid var(--rule); }
+  .fold:first-child { border-block-start: 1px solid var(--rule); }
+  h2, p { margin: 0; }
+  h2 button { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 12px 3px; font-size: 15px; font-weight: 600; text-align: start; }
+  .arrow { width: 7px; height: 7px; margin-inline-end: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .23s; }
+  button[aria-expanded=true] .arrow { transform: rotate(225deg); }
+  .answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s ease, opacity .2s; }
+  .answer:not([inert]) { grid-template-rows: 1fr; opacity: 1; }
+  .answer div { min-height: 0; overflow: hidden; }
+  .answer p { padding: 0 3px 14px; color: var(--muted); }
+</style>
+<main aria-label="Print services">
+  <section class="fold">
+    <h2><button aria-expanded="false" aria-controls="proof">Proof copies<span class="arrow" aria-hidden="true"></span></button></h2>
+    <div class="answer" id="proof" inert><div><p>Review one printed copy before the whole edition goes to press.</p></div></div>
+  </section>
+  <section class="fold">
+    <h2><button aria-expanded="false" aria-controls="paper">Paper options<span class="arrow" aria-hidden="true"></span></button></h2>
+    <div class="answer" id="paper" inert><div><p>Choose a warm uncoated sheet for text or a satin finish for photographs.</p></div></div>
+  </section>
+  <section class="fold">
+    <h2><button aria-expanded="false" aria-controls="pickup">Studio pickup<span class="arrow" aria-hidden="true"></span></button></h2>
+    <div class="answer" id="pickup" inert><div><p>Collect your edition once you receive its pickup notice.</p></div></div>
+  </section>
+</main>
+<script>
+  for (const button of document.querySelectorAll(".fold button")) {
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") === "false";
+      button.setAttribute("aria-expanded", String(open));
+      document.getElementById(button.getAttribute("aria-controls")).inert = !open;
+    });
+  }
+</script>

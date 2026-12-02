@@ -19,6 +19,12 @@
     document.dispatchEvent(new CustomEvent("form-archive:appearance", {detail:{dark}}));
   }
   apply();
+  document.addEventListener("load",event=>{
+    const frame=event.target;
+    if(frame instanceof HTMLIFrameElement && frame.hasAttribute("data-appearance")){
+      frame.contentWindow?.postMessage({type:"form-archive:appearance",dark:document.documentElement.dataset.theme==="dark"},"*");
+    }
+  },true);
   system.addEventListener("change", apply);
   addEventListener("storage", event => {
     if (event.key === key || event.key === null) { choice = event.newValue; apply(); }

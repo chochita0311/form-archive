@@ -9,16 +9,31 @@ const FATopics=(()=>{
     const q=new URLSearchParams(current.params);q.delete("page");q.delete("sub");
     if(topic)q.set("topic",topic);else q.delete("topic");
     if(sub)q.set("sub",sub);
-    if(!topic)for(const key of ["from","kind","group","display","q"])q.delete(key);
+    if(!topic){q.delete("display");if(q.size)q.set("display","topics");}
+    else if(q.get("display")==="topics")q.delete("display");
     return "#/browse/"+family+(q.size?"?"+q:"");
   }
   function isIndex(family){return Object.hasOwn(routes, family);}
   function intro(family){
-    return {component:"Related implementations and examples share a component page.",icon:"Browse shapes by subject, then compare their weights and sources.",guide:"Read guides here without installing anything. Skills and lint rules also have optional tools for use in a project."}[family];
+    return {
+      component:"Related implementations and examples share a component page.",
+      icon:"Browse shapes by subject, then compare their weights and sources.",
+      guide:"Read the guides here, or take a skill or lint rule into a project.",
+      loader:"Compare loading animations, then adjust their size and timing.",
+      font:"Inspect individual typefaces and see how they work in pairs.",
+      style:"Explore the color, type, and texture of different visual styles.",
+      block:"Explore reusable page sections and full templates.",
+      hook:"Find reusable behavior for input, animation, and browser events.",
+      product:"Look up interface guidance for a particular kind of product.",
+      layout:"Compare how landing pages order their sections.",
+      chart:"Find a visual form for comparisons, distributions, and change over time.",
+      motion:"Explore timing, easing, and transitions in interaction.",
+      reference:"Find original examples, directories, and design tools."
+    }[family];
   }
   function model(family,rows){
     const p=current.params,topic=p.get("topic"),sub=p.get("sub");
-    const overview=!topic&&!["from","q","group","kind","display","page"].some(k=>p.get(k));
+    const overview=!topic&&(p.get("display")==="topics" || !["from","q","group","kind","display","page"].some(k=>p.get(k)));
     const chosen=routes[family]?.includes(topic)?topic:"";
     const base=chosen?rows.filter(r=>r.topic===chosen):rows;
     const subCounts=new Map();
@@ -66,7 +81,7 @@ const FATopics=(()=>{
       const picks=["component-accordion","component-slider","component-dialog"].map(id=>rows.find(r=>r.id===id)).filter(Boolean);
       if(picks.length)demos='<section class="topic-examples"><div class="topic-line"><h2>Component previews</h2><button type="button" id="gallery-motion" aria-label="Animate component previews"></button></div><div class="asset-grid component-grid">'+picks.map(componentTile).join("")+'</div></section>';
     }
-    return '<section class="topic-directory">'+(nested?path(family,m):"")+'<div class="topic-line"><h2>'+title+'</h2><a href="'+esc(all)+'">View all '+count(rows.length)+' '+noun+' <span aria-hidden="true">→</span></a></div><div class="topic-grid">'+listing+'</div></section>'+demos;
+    return '<section class="topic-directory">'+(nested?path(family,m):"")+'<div class="topic-line"><h2>'+title+'</h2><a class="topic-all" href="'+esc(all)+'">All '+count(rows.length)+' '+noun+'</a></div><div class="topic-grid">'+listing+'</div></section>'+demos;
   }
   function guideRow(row,url,bookmark){
     const title=labels[row.topic].title;
@@ -85,5 +100,5 @@ const FATopics=(()=>{
     if(!src)return '<article class="icon-cell icon-note"><a href="'+esc(url)+'"><strong>'+esc(iconNotes[row.id]||row.title)+'</strong><small>Usage guide</small></a>'+bookmark+'</article>';
     return '<article class="icon-cell"><a href="'+esc(url)+'"><img alt="" loading="lazy" src="library/'+esc(src)+'"><strong>'+esc(row.title)+'</strong><small>'+esc(row.providers[0]==="radix-icons"?"Radix":"Phosphor")+'</small></a>'+bookmark+'</article>';
   }
-  return {isIndex,model,directory,path,intro,guideRow,iconTile,families};
+  return {isIndex,model,directory,path,intro,guideRow,iconTile,families,root:family=>href(family),subtopicName:pretty};
 })();
