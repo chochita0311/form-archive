@@ -120,7 +120,13 @@ async function checkDirectoryAndPreviews(page,open) {
   const featured=page.locator(".motion-studies");
   assert.equal(await featured.locator("iframe").count(),3);
   const basket=featured.frameLocator("iframe").nth(0);
-  await basket.getByRole("button",{name:"Add to basket"}).click();
+  const addToBasket = basket.getByRole("button", {name:"Add to basket"});
+  const hoveredButton = addToBasket.and(basket.locator(":hover"));
+  // A newly mounted frame can be visible before Chrome routes pointer events into it.
+  for (let move = 0; move < 5 && !(await hoveredButton.count()); move++) {
+    await addToBasket.hover();
+  }
+  await hoveredButton.click();
   await basket.locator("output").filter({hasText:/^1$/}).waitFor();
   const imageSlider=featured.frameLocator("iframe").nth(1).getByRole("slider");
   await imageSlider.press("Home");

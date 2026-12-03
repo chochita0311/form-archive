@@ -1,64 +1,50 @@
 # Form Archive
 
-버튼을 눌러 보고, 같은 거리에서 속도 곡선을 바꿔 보고, 고른 요소를 다른 프로젝트로 가져갈 수 있는 로컬 디자인 요소 라이브러리다. 사람은 화면에서 표본을 비교하고, 코딩 에이전트는 같은 표본의 고유 ID로 원본과 도입 조건을 찾을 수 있다.
+Form Archive is a local gallery of interface design. Try a switch from several component libraries, compare how two easing curves travel the same distance, or take a color scale into your own project. Each entry keeps its examples and sources together.
 
-## 열어 보기
+## Open the archive
 
-빌드된 작업 공간에서는 [Form Archive](dist/index.html)를 브라우저로 열면 된다. 글꼴과 라이브러리도 로컬 파일에 포함된다. 실험실 표본은 `dist/examples/`의 HTML 파일 하나로 열린다. 공식 예제를 옮길 때는 `dist/` 폴더 전체를 함께 둔다. 오른쪽 위 달·해 버튼으로 화면의 명암을 전환한다. 처음에는 시스템 설정을 따르고, 직접 선택한 뒤에는 같은 브라우저에 기억한다.
-
-새로 받은 저장소에서는 Node.js 22 이상으로 다음을 실행한다.
+Use Node.js 22 or later. From the repository root, install the pinned dependencies and build the gallery.
 
 ```sh
 npm ci --legacy-peer-deps
 npm run build
-open dist/index.html
 ```
 
-`open`은 macOS 명령이다. 다른 환경에서는 파일 탐색기에서 같은 HTML을 연다.
+Open `dist/index.html` in a browser. On macOS, run `open dist/index.html`. The gallery runs directly from disk with local fonts and bundled libraries. To move it, copy the whole `dist/` folder. An individual Studio specimen in `dist/examples/` can travel as a single HTML file.
 
-## 공식 컬렉션 탐색
+The theme follows your system until you choose light or dark in the header. The browser remembers that choice. Select the bookmark beside an item to find it again under **Saved** in the same browser.
 
-**Browse by category**에서 분야를 고르고 **Source**로 같은 분야를 특정 제공처까지 좁힌다. **Browse by source**에서는 제공처의 모든 분야를 먼저 볼 수 있다. 여러 구현이 있는 컴포넌트는 **All examples**에서 출처와 예제를 고른다. 목록을 열어 둔 채 예제를 바꾸면 같은 위치에서 실행 화면과 소스를 비교할 수 있다. 실행 예제 아래 **Edit preview CSS**에서 현재 예제의 스타일을 시험하고 복사한다. 로더는 재생 상태와 속도를 조정하고, OKLCH 색상표는 라이트·다크의 각 단계와 CSS를 제공한다. 서체 상세는 실제 서체 표본을, 아이콘 상세는 굵기별 SVG를 표시한다.
+## Browse and compare
 
-**Topics**에서 컴포넌트는 기능별로, 아이콘은 주제별로 찾는다. **Guides and stacks**에서는 설치 없이 지침을 읽을 수 있고, 기술 스택을 고르면 프레임워크별로 좁힐 수 있다.
+- **Components.** Start with **Browse by category** and use its **Source** filter where available. **Browse by source** opens one publisher’s collection across categories. **Preview** shows runnable entries first. A card opens the implementation and example it displays. Use **Pause previews** to hold the gallery still. With reduced motion enabled, cards that have a captured preview start on that image. **List** lets you look up an item by name.
+- **Variants.** When a detail has **All examples**, leave it open and switch between sources or examples to compare the preview and source in place. Press Escape to close the chooser and return focus to **All examples**. Base UI’s Autocomplete keeps the selected behavior when you switch between CSS Modules and Tailwind. On supported previews, **Edit preview CSS** lets you try a change and copy it.
+- **Motion.** Compare JavaScript, React and Vue editions of a pattern. Try *Add to basket* or *Image reveal slider* in the gallery. On a Form Archive study, **Edit HTML** runs your changes and lets you download the file you just tried. Original code, the framework of the running example, and the publisher’s optional online clip are identified on the detail page.
+- **Color and typography.** Search palettes by English or Korean use case or by color value. Click a swatch to copy it, or open its name for the scale. Palette mode is independent of the site theme. Product palettes show five roles in the listing and export all 16 in detail. Under **Palette tools**, make a 3–16 step OKLCH scale from a base color or use **Convert CSS** to convert HEX and color functions in a stylesheet to OKLCH or sRGB HEX. Both tools run locally. Typeface entries show the actual face, and icon entries offer SVGs in the weights available from the source.
+- **Topics and guides.** Find components by function, icons by subject, and guides by technology stack. In **Source notes**, choose **Video glossary** to go from a term to its working example. *Drawer* opens the right-hand panel and *3D Tilt* opens the tilt setting.
 
-**Motion**에서는 같은 패턴의 JavaScript·React·Vue 판본을 비교한다. 제작자의 예제에는 사용한 프레임워크를, 독립적으로 구현한 예제에는 Form Archive를 표시한다. 장바구니와 이미지 비교 슬라이더는 목록에서 바로 조작할 수 있다. 상세의 **Edit HTML**에서 아카이브 예제를 수정하고 실행한 파일 그대로 내려받는다. 무료 판본은 공식 소스로도 연결하며, 갤러리 영상은 원본 동작을 대조할 때 재생할 수 있다.
+**Source coverage** explains what you can run, read or open at the publisher. Some entries lead to a source file or an external collection. Others include an independent example you can edit, such as Form Archive’s studies of ten Magic UI Animated Feature Cards. The source-by-source inventory explains how entries, files and examples are counted. [Collection coverage](docs/coverage.md)
 
-새 체크아웃에서 Motion의 무료 예제 184개의 코드를 오프라인으로 읽으려면 인터넷에 연결해 `python3 tools/importers/motion_public_source.py`를 실행한 뒤 다시 빌드한다. 빌드는 이 로컬 사본으로 공개 예제를 묶는다. **Magic UI**의 Animated Feature Card 10종은 오프라인 HTML로 실행·다운로드할 수 있고, 다른 Pro 섹션은 저장한 공식 미리보기와 제작자 데모로 연결한다. **21st.dev**에서는 제작자별 컬렉션과 주제별 예제를 열거나 해당 마켓의 목록으로 이동한다.
+### Optional Motion sources
 
-컴포넌트의 **Preview** 보기는 실행 예제가 있는 항목을 먼저 보여 준다. **Pause previews**로 움직임을 멈출 수 있고, 시스템에서 동작 줄이기를 선택하면 원본을 촬영한 정지 화면으로 시작한다. 카드와 제목은 표시 중인 구현·예제로 열린다. **List**는 전체 항목을 이름순으로 보여 준다. 원본 예제를 갱신했을 때는 빌드 후 Chrome이 설치된 환경에서 `npm run capture:components -- --refresh`와 `npm run build`를 차례로 실행해 카드 이미지를 갱신한다.
+The default build includes Form Archive’s Motion studies and links to the publisher. To read the source from all 184 free Motion article editions offline, run the importer once with Python 3 and an internet connection, then rebuild.
 
-**Source coverage**에서 제공처별로 아카이브에서 실행할 수 있는 예제와 공식 문서·갤러리를 찾는다. 각 출처에서 확인한 분모와 수록 기준은 [수록 범위](docs/coverage.md)에 있다. 레지스트리의 개별 파일, 변형, 템플릿과 제품별 지침을 각각 한 개의 컴포넌트로 합산하면 수량이 달라진다. 컬렉션은 출처별 항목 수와 각 상세의 예제 수를 따로 표시한다.
+```sh
+python3 tools/importers/motion_public_source.py
+npm run build
+```
 
-## 실험실 표본을 가져가는 방법
+The importer writes a local, Git-ignored snapshot. With it, the build also runs 43 publisher examples and uses those for 26 editions of the same patterns in another framework. Each edition keeps its own source in the reader.
 
-1. **찾기.** 한글·영문 이름, 용도, 태그, 라이브러리명, 영상 용어로 검색한다. 왼쪽 탐색(모바일에서는 **탐색**)에서 분야를 열고 검색을 좁힌다. 실험실의 **미리보기**에서는 분야별 예시를 조작하고, **이름 목록**에서는 33개 요소 전체에 바로 들어간다. 비교할 표본의 책갈피를 누르면 현재 브라우저의 보관함에 모인다.
-2. **실행하기.** 카드에서 바로 조작하거나 표본 이름을 열어 더 큰 화면에서 시험한다. **이징 곡선**에서는 같은 거리에서 곡선과 180·320·850ms의 재생 시간을 따로 바꾼다. **Undo toast**에서 노트를 보관하고 알림의 실행 취소를 누른다. 알림을 놓친 경우에는 노트의 복원 버튼을 쓸 수 있다.
-3. **분해하기.** 상세 화면의 **구성**에서 부품 이름을 누르면 실제 DOM에 윤곽선이 나타난다. 닫힌 다이얼로그의 패널처럼 해당 상태에 없는 부품은 열기 동작을 한 뒤 확인한다. 색상·간격·타입·이징처럼 값을 제공하는 표본에서는 조작 후 현재 CSS를 복사할 수 있다.
-4. **편집·가져가기.** **Edit specimen markup**에서 HTML과 스타일을 수정하고 **Run changes**로 실행한다. 수정본은 **Download edited HTML**로 저장한다. **코드·가져가기**에서 코드를 복사하거나 **HTML 다운로드**로 독립 예제 전체를 저장한다. HTML에는 초기 상태와 조절 장치가 들어간다. **다른 페이지에 넣기**의 삽입 코드는 표본의 스타일과 상태를 페이지에서 격리한다. React 표본을 직접 조립할 때는 표시된 패키지 버전, JSX, 스타일을 함께 확인한다. 예를 들어 `ArchiveNote`는 앱 루트에 둔 `Toaster` 하나를 여러 노트가 공유한다. **출처** 탭에서 직접 작성한 부분과 의존하는 원본을 확인할 수 있다.
+## Take a Studio specimen into a project
 
-**컬러 팔레트**에는 OKLCH 공개 스케일 37개, Radix Colors 33개, shadcn의 Tailwind 스케일 26개, UI UX Pro Max 제품별 조합 194개와 직접 만든 Pigment·Mineral·Dusk를 합쳐 293개가 있다. 사이트의 라이트·다크와 팔레트의 모드는 따로 선택한다. 한글·영문 용도나 색상값으로 찾고, 색면을 누르면 개별 값을 복사한다. 팔레트 이름을 열면 선택한 조합으로 시작한다. 제품별 팔레트는 다섯 역할을 목록에 표시하며 상세에서 16개 역할 전체의 CSS를 가져갈 수 있다.
+Open **Studio** for 33 standalone specimens. Search by name, purpose, tag, library or glossary term in English or Korean. **Preview** groups examples by family, and **List** includes every specimen. The same sections and saved items are available from the mobile navigation.
 
-**Color palettes → Palette tools**에서 기준색을 입력해 3~16단계의 OKLCH 색상표를 만들고 CSS 변수를 복사한다. **Convert CSS**는 붙여 넣은 스타일시트의 HEX와 색상 함수를 OKLCH 또는 sRGB HEX로 변환한다. 두 도구 모두 오프라인에서 동작한다.
+1. **Try the behavior.** In *Easing curves*, keep the distance fixed and change the curve or duration (180, 320 or 850 ms). In *Undo toast*, archive a note, undo it from the toast, or restore it from the page after the toast disappears.
+2. **Inspect it.** In **Anatomy**, select a part to outline its actual DOM element. Open a dialog first to inspect its panel. Specimens that expose CSS values let you copy the current color, spacing, type or easing settings.
+3. **Take the piece you need.** **Code and export** offers the displayed snippet, complete HTML and an iframe embed. The standalone file includes its initial state and controls. The iframe embed isolates its styles and state from the host page. To change it first, open **Edit specimen markup**, select **Run changes**, then **Download edited HTML**. For React, take the JSX, styles and listed package versions together. In *Undo toast*, several `ArchiveNote` instances share one `Toaster` at the app root. The **Source** tab identifies the implementation and its references.
 
-**Source notes**에서 유형을 **Video glossary**로 고르면 UI 용어 24개와 모션 용어 24개를 실행 표본으로 따라갈 수 있다. 예를 들어 *Drawer*는 오른쪽 패널로, *3D Tilt*는 기울기 모드로 열린다.
-
-## 저장소 구조
-
-| 위치 | 무엇을 고치는가 |
-| --- | --- |
-| [catalog](catalog/) | 분야별 표본의 ID, 쓰임, 구성, 상태, 조건, 관련 표본과 출처 |
-| [공식 색인](catalog/providers/) · [원본 소스](vendor/) | 출처·버전·문서·구현·변형과 오프라인 복사용 파일, 라이선스 고지 |
-| [팔레트 데이터](catalog/palettes.json) | UI UX Pro Max의 고정 리비전에서 가져온 역할별 값, 출처, MIT 고지. [한글 색인](catalog/palette-names.json)은 제품 용도별 검색 이름을 관리한다. |
-| [출처 목록](catalog/sources.json) | 공식 원본 URL, 고정 리비전과 저장소 내 파일 경로, 출처 표기, 용어와 실행 표본의 대응 |
-| [specimens](specimens/) | 직접 실행하는 HTML·CSS·JS와 라이브러리 표본의 JSX |
-| [web](web/) | 탐색 화면, 미리보기 공통 스타일, 구성 요소 표시 |
-| [빌드 스크립트](tools/build.mjs) | 참조 검사, 오프라인 예제와 코드 복사용 자료 생성 |
-| [컬렉션 설계와 등록 방법](docs/collection-method.md) | 조사 근거, 표본을 나누는 기준, 자료를 채집해 표본으로 만드는 절차 |
-
-`dist/`는 위 원본으로 재생성한다. 아이콘이나 글꼴이 없어도 동작을 읽을 수 있게 표본마다 HTML 의미와 상태를 유지한다. 코딩 에이전트에 넘길 때는 예를 들어 `patterns.json → undo-toast → specimens/undo-toast.jsx`와 같이 ID를 기준으로 가리킨다.
-
-## 검증
+## Verify a build
 
 ```sh
 npm test
@@ -66,6 +52,6 @@ npm run test:browser
 npm run audit:previews
 ```
 
-공개 목록의 변경 여부는 Python 3가 설치된 환경에서 `npm run audit:indexes`로 확인한다. 이 명령은 인터넷에 연결해 공식 색인 여덟 곳을 저장된 목록과 대조한다. 빌드와 브라우저 회귀 테스트는 저장된 자료를 사용한다.
+The first two commands build the archive automatically. The browser suite exercises offline behavior, keyboard navigation, downloads and responsive layouts. The preview audit uses the existing build and opens each runnable catalog selection on its detail page. Both browser checks use local Google Chrome, or a Chromium executable supplied through `CHROME_PATH`. To compare the stored inventory with eight live publisher indexes, run `npm run audit:indexes` with Python 3 and network access.
 
-브라우저 검증에는 로컬 Google Chrome이 필요하다. 다른 Chromium 실행 파일을 사용할 때는 `CHROME_PATH`에 경로를 지정한다. 구조 검사는 출처·파일 연결과 복사본의 일치를 살펴본다. `npm run audit:previews`는 빌드된 아카이브의 모든 실행 가능한 구현·예제 조합을 실제 상세 페이지에서 열어 오류와 빈 미리보기를 검사한다. 브라우저 검사는 오프라인 실행, 표본 조작, 다운로드 후 독립 실행, 키보드, 일부 모션 감소 상태를 확인한다. 194개 제품 팔레트에서 내보낸 16개 역할 값을 모두 대조하고, 다섯 화면 너비에서 모든 카드의 초기 조작부가 프레임 안에 들어가는지 확인한다.
+For file ownership and test selection, see [AGENTS.md](AGENTS.md). To add a specimen, refresh an import or capture component posters, follow the [collection method](docs/collection-method.md).
